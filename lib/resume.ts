@@ -15,6 +15,8 @@ export type Resume = {
   projects: Project[];
   skills: string;
   certifications: string;
+  /** Square JPEG data URL, resized in the browser. Only photo templates show it. */
+  photo?: string;
 };
 
 export const uid = () => Math.random().toString(36).slice(2, 10);

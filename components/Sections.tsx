@@ -2,13 +2,13 @@ import Link from "next/link";
 import ScaledResume from "./ScaledResume";
 import { Arrow, Check, Plus } from "./Icons";
 import { sampleResume } from "@/lib/resume";
-import { TEMPLATES } from "@/lib/templates";
+import { FEATURED, FREE_COUNT, PREMIUM_COUNT, getTemplate } from "@/lib/templates";
 import { PAY_LINKS, PRICING, FREE_ATS_PER_DAY, FREE_REWRITES } from "@/lib/site";
 
 const SAMPLE = sampleResume();
 
-export function TemplateGallery({ limit }: { limit?: number }) {
-  const list = limit ? TEMPLATES.slice(0, limit) : TEMPLATES;
+export function TemplateGallery() {
+  const list = FEATURED.map(getTemplate);
   return (
     <div className="tpl-grid">
       {list.map((t, i) => (
@@ -63,7 +63,7 @@ export function PricingPlans() {
         <p className="per">Free forever. No card needed.</p>
         <ul>
           <li><Check /> Full resume builder</li>
-          <li><Check /> 3 ATS-friendly templates</li>
+          <li><Check /> {FREE_COUNT} ATS-friendly templates</li>
           <li><Check /> Unlimited PDF downloads</li>
           <li><Check /> {FREE_ATS_PER_DAY} ATS score checks a day</li>
           <li><Check /> {FREE_REWRITES} AI rewrite to try</li>
@@ -79,7 +79,7 @@ export function PricingPlans() {
         <p className="per">One-time. About ₹33 per rewrite.</p>
         <ul>
           <li><Check /> {PRICING.starter.rewrites} AI rewrites, tailored to each job</li>
-          <li><Check /> All 3 premium templates</li>
+          <li><Check /> All {PREMIUM_COUNT} premium templates</li>
           <li><Check /> Unlimited ATS score checks</li>
           <li><Check /> AI headshot generator (coming soon)</li>
           <li><Check /> Refund if it doesn&apos;t help</li>
@@ -94,7 +94,7 @@ export function PricingPlans() {
         <p className="per">One-time. About ₹25 per rewrite.</p>
         <ul>
           <li><Check /> {PRICING.pro.rewrites} AI rewrites, tailored to each job</li>
-          <li><Check /> All 3 premium templates</li>
+          <li><Check /> All {PREMIUM_COUNT} premium templates</li>
           <li><Check /> Unlimited ATS score checks</li>
           <li><Check /> AI headshot generator (coming soon)</li>
           <li><Check /> Refund if it doesn&apos;t help</li>

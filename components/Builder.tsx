@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ResumePreview from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
 import AtsReport from "./AtsReport";
-import { Arrow, Check, Close, Download, Eye, Gauge, Lock, Logo, Pen, Plus, Spark, Trash } from "./Icons";
+import { Arrow, Camera, Check, Close, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
+import TemplateBrowser from "./TemplateBrowser";
 import {
   type Education, type Experience, type Project, type Resume,
   blankEducation, blankExperience, blankProject, emptyResume, resumeToText, sampleResume, splitLines, splitSkills,
@@ -18,7 +19,7 @@ const KEY = "cvt_resume_v1";
 const KEY_T = "cvt_template_v1";
 const KEY_JD = "cvt_jd_v1";
 
-type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw";
+type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "templates" | "headshot";
 
 export default function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const [r, setR] = useState<Resume>(() => sampleResume());
@@ -29,6 +30,8 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
   const [open, setOpen] = useState<string>("basics");
   const [modal, setModal] = useState<Modal>(null);
   const [premium, setPremium] = useState(false);
+  const photoInput = useRef<HTMLInputElement>(null);
+  const [photoErr, setPhotoErr] = useState("");
 
   const [ats, setAts] = useState<AtsResult | null>(null);
   const [atsBusy, setAtsBusy] = useState(false);
@@ -68,6 +71,39 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
   const tdef = getTemplate(tpl);
   const locked = tdef.premium && !premium;
+  const stepTpl = (d: number) => {
+    const i = TEMPLATES.findIndex((x) => x.id === tdef.id);
+    setTpl(TEMPLATES[(i + d + TEMPLATES.length) % TEMPLATES.length].id);
+  };
+
+  /* ---- photo: centre-crop to a square and shrink in the browser, so it never leaves the device ---- */
+  const pickPhoto = () => { setPhotoErr(""); photoInput.current?.click(); };
+  const onPhoto = async (f: File | undefined) => {
+    if (!f) return;
+    if (!f.type.startsWith("image/")) { setPhotoErr("Please choose an image file (JPG or PNG)."); return; }
+    try {
+      set("photo", await squarePhoto(f));
+      setPhotoErr("");
+    } catch { setPhotoErr("We couldn't read that image. Try a JPG or PNG."); }
+  };
+
+  /* ---- printing: side-column templates paint their column colour on the page itself (every page) ---- */
+  useEffect(() => {
+    const html = document.documentElement;
+    const before = () => {
+      const el = document.querySelector<HTMLElement>(".print-area .resume.has-side");
+      if (!el) return;
+      const cs = getComputedStyle(el);
+      html.style.setProperty("--print-side-bg", cs.getPropertyValue("--side-bg"));
+      html.style.setProperty("--print-side-w", cs.getPropertyValue("--side-w"));
+      html.style.setProperty("--print-dir", el.classList.contains("L-profile") ? "270deg" : "90deg");
+      html.dataset.printSide = "1";
+    };
+    const after = () => { delete html.dataset.printSide; };
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => { window.removeEventListener("beforeprint", before); window.removeEventListener("afterprint", after); };
+  }, []);
 
   /* ---- completeness meter (local, instant, free) ---- */
   const completeness = useMemo(() => {
@@ -183,6 +219,21 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
           </div>
 
           <Section open={open} setOpen={setOpen} id="basics" title="Contact details" done={!!(r.name && r.email && r.phone)}>
+            <div className="b-photo">
+              <button type="button" className="b-photo-img" onClick={pickPhoto} aria-label={r.photo ? "Change photo" : "Add photo"}>
+                {r.photo ? <img src={r.photo} alt="" /> : <Camera />}
+              </button>
+              <div className="b-photo-body">
+                <strong>Photo <span className="pill">optional</span></strong>
+                <p className="hint">Shown on photo templates. Common for jobs in India and the Gulf; leave it out for the US, UK and Canada.</p>
+                <div className="b-photo-actions">
+                  <button type="button" className="btn btn-xs btn-ghost" onClick={pickPhoto}><Upload /> {r.photo ? "Change" : "Upload photo"}</button>
+                  {r.photo && <button type="button" className="btn btn-xs btn-ghost" onClick={() => set("photo", undefined)}><Trash /> Remove</button>}
+                  <button type="button" className="btn btn-xs btn-ghost ai-btn" onClick={() => setModal("headshot")}><Spark /> AI headshot</button>
+                </div>
+                {photoErr && <p className="notice err">{photoErr}</p>}
+              </div>
+            </div>
             <div className="grid2">
               <F label="Full name" value={r.name} onChange={(v) => set("name", v)} placeholder="Priya Sharma" />
               <F label="Job title you want" value={r.title} onChange={(v) => set("title", v)} placeholder="Data Analyst" />
@@ -262,16 +313,25 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
         {/* ---- preview ---- */}
         <div className="b-preview">
-          <div className="b-tpls" role="radiogroup" aria-label="Template">
-            {TEMPLATES.map((t) => (
-              <button key={t.id} role="radio" aria-checked={tpl === t.id} className={`b-tpl${tpl === t.id ? " on" : ""}`} onClick={() => setTpl(t.id)}>
-                {t.name}{t.premium && !premium && <Lock />}
-              </button>
-            ))}
+          <div className="b-tplbar">
+            <button className="b-tplstep" onClick={() => stepTpl(-1)} aria-label="Previous template"><Arrow className="flip" /></button>
+            <button className="b-tplbtn" onClick={() => setModal("templates")}>
+              <Layout /> <span className="b-tplname">{tdef.name}</span>
+              {tdef.premium && !premium ? <span className="pill gold"><Lock /> Premium</span> : !tdef.premium ? <span className="pill green">Free</span> : null}
+              <span className="b-tplall">All {TEMPLATES.length} templates</span>
+            </button>
+            <button className="b-tplstep" onClick={() => stepTpl(1)} aria-label="Next template"><Arrow /></button>
           </div>
           <div className="b-paper">
             <ScaledResume resume={r} template={tpl} watermark={locked} />
           </div>
+          {tdef.photo && !r.photo && (
+            <div className="b-photobar">
+              <Camera /> <span><strong>{tdef.name}</strong> shows your photo. Initials are used until you add one.</span>
+              <button className="btn btn-xs btn-ghost" onClick={pickPhoto}>Add photo</button>
+              <button className="btn btn-xs btn-accent" onClick={() => setModal("headshot")}><Spark /> AI headshot</button>
+            </div>
+          )}
           {locked && (
             <div className="b-lockbar"><Lock /> <span><strong>{tdef.name}</strong> is a premium template. Preview it free; download with any pack.</span> <Link href="/pricing" className="btn btn-xs btn-ink">See packs</Link></div>
           )}
@@ -284,14 +344,39 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
         <button className={view === "preview" ? "on" : ""} onClick={() => setView("preview")}><Eye /> Preview</button>
       </div>
 
+      <input ref={photoInput} type="file" accept="image/*" hidden onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ""; }} />
+
       {/* print-only full-size resume */}
       <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} /></div>
 
       {/* ---- modals ---- */}
       {modal && (
         <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && setModal(null)}>
-          <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+          <div className={`modal${modal === "templates" ? " modal-wide" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <button className="modal-x icon-btn" aria-label="Close" onClick={() => setModal(null)}><Close /></button>
+
+            {modal === "templates" && (
+              <>
+                <h2 className="modal-h">Choose a template</h2>
+                <p className="modal-sub">Every design is ATS-safe. Your content carries over instantly.</p>
+                <TemplateBrowser dense selected={tpl} unlocked={premium} onPick={(id) => { setTpl(id); setModal(null); }} />
+              </>
+            )}
+
+            {modal === "headshot" && (
+              <>
+                <p className="tag">Coming soon</p>
+                <h2 className="modal-t">A studio headshot from <em className="em-accent">your selfies</em></h2>
+                <p style={{ marginTop: 12, color: "var(--muted)" }}>
+                  Upload a few everyday photos and get a professional headshot for your resume, LinkedIn and Naukri: clean background, good light, formal look.
+                  It launches soon, and every pack bought before launch includes it at no extra cost.
+                </p>
+                <div className="modal-foot">
+                  <Link href="/pricing" className="btn btn-accent">See packs <Arrow /></Link>
+                  <button className="btn btn-ghost" onClick={() => { setModal(null); pickPhoto(); }}><Upload /> Use my own photo</button>
+                </div>
+              </>
+            )}
 
             {modal === "ats" && (
               <>
@@ -397,6 +482,28 @@ function RwBlock({ title, on, toggle, before, after }: { title: string; on: bool
       </div>
     </div>
   );
+}
+
+async function squarePhoto(file: File, size = 480): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    // Keep the top of the frame: faces sit in the upper part of most portrait photos.
+    const sx = (img.naturalWidth - side) / 2;
+    const sy = img.naturalHeight > img.naturalWidth ? Math.min((img.naturalHeight - side) * 0.25, img.naturalHeight - side) : 0;
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const ctx = c.getContext("2d");
+    if (!ctx) throw new Error("no canvas");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+    return c.toDataURL("image/jpeg", 0.86);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
