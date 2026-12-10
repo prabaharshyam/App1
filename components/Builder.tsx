@@ -295,7 +295,6 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
             {modal === "ats" && (
               <>
-                <p className="tag">ATS score</p>
                 <h2 className="modal-t">{jd ? "Your match for this job" : "Your resume's ATS readiness"}</h2>
                 {!jd && <p className="hint" style={{ marginTop: 6 }}>Tip: paste a job description in &ldquo;Tailor to a job&rdquo; for a sharper, job-specific score.</p>}
                 {atsBusy && <Loading text="Reading your resume like an ATS would…" />}
@@ -307,7 +306,6 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
             {modal === "rewrite" && (
               <>
-                <p className="tag">AI rewrite</p>
                 <h2 className="modal-t">{rw ? "Review the suggestions" : "Rewriting your resume"}</h2>
                 {rwBusy && <Loading text={jd ? "Tailoring every section to the job…" : "Sharpening every section…"} />}
                 {rwErr && <p className="notice err" style={{ marginTop: 18 }}>{rwErr}</p>}

@@ -14,14 +14,14 @@ export function TemplateGallery({ limit }: { limit?: number }) {
       {list.map((t, i) => (
         <Link key={t.id} href={`/resume-builder?template=${t.id}`} className="tpl-card reveal" data-d={String((i % 3) + 1)}>
           <div className="tpl-thumb">
-            <span className="badge">{t.premium ? <span className="pill gold">Premium</span> : <span className="pill green">Free</span>}</span>
             <ScaledResume resume={SAMPLE} template={t.id} />
+            <span className="open"><span className="btn btn-accent btn-sm">Use this template</span></span>
           </div>
           <div className="tpl-meta">
             <h3>{t.name}</h3>
-            <span className="tpl-best">{t.bestFor}</span>
+            {t.premium ? <span className="pill gold">Premium</span> : <span className="pill green">Free</span>}
           </div>
-          <p className="tpl-best" style={{ marginTop: -6 }}>{t.blurb}</p>
+          <p className="tpl-best" style={{ marginTop: -6 }}>{t.bestFor}. {t.blurb}</p>
         </Link>
       ))}
     </div>
@@ -60,7 +60,7 @@ export function PricingPlans() {
         <h3>Free</h3>
         <p className="for">Everything you need to build and download a strong resume.</p>
         <div className="amt">₹0</div>
-        <p className="per">Free forever. No card, no sign-up.</p>
+        <p className="per">Free forever. No card needed.</p>
         <ul>
           <li><Check /> Full resume builder</li>
           <li><Check /> 3 ATS-friendly templates</li>
@@ -110,11 +110,18 @@ export function FinalCta({ title, body }: { title: React.ReactNode; body: string
     <section className="block">
       <div className="wrap">
         <div className="final-card reveal">
-          <h2>{title}</h2>
-          <p>{body}</p>
-          <div className="cta">
-            <Link href="/resume-builder" className="btn btn-glow btn-lg">Build my resume, free <Arrow /></Link>
-            <Link href="/ats-score-checker" className="btn btn-ghost-light btn-lg">Check my ATS score</Link>
+          <div>
+            <h2>{title}</h2>
+            <p>{body}</p>
+            <div className="cta">
+              <Link href="/resume-builder" className="btn btn-accent btn-lg">Build my resume <Arrow /></Link>
+              <Link href="/ats-score-checker" className="btn btn-ghost-light btn-lg">Check my ATS score</Link>
+            </div>
+          </div>
+          <div className="final-sheets" aria-hidden="true">
+            <div className="fs"><ScaledResume resume={SAMPLE} template="elegant" /></div>
+            <div className="fs"><ScaledResume resume={SAMPLE} template="bold" /></div>
+            <div className="fs"><ScaledResume resume={SAMPLE} template="classic" /></div>
           </div>
         </div>
       </div>

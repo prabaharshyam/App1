@@ -5,6 +5,27 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import Motion from "@/components/Motion";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import localFont from "next/font/local";
+
+const display = localFont({
+  src: [
+    { path: "./fonts/cabinet-grotesk-500.woff2", weight: "500" },
+    { path: "./fonts/cabinet-grotesk-700.woff2", weight: "700" },
+    { path: "./fonts/cabinet-grotesk-800.woff2", weight: "800" },
+  ],
+  variable: "--font-cabinet",
+  display: "swap",
+});
+const body = localFont({
+  src: [
+    { path: "./fonts/general-sans-400.woff2", weight: "400" },
+    { path: "./fonts/general-sans-500.woff2", weight: "500" },
+    { path: "./fonts/general-sans-600.woff2", weight: "600" },
+    { path: "./fonts/general-sans-700.woff2", weight: "700" },
+  ],
+  variable: "--font-general",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,7 +39,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#0f1a17", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const org = {
@@ -29,15 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     logo: `${SITE_URL}/icon.svg`,
   };
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
-        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </head>
       <body>
