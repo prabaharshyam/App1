@@ -36,8 +36,11 @@ export default function SiteFooter() {
             <ul>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/pricing#faq">FAQ</Link></li>
-              <li><Link href="/privacy">Privacy</Link></li>
               <li><Link href="/contact">Contact us</Link></li>
+              <li><Link href="/terms">Terms &amp; conditions</Link></li>
+              <li><Link href="/refund-policy">Refund &amp; cancellation</Link></li>
+              <li><Link href="/shipping-policy">Shipping &amp; delivery</Link></li>
+              <li><Link href="/privacy">Privacy</Link></li>
             </ul>
           </div>
         </div>

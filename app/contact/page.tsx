@@ -40,7 +40,7 @@ export default function Page() {
             <h2>How we can help</h2>
             <ul>
               <li>Questions about the resume builder, templates or ATS score checker.</li>
-              <li>Payments, invoices and refunds for the ₹99 and ₹249 packs (see <Link href="/pricing">pricing</Link>).</li>
+              <li>Payments, invoices and refunds for the ₹99 and ₹249 packs (see <Link href="/pricing">pricing</Link> and our <Link href="/refund-policy">refund policy</Link>).</li>
               <li>Privacy and data requests (see our <Link href="/privacy">privacy policy</Link>).</li>
             </ul>
             <p>We reply within 2 working days.</p>
