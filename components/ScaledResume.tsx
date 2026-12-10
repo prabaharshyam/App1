@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import ResumePreview from "./ResumePreview";
+import ResumePreview, { type ResumeStyle } from "./ResumePreview";
 import type { Resume } from "@/lib/resume";
 import type { TemplateId } from "@/lib/templates";
 
 /** Renders the 794px-wide A4 resume scaled to fit its container's width. */
-export default function ScaledResume({ resume, template, watermark, fitHeight = false }: { resume: Resume; template: TemplateId; watermark?: boolean; fitHeight?: boolean }) {
+export default function ScaledResume({ resume, template, watermark, fitHeight = false, style }: { resume: Resume; template: TemplateId; watermark?: boolean; fitHeight?: boolean; style?: ResumeStyle }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.4);
 
@@ -25,7 +25,7 @@ export default function ScaledResume({ resume, template, watermark, fitHeight = 
   return (
     <div className="resume-scaler" ref={box}>
       <div style={{ position: "absolute", top: 0, left: 0, transform: `scale(${scale})`, transformOrigin: "top left" }}>
-        <ResumePreview resume={resume} template={template} watermark={watermark} />
+        <ResumePreview resume={resume} template={template} watermark={watermark} style={style} />
       </div>
     </div>
   );

@@ -17,7 +17,17 @@ export type Resume = {
   certifications: string;
   /** Square JPEG data URL, resized in the browser. Only photo templates show it. */
   photo?: string;
+  // Optional sections (older saved resumes won't have them)
+  achievements?: string;
+  languages?: string;
+  volunteering?: string;
+  interests?: string;
+  /** One "Label: value" per line, e.g. "Date of birth: 12 March 2002". Common in India and the Gulf. */
+  personal?: string;
+  declaration?: string;
 };
+
+export const DECLARATION = "I hereby declare that the information given above is true to the best of my knowledge and belief.";
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -56,6 +66,8 @@ export const sampleResume = (): Resume => ({
   ],
   skills: "SQL, Python, Power BI, Excel, Pandas, A/B testing, Statistics, Stakeholder communication",
   certifications: "Google Data Analytics Professional Certificate\nMicrosoft PL-300: Power BI Data Analyst",
+  achievements: "Finserve Spot Award, Q2 2024, for the collections dashboard\nTop 5% in a national data-science hackathon, among 12,000+ teams",
+  languages: "English (fluent), Hindi (fluent), Kannada (conversational)",
 });
 
 export const splitLines = (s: string) =>
@@ -92,5 +104,10 @@ export function resumeToText(r: Resume): string {
   }
   if (r.skills) out.push("\nSKILLS\n" + splitSkills(r.skills).join(", "));
   if (r.certifications) out.push("\nCERTIFICATIONS\n" + splitLines(r.certifications).join("\n"));
+  if (r.achievements) out.push("\nACHIEVEMENTS\n" + splitLines(r.achievements).map((x) => "- " + x).join("\n"));
+  if (r.languages) out.push("\nLANGUAGES\n" + splitSkills(r.languages).join(", "));
+  if (r.volunteering) out.push("\nVOLUNTEERING\n" + splitLines(r.volunteering).map((x) => "- " + x).join("\n"));
+  if (r.interests) out.push("\nINTERESTS\n" + splitSkills(r.interests).join(", "));
+  if (r.personal) out.push("\nPERSONAL DETAILS\n" + splitLines(r.personal).join("\n"));
   return out.join("\n");
 }

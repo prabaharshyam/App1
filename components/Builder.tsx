@@ -1,16 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import ResumePreview from "./ResumePreview";
+import ResumePreview, { type ResumeStyle } from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
 import AtsReport from "./AtsReport";
 import { Arrow, Camera, Check, Close, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
 import TemplateBrowser from "./TemplateBrowser";
 import {
   type Education, type Experience, type Project, type Resume,
-  blankEducation, blankExperience, blankProject, emptyResume, resumeToText, sampleResume, splitLines, splitSkills,
+  DECLARATION, blankEducation, blankExperience, blankProject, emptyResume, resumeToText, sampleResume, splitLines, splitSkills,
 } from "@/lib/resume";
-import { TEMPLATES, type TemplateId, getTemplate } from "@/lib/templates";
+import { TEMPLATES, type FontSet, type TemplateId, getTemplate } from "@/lib/templates";
+import { track } from "@/lib/track";
 import { atsLeftToday, hasPremium, rewritesLeft, recordAts, recordRewrite } from "@/lib/usage";
 import type { AtsResult } from "@/app/api/ats-score/route";
 import type { RewriteResult } from "@/app/api/rewrite/route";
@@ -18,12 +19,24 @@ import type { RewriteResult } from "@/app/api/rewrite/route";
 const KEY = "cvt_resume_v1";
 const KEY_T = "cvt_template_v1";
 const KEY_JD = "cvt_jd_v1";
+const KEY_S = "cvt_style_v1";
+
+const SWATCHES = ["#1c1d1f", "#16325c", "#2348e0", "#1d6fb8", "#0f766e", "#1f7a63", "#5b2a6e", "#8a2433", "#a4472b", "#8a6a1f"];
+const FONTS: { id: FontSet; label: string }[] = [
+  { id: "inter", label: "Inter" }, { id: "plex", label: "IBM Plex Sans" }, { id: "manrope", label: "Manrope" },
+  { id: "dmsans", label: "DM Sans" }, { id: "general", label: "General Sans" }, { id: "source", label: "Source Serif + Inter" },
+  { id: "garamond", label: "EB Garamond" }, { id: "lora", label: "Lora + DM Sans" }, { id: "baskerville", label: "Baskerville + Inter" },
+  { id: "spectral", label: "Spectral" }, { id: "plexserif", label: "IBM Plex Serif" },
+];
 
 type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "templates" | "headshot";
 
 export default function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const [r, setR] = useState<Resume>(() => sampleResume());
-  const [tpl, setTpl] = useState<TemplateId>("modern");
+  const [tpl, setTplRaw] = useState<TemplateId>("modern");
+  const [rs, setRs] = useState<ResumeStyle>({});
+  // A new template starts from its own colour and type; spacing is the user's and carries over.
+  const setTpl = (id: TemplateId) => { setTplRaw(id); setRs((s) => ({ density: s.density })); };
   const [jd, setJd] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [view, setView] = useState<"edit" | "preview">("edit");
@@ -48,7 +61,9 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
       const saved = localStorage.getItem(KEY);
       if (saved) setR(JSON.parse(saved));
       const t = initialTemplate || localStorage.getItem(KEY_T);
-      if (t && TEMPLATES.some((x) => x.id === t)) setTpl(t as TemplateId);
+      if (t && TEMPLATES.some((x) => x.id === t)) setTplRaw(t as TemplateId);
+      const st = localStorage.getItem(KEY_S);
+      if (st && !initialTemplate) setRs(JSON.parse(st));
       setJd(localStorage.getItem(KEY_JD) || "");
     } catch { /* ignore corrupt storage */ }
     setPremium(hasPremium());
@@ -58,10 +73,10 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
   useEffect(() => {
     if (!loaded) return;
     const t = setTimeout(() => {
-      try { localStorage.setItem(KEY, JSON.stringify(r)); localStorage.setItem(KEY_T, tpl); localStorage.setItem(KEY_JD, jd); } catch { /* ignore */ }
+      try { localStorage.setItem(KEY, JSON.stringify(r)); localStorage.setItem(KEY_T, tpl); localStorage.setItem(KEY_JD, jd); localStorage.setItem(KEY_S, JSON.stringify(rs)); } catch { /* ignore */ }
     }, 300);
     return () => clearTimeout(t);
-  }, [r, tpl, jd, loaded]);
+  }, [r, tpl, jd, rs, loaded]);
 
   const set = <K extends keyof Resume>(k: K, v: Resume[K]) => setR((p) => ({ ...p, [k]: v }));
   const updList = <T extends { id: string }>(k: "experience" | "education" | "projects", id: string, patch: Partial<T>) =>
@@ -84,6 +99,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
     try {
       set("photo", await squarePhoto(f));
       setPhotoErr("");
+      track("photo_added", { template: tpl });
     } catch { setPhotoErr("We couldn't read that image. Try a JPG or PNG."); }
   };
 
@@ -91,11 +107,14 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
   useEffect(() => {
     const html = document.documentElement;
     const before = () => {
-      const el = document.querySelector<HTMLElement>(".print-area .resume.has-side");
+      const el = document.querySelector<HTMLElement>(".print-area .resume");
       if (!el) return;
       const cs = getComputedStyle(el);
-      html.style.setProperty("--print-side-bg", cs.getPropertyValue("--side-bg"));
-      html.style.setProperty("--print-side-w", cs.getPropertyValue("--side-w"));
+      const page = cs.getPropertyValue("--page-bg").trim() || "#fff";
+      const side = el.classList.contains("has-side") ? cs.getPropertyValue("--side-bg").trim() : "";
+      html.style.setProperty("--print-page", page);
+      html.style.setProperty("--print-side-bg", side || page);
+      html.style.setProperty("--print-side-w", side ? cs.getPropertyValue("--side-w") : "0px");
       html.style.setProperty("--print-dir", el.classList.contains("L-profile") ? "270deg" : "90deg");
       html.dataset.printSide = "1";
     };
@@ -120,7 +139,8 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
   /* ---- actions ---- */
   const download = () => {
-    if (locked) { setModal("premium"); return; }
+    if (locked) { setModal("premium"); track("premium_gate", { template: tdef.id }); return; }
+    track("template_download", { template: tdef.id, premium: tdef.premium, photo: !!(tdef.photo && r.photo), custom_colour: !!rs.accent, custom_font: !!rs.font, density: rs.density ?? "normal" });
     const prev = document.title;
     document.title = `${(r.name || "Resume").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_")}_Resume`;
     window.print();
@@ -229,7 +249,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
                 <div className="b-photo-actions">
                   <button type="button" className="btn btn-xs btn-ghost" onClick={pickPhoto}><Upload /> {r.photo ? "Change" : "Upload photo"}</button>
                   {r.photo && <button type="button" className="btn btn-xs btn-ghost" onClick={() => set("photo", undefined)}><Trash /> Remove</button>}
-                  <button type="button" className="btn btn-xs btn-ghost ai-btn" onClick={() => setModal("headshot")}><Spark /> AI headshot</button>
+                  <button type="button" className="btn btn-xs btn-ghost ai-btn" onClick={() => { setModal("headshot"); track("headshot_click", { from: "photo_field", template: tpl }); }}><Spark /> AI headshot</button>
                 </div>
                 {photoErr && <p className="notice err">{photoErr}</p>}
               </div>
@@ -301,6 +321,21 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
             <T label="Certifications (one per line)" value={r.certifications} onChange={(v) => set("certifications", v)} rows={3} />
           </Section>
 
+          <Section open={open} setOpen={setOpen} id="more" title="More sections" done={!!(r.achievements || r.languages || r.volunteering || r.interests || r.personal || r.declaration)}>
+            <T label="Achievements & awards (one per line)" value={r.achievements ?? ""} onChange={(v) => set("achievements", v)} rows={3} placeholder={"Ranked 2nd of 120 in the state-level hackathon\nEmployee of the Quarter, Q1 2024"} hint="Awards, ranks, scholarships, competitions. Numbers make them land." />
+            <div className="grid2">
+              <F label="Languages" value={r.languages ?? ""} onChange={(v) => set("languages", v)} placeholder="English (fluent), Hindi, Tamil" />
+              <F label="Interests" value={r.interests ?? ""} onChange={(v) => set("interests", v)} placeholder="Chess, trekking, open-source" />
+            </div>
+            <T label="Volunteering (one per line)" value={r.volunteering ?? ""} onChange={(v) => set("volunteering", v)} rows={2} placeholder="Taught spreadsheet basics to 40 students at a weekend NGO programme" />
+            <T label="Personal details (one per line)" value={r.personal ?? ""} onChange={(v) => set("personal", v)} rows={3} placeholder={"Date of birth: 14 March 2001\nNationality: Indian\nPassport: Available"} hint="Only add these when an employer or country asks for them, such as many Gulf and government applications." />
+            <label className="b-check">
+              <input type="checkbox" checked={!!r.declaration} onChange={(e) => set("declaration", e.target.checked ? DECLARATION : "")} />
+              <span>Add a declaration <span className="hint">(expected by many government, PSU and Gulf employers)</span></span>
+            </label>
+            {!!r.declaration && <T label="Declaration" value={r.declaration} onChange={(v) => set("declaration", v)} rows={2} />}
+          </Section>
+
           <div className="b-upsell">
             <Spark />
             <div>
@@ -322,14 +357,31 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
             </button>
             <button className="b-tplstep" onClick={() => stepTpl(1)} aria-label="Next template"><Arrow /></button>
           </div>
+          <div className="b-style" aria-label="Customise">
+            <div className="b-swatches" role="radiogroup" aria-label="Colour">
+              <button type="button" className={`b-sw b-sw-def${!rs.accent ? " on" : ""}`} style={{ background: tdef.accent }} onClick={() => setRs({ ...rs, accent: undefined })} aria-label="Template colour" title="Template colour" />
+              {SWATCHES.filter((c) => c !== tdef.accent).map((c) => (
+                <button type="button" key={c} className={`b-sw${rs.accent === c ? " on" : ""}`} style={{ background: c }} onClick={() => setRs({ ...rs, accent: c })} aria-label={`Colour ${c}`} />
+              ))}
+            </div>
+            <select className="b-sel" value={rs.font ?? ""} onChange={(e) => setRs({ ...rs, font: (e.target.value || undefined) as FontSet | undefined })} aria-label="Font">
+              <option value="">Font: template default</option>
+              {FONTS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+            </select>
+            <div className="b-seg" role="radiogroup" aria-label="Spacing">
+              {(["compact", "normal", "airy"] as const).map((d) => (
+                <button type="button" key={d} className={(rs.density ?? "normal") === d ? "on" : ""} onClick={() => setRs({ ...rs, density: d })}>{d === "airy" ? "Spacious" : d === "compact" ? "Compact" : "Normal"}</button>
+              ))}
+            </div>
+          </div>
           <div className="b-paper">
-            <ScaledResume resume={r} template={tpl} watermark={locked} />
+            <ScaledResume resume={r} template={tpl} watermark={locked} style={rs} />
           </div>
           {tdef.photo && !r.photo && (
             <div className="b-photobar">
-              <Camera /> <span><strong>{tdef.name}</strong> shows your photo. Initials are used until you add one.</span>
+              <Camera /> <span><strong>{tdef.name}</strong> is designed around a photo. Add yours, or create one with AI.</span>
               <button className="btn btn-xs btn-ghost" onClick={pickPhoto}>Add photo</button>
-              <button className="btn btn-xs btn-accent" onClick={() => setModal("headshot")}><Spark /> AI headshot</button>
+              <button className="btn btn-xs btn-accent" onClick={() => { setModal("headshot"); track("headshot_click", { from: "photo_bar", template: tpl }); }}><Spark /> AI headshot</button>
             </div>
           )}
           {locked && (
@@ -347,7 +399,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
       <input ref={photoInput} type="file" accept="image/*" hidden onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ""; }} />
 
       {/* print-only full-size resume */}
-      <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} /></div>
+      <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} style={rs} /></div>
 
       {/* ---- modals ---- */}
       {modal && (
@@ -372,7 +424,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
                   It launches soon, and every pack bought before launch includes it at no extra cost.
                 </p>
                 <div className="modal-foot">
-                  <Link href="/pricing" className="btn btn-accent">See packs <Arrow /></Link>
+                  <Link href="/pricing" className="btn btn-accent" onClick={() => track("headshot_to_pricing", { template: tpl })}>See packs <Arrow /></Link>
                   <button className="btn btn-ghost" onClick={() => { setModal(null); pickPhoto(); }}><Upload /> Use my own photo</button>
                 </div>
               </>
