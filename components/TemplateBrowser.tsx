@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ScaledResume from "./ScaledResume";
 import { sampleResume } from "@/lib/resume";
-import { CATEGORIES, TEMPLATES, type TemplateDef } from "@/lib/templates";
+import { CATEGORIES, TEMPLATES, getTemplate, type TemplateDef } from "@/lib/templates";
 
 // Gallery sample uses an illustrated stand-in, so photo templates show how a headshot sits.
 const SAMPLE = { ...sampleResume(), photo: "/sample-headshot.svg" };
@@ -12,6 +12,7 @@ const FILTERS: Filter[] = ["All", "Free", ...CATEGORIES];
 
 /** Renders the resume only once the card is near the viewport: 45 live previews stay cheap. */
 function LazyThumb({ id }: { id: string }) {
+  const def = getTemplate(id);
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -22,7 +23,7 @@ function LazyThumb({ id }: { id: string }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref} className="tb-paper">{show && <ScaledResume resume={SAMPLE} template={id} />}</div>;
+  return <div ref={ref} className="tb-paper">{show && <ScaledResume resume={def.sample ? { ...SAMPLE, ...def.sample } : SAMPLE} template={id} />}</div>;
 }
 
 export default function TemplateBrowser({ onPick, selected, unlocked = false, dense = false }: {

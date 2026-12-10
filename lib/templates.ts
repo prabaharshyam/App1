@@ -8,10 +8,12 @@ export type Layout =
   | "classic" | "modern" | "compact" | "executive" | "elegant" | "bold" | "gutter"
   | "swiss" | "monogram" | "timeline" | "tint" | "headline" | "label"
   // Photo layouts
-  | "sidebar" | "panel" | "profile" | "banner" | "portrait" | "halo" | "arc";
+  | "sidebar" | "panel" | "profile" | "banner" | "portrait" | "halo" | "arc"
+  // Hand-built structures
+  | "duo" | "card" | "angle" | "highlights" | "datum" | "boxed" | "strip" | "formal";
 
 /** Layouts with a side column: contact, skills and certifications sit beside the main story. */
-export const SIDE_LAYOUTS: Layout[] = ["sidebar", "panel", "profile"];
+export const SIDE_LAYOUTS: Layout[] = ["sidebar", "panel", "profile", "duo", "strip"];
 
 export type FontSet =
   | "inter" | "plex" | "manrope" | "dmsans" | "general" | "source" | "garamond"
@@ -34,6 +36,8 @@ export type TemplateDef = {
   category: Category;
   bestFor: string;
   blurb: string;
+  /** Extra sample content for the gallery thumbnail (e.g. personal details on a formal CV). */
+  sample?: Record<string, string>;
 };
 
 export type TemplateId = string;
@@ -121,6 +125,23 @@ export const TEMPLATES: TemplateDef[] = [
   p("aurora", "Aurora", "arc", "manrope", "#5b2a6e", true, "Marketing, media, brand roles", "Deep violet curve with a confident name."),
   p("focus", "Focus", "profile", "plex", "#0f766e", true, "Engineering, data, research", "Photo and skills in a right-hand column, story on the left."),
   p("kite", "Kite", "profile", "general", "#c0262d", true, "Creative, media, founders' office", "Red top bar and a bold display name, photo on the right."),
+  // Hand-built structures
+  t("duo", "Duo", "duo", "inter", "#2348e0", false, "Modern", "Analysts, engineers, consultants", "Full-width header, then your story beside a skills column."),
+  t("tandem", "Tandem", "duo", "source", "#16325c", true, "Executive", "Managers, finance, operations", "Serif name over two calm columns with a hairline divide."),
+  t("proof", "Proof", "highlights", "inter", "#0f766e", false, "Modern", "Anyone with numbers to show", "Your three best results lifted to the top, where recruiters look first."),
+  t("results", "Results", "highlights", "plexserif", "#16325c", true, "Executive", "Sales, growth, leadership", "Highlight cards in navy and a serif name. Results first, always."),
+  t("chrono", "Chrono", "datum", "plex", "#1c1d1f", false, "Simple", "Steady career progressions", "Dates in their own column, so your timeline reads at a glance."),
+  t("tempo", "Tempo", "datum", "lora", "#8a2433", true, "Editorial", "Marketing, communications, design", "Wine-red dates beside a warm serif story."),
+  t("campus", "Campus", "boxed", "inter", "#16325c", false, "Simple", "Campus placements, PSU and government roles", "Shaded section bars and a boxed name. The format placement cells know."),
+  t("heritage", "Heritage", "boxed", "source", "#1c1d1f", true, "Simple", "Law, banking, academia", "A traditional CV with serif type and crisp section bars."),
+  t("canvas", "Canvas", "card", "dmsans", "#2348e0", true, "Modern", "Product, startups, design", "Sections as soft cards on a pale page. Modern and calm."),
+  t("pebble", "Pebble", "card", "manrope", "#0f766e", true, "Modern", "Healthcare, education, ops", "Rounded cards with teal headings, friendly and clear."),
+  t("apex", "Apex", "angle", "inter", "#2348e0", true, "Modern", "Tech sales, consulting, BD", "An angled colour header with a confident cut."),
+  t("summit", "Summit", "angle", "manrope", "#8a2433", true, "Executive", "Senior sales, brand leadership", "Deep wine angled header. Bold without shouting."),
+  t("horizon", "Horizon", "strip", "general", "#2348e0", true, "Modern", "Product, design, marketing", "Skills, education and languages in a strip under your name."),
+  t("meadow", "Meadow", "strip", "dmsans", "#1f7a63", true, "Modern", "Freshers, NGOs, sustainability", "A soft green strip that keeps the essentials up top."),
+  { ...t("formal", "Formal", "formal", "source", "#16325c", false, "Photo", "Gulf jobs, government, hospitality", "Passport-style photo, personal details and a declaration, done right."), photo: true, sample: { personal: "Date of birth: 14 March 2001\nNationality: Indian\nPassport: Available", declaration: "I hereby declare that the information given above is true to the best of my knowledge and belief." } },
+  { ...t("envoy", "Envoy", "formal", "plexserif", "#1c1d1f", true, "Photo", "Gulf and overseas roles, senior posts", "A refined formal CV with a framed photo and clean detail table."), photo: true, sample: { personal: "Date of birth: 14 March 2001\nNationality: Indian\nPassport: Available", declaration: "I hereby declare that the information given above is true to the best of my knowledge and belief." } },
   t("quartz", "Quartz", "label", "plex", "#0f766e", true, "Modern", "Engineering, QA, data", "Teal labels on IBM Plex. Precise and clear."),
 ];
 
@@ -129,6 +150,6 @@ export const PREMIUM_COUNT = TEMPLATES.length - FREE_COUNT;
 export const CATEGORIES: Category[] = ["Photo", "Simple", "Modern", "Executive", "Editorial", "Compact"];
 
 /** Six to show on the homepage, mixing free and premium. */
-export const FEATURED = ["classic", "nova", "cobalt", "executive", "vista", "atelier"];
+export const FEATURED = ["classic", "nova", "proof", "executive", "vista", "atelier"];
 
 export const getTemplate = (id: string) => TEMPLATES.find((x) => x.id === id) ?? TEMPLATES[0];
