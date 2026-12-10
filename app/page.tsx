@@ -1,3 +1,4 @@
+import { TEMPLATES } from "@/lib/templates";
 import Link from "next/link";
 import HeroVisual, { HeroWords } from "@/components/HeroVisual";
 import Compare from "@/components/Compare";
@@ -39,7 +40,7 @@ export default function Home() {
             <h1 aria-label="Get your resume shortlisted, not skipped.">
               <HeroWords lines={[[{ text: "Get" }, { text: "your" }, { text: "resume" }], [{ text: "shortlisted," }], [{ text: "not", em: true }, { text: "skipped.", em: true }]]} />
             </h1>
-            <p className="sub reveal" data-d="2">Build a clean, ATS-ready resume, see how hiring software scores it against the job, and rewrite weak bullets without making anything up.</p>
+            <p className="sub reveal" data-d="2">Get past the ATS, then win the six-second recruiter scan. CV Tweak frames your real skills, projects and results the way hiring managers read, without making anything up.</p>
             <div className="cta reveal" data-d="3">
               <Link href="/resume-builder" className="btn btn-accent btn-lg">Build my resume <Arrow /></Link>
               <Link href="/ats-score-checker" className="btn btn-ghost btn-lg">Check my ATS score</Link>
@@ -64,10 +65,10 @@ export default function Home() {
           <div className="frow">
             <div className="reveal">
               <h3>A builder that shows the page as you type.</h3>
-              <p className="lead">Fill in one section at a time. The A4 preview updates live in the template you pick, on your laptop or your phone.</p>
+              <p className="lead">Fill in one section at a time. The A4 preview updates live as you type. If you&apos;re a fresher, your education and projects move up automatically, because that&apos;s what campus recruiters look for first.</p>
               <ul className="ticks">
-                <li><Tick /> Single-column layouts every ATS can read</li>
-                <li><Tick /> Start from a filled-in example, or a blank page</li>
+                <li><Tick /> {TEMPLATES.length} designs, every one readable by ATS software</li>
+                <li><Tick /> Your numbers in bold, so results catch the eye first</li>
                 <li><Tick /> Download a text-based PDF, free</li>
               </ul>
               <Link href="/resume-builder" className="btn btn-ink go">Start building <Arrow /></Link>
@@ -95,7 +96,7 @@ export default function Home() {
         <div className="wrap">
           <div className="head center reveal">
             <h2>Same experience. <span className="em-accent">Said better.</span></h2>
-            <p>The AI rewrite turns vague duties into specific, keyword-matched results, using only what&apos;s already true.</p>
+            <p>The AI rewrite turns vague duties into results a hiring manager remembers, leads each role with your strongest point, and uses the job&apos;s keywords. Only what&apos;s already true.</p>
           </div>
           <Compare />
         </div>
@@ -105,11 +106,11 @@ export default function Home() {
         <div className="wrap">
           <div className="head reveal">
             <h2>Templates recruiters read and software understands.</h2>
-            <p>Every design is single-column and ATS-friendly. Click one to start filling it in.</p>
+            <p>Clean enough for any ATS to parse. Designed for the six seconds a recruiter spends on the first look.</p>
           </div>
           <TemplateGallery />
           <p className="reveal" style={{ marginTop: 44, display: "flex", justifyContent: "center" }}>
-            <Link href="/resume-templates" className="btn btn-ghost"><Layout /> See all templates</Link>
+            <Link href="/resume-templates" className="btn btn-ghost"><Layout /> See all {TEMPLATES.length} templates</Link>
           </p>
         </div>
       </section>

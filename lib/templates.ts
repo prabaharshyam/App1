@@ -1,14 +1,97 @@
-export type TemplateId = "classic" | "modern" | "compact" | "executive" | "elegant" | "bold";
+/**
+ * Resume templates = a layout (structure) x a type pairing x an accent colour.
+ * Every layout keeps a single reading order in the HTML, so ATS software reads
+ * name → contact → sections top to bottom, whatever the visual design.
+ */
 
-export type TemplateDef = { id: TemplateId; name: string; premium: boolean; blurb: string; bestFor: string };
+export type Layout =
+  | "classic" | "modern" | "compact" | "executive" | "elegant" | "bold" | "gutter"
+  | "swiss" | "monogram" | "timeline" | "tint" | "headline" | "label";
+
+export type FontSet =
+  | "inter" | "plex" | "manrope" | "dmsans" | "general" | "source" | "garamond"
+  | "lora" | "baskerville" | "spectral" | "plexserif";
+
+export type Category = "Simple" | "Modern" | "Executive" | "Editorial" | "Compact";
+
+export type TemplateDef = {
+  id: string;
+  name: string;
+  layout: Layout;
+  font: FontSet;
+  accent: string;
+  /** Header band colours for the executive layout. */
+  band?: string;
+  bandHi?: string;
+  premium: boolean;
+  category: Category;
+  bestFor: string;
+  blurb: string;
+};
+
+export type TemplateId = string;
+
+const t = (
+  id: string, name: string, layout: Layout, font: FontSet, accent: string, premium: boolean,
+  category: Category, bestFor: string, blurb: string, band?: [string, string],
+): TemplateDef => ({ id, name, layout, font, accent, premium, category, bestFor, blurb, band: band?.[0], bandHi: band?.[1] });
 
 export const TEMPLATES: TemplateDef[] = [
-  { id: "classic", name: "Classic", premium: false, blurb: "Centred name, clean rules, timeless.", bestFor: "Any role, campus placements" },
-  { id: "modern", name: "Modern", premium: false, blurb: "Left-aligned, emerald section heads.", bestFor: "Tech, analytics, startups" },
-  { id: "compact", name: "Compact", premium: false, blurb: "Dense and tidy. Fits more on one page.", bestFor: "Experienced profiles" },
-  { id: "executive", name: "Executive", premium: true, blurb: "Ink header band with confident type.", bestFor: "Managers, senior roles" },
-  { id: "elegant", name: "Elegant", premium: true, blurb: "Editorial serif with generous spacing.", bestFor: "Marketing, design, consulting" },
-  { id: "bold", name: "Bold", premium: true, blurb: "Big name, accent rail, high contrast.", bestFor: "Sales, product, leadership" },
+  // Free
+  t("classic", "Classic", "classic", "source", "#1c1d1f", false, "Simple", "Any role, campus placements", "Centred serif name, clean rules. The safe, respected default."),
+  t("modern", "Modern", "modern", "inter", "#1f7a63", false, "Modern", "Tech, analytics, startups", "Accent rail beside your name, quiet section lines."),
+  t("compact", "Compact", "compact", "inter", "#2b4a6f", false, "Compact", "Experienced profiles", "Contact details on the right, so more fits on one page."),
+  t("cobalt", "Cobalt", "modern", "inter", "#2348e0", false, "Modern", "Engineering, product, IT services", "Crisp sans-serif with a confident blue accent."),
+  t("oxford", "Oxford", "classic", "garamond", "#1c1d1f", false, "Simple", "Law, finance, academia", "Old-style Garamond with the poise of a printed CV."),
+  t("graphite", "Graphite", "compact", "plex", "#1c1d1f", false, "Compact", "Engineers, analysts", "IBM Plex in monochrome. Dense, technical, tidy."),
+  t("consultant", "Consultant", "gutter", "source", "#16325c", false, "Executive", "Consulting, MBA, strategy", "Section names in the margin, the way consulting CVs read."),
+  t("basel", "Basel", "swiss", "manrope", "#1c1d1f", false, "Modern", "Design-minded roles, startups", "Swiss-style grid with a big name and strict alignment."),
+  t("signet", "Signet", "monogram", "dmsans", "#0f766e", false, "Modern", "Freshers, early career", "Your initials as a quiet mark, friendly and modern."),
+  t("milestone", "Milestone", "timeline", "inter", "#2348e0", false, "Modern", "Career growth stories", "A subtle timeline that shows how you've progressed."),
+  t("spotlight", "Spotlight", "headline", "general", "#0f766e", false, "Modern", "Freshers, career switchers", "Your summary up front as a statement, made for the 6-second scan."),
+
+  // Premium
+  t("executive", "Executive", "executive", "baskerville", "#8a6a1f", true, "Executive", "Managers, senior roles", "Ink header band with gold detailing.", ["#13201c", "#d4b06a"]),
+  t("sterling", "Sterling", "executive", "plexserif", "#16325c", true, "Executive", "Banking, finance leadership", "Navy band, serif name, measured and senior.", ["#16325c", "#c9d6ea"]),
+  t("boardroom", "Boardroom", "executive", "source", "#1c1d1f", true, "Executive", "CXO, directors, heads of function", "Charcoal band, warm gold title. Quietly expensive.", ["#1c1d1f", "#d4b06a"]),
+  t("midnight", "Midnight", "executive", "inter", "#1d4fbf", true, "Executive", "Tech leads, engineering managers", "Deep blue band with a bright, modern title.", ["#0b1f3a", "#9db8ff"]),
+  t("elegant", "Elegant", "elegant", "garamond", "#6b4f2a", true, "Editorial", "Marketing, design, consulting", "Editorial serif with generous spacing."),
+  t("atelier", "Atelier", "elegant", "lora", "#8a2433", true, "Editorial", "Brand, content, communications", "Lora serif with a deep wine accent."),
+  t("folio", "Folio", "elegant", "spectral", "#2f5d3a", true, "Editorial", "Writers, researchers, policy", "Book-like Spectral type, forest green details."),
+  t("verse", "Verse", "elegant", "garamond", "#16325c", true, "Editorial", "Academia, publishing, law", "Classic Garamond, navy small caps."),
+  t("bold", "Bold", "bold", "manrope", "#0e7c66", true, "Modern", "Sales, product, leadership", "Big name, full-height accent rail, high contrast."),
+  t("impact", "Impact", "bold", "inter", "#2348e0", true, "Modern", "Growth, business development", "Cobalt rail and heavy headings that get noticed."),
+  t("ember", "Ember", "bold", "manrope", "#a4472b", true, "Modern", "Marketing, creative strategy", "Warm rust rail with confident type."),
+  t("signal", "Signal", "bold", "dmsans", "#1c1d1f", true, "Modern", "Product, operations", "Black rail, white space, no noise."),
+  t("ivy", "Ivy", "classic", "baskerville", "#16325c", true, "Simple", "Finance, government, PSU roles", "Baskerville name with navy rules. Formal and trusted."),
+  t("linen", "Linen", "classic", "spectral", "#3a4a5c", true, "Simple", "HR, education, healthcare", "Soft slate tones and a gentle serif."),
+  t("harbor", "Harbor", "modern", "plex", "#1d6fb8", true, "Modern", "Cloud, DevOps, data engineering", "IBM Plex with a sky-blue rail. Engineered feel."),
+  t("sage", "Sage", "modern", "dmsans", "#2f5d3a", true, "Modern", "Sustainability, ops, supply chain", "Calm green accent with rounded, friendly type."),
+  t("ledger", "Ledger", "compact", "source", "#16325c", true, "Compact", "Accounts, CA, audit", "Serif and dense, like a well-kept ledger."),
+  t("brief", "Brief", "compact", "manrope", "#0f766e", true, "Compact", "Senior ICs with long histories", "Fits a decade on one page without feeling crowded."),
+  t("meridian", "Meridian", "gutter", "plexserif", "#0f766e", true, "Executive", "Healthcare, pharma, research", "Margin labels with teal hairlines."),
+  t("atlas", "Atlas", "gutter", "inter", "#3a4a5c", true, "Executive", "Program and project managers", "Slate margin labels on a clean sans grid."),
+  t("zurich", "Zurich", "swiss", "inter", "#c0262d", true, "Modern", "Design, architecture, media", "Swiss red accent with an oversized name."),
+  t("grid", "Grid", "swiss", "general", "#2348e0", true, "Modern", "Product design, UX, frontend", "General Sans on a strict typographic grid."),
+  t("initial", "Initial", "monogram", "manrope", "#2348e0", true, "Modern", "Startups, consulting", "Cobalt monogram and a crisp top bar."),
+  t("crest", "Crest", "monogram", "baskerville", "#8a2433", true, "Executive", "Law, hospitality, luxury retail", "Serif monogram in wine. Heritage without fuss."),
+  t("path", "Path", "timeline", "plex", "#5b2a6e", true, "Modern", "Career switchers", "A plum timeline that makes your growth obvious."),
+  t("chronicle", "Chronicle", "timeline", "source", "#8a6a1f", true, "Editorial", "Senior professionals", "Serif timeline with warm ochre markers."),
+  t("mist", "Mist", "tint", "inter", "#1d6fb8", true, "Modern", "IT, analytics, consulting", "Soft blue header panel, clean body."),
+  t("fern", "Fern", "tint", "dmsans", "#1f7a63", true, "Modern", "Freshers, internships", "Light green header that feels fresh, not loud."),
+  t("sandstone", "Sandstone", "tint", "lora", "#a4472b", true, "Editorial", "Hospitality, retail, travel", "Warm terracotta panel with a serif name."),
+  t("pitch", "Pitch", "headline", "manrope", "#2348e0", true, "Modern", "Sales, founders' office, BD", "Leads with your strongest pitch in large type."),
+  t("statement", "Statement", "headline", "source", "#16325c", true, "Executive", "Leadership, senior management", "A serif profile statement that frames everything below."),
+  t("marker", "Marker", "label", "inter", "#16325c", true, "Modern", "Operations, analytics", "Section names as solid labels. Very easy to scan."),
+  t("studio", "Studio", "label", "dmsans", "#5b2a6e", true, "Modern", "Marketing, design, content", "Plum labels with friendly geometric type."),
+  t("quartz", "Quartz", "label", "plex", "#0f766e", true, "Modern", "Engineering, QA, data", "Teal labels on IBM Plex. Precise and clear."),
 ];
 
-export const getTemplate = (id: string) => TEMPLATES.find((t) => t.id === id) ?? TEMPLATES[0];
+export const FREE_COUNT = TEMPLATES.filter((x) => !x.premium).length;
+export const PREMIUM_COUNT = TEMPLATES.length - FREE_COUNT;
+export const CATEGORIES: Category[] = ["Simple", "Modern", "Executive", "Editorial", "Compact"];
+
+/** Six to show on the homepage, mixing free and premium. */
+export const FEATURED = ["classic", "cobalt", "consultant", "executive", "atelier", "pitch"];
+
+export const getTemplate = (id: string) => TEMPLATES.find((x) => x.id === id) ?? TEMPLATES[0];

@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ResumePreview from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
 import AtsReport from "./AtsReport";
-import { Arrow, Check, Close, Download, Eye, Gauge, Lock, Logo, Pen, Plus, Spark, Trash } from "./Icons";
+import { Arrow, Check, Close, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash } from "./Icons";
+import TemplateBrowser from "./TemplateBrowser";
 import {
   type Education, type Experience, type Project, type Resume,
   blankEducation, blankExperience, blankProject, emptyResume, resumeToText, sampleResume, splitLines, splitSkills,
@@ -18,7 +19,7 @@ const KEY = "cvt_resume_v1";
 const KEY_T = "cvt_template_v1";
 const KEY_JD = "cvt_jd_v1";
 
-type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw";
+type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "templates";
 
 export default function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const [r, setR] = useState<Resume>(() => sampleResume());
@@ -68,6 +69,10 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
   const tdef = getTemplate(tpl);
   const locked = tdef.premium && !premium;
+  const stepTpl = (d: number) => {
+    const i = TEMPLATES.findIndex((x) => x.id === tdef.id);
+    setTpl(TEMPLATES[(i + d + TEMPLATES.length) % TEMPLATES.length].id);
+  };
 
   /* ---- completeness meter (local, instant, free) ---- */
   const completeness = useMemo(() => {
@@ -262,12 +267,14 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
         {/* ---- preview ---- */}
         <div className="b-preview">
-          <div className="b-tpls" role="radiogroup" aria-label="Template">
-            {TEMPLATES.map((t) => (
-              <button key={t.id} role="radio" aria-checked={tpl === t.id} className={`b-tpl${tpl === t.id ? " on" : ""}`} onClick={() => setTpl(t.id)}>
-                {t.name}{t.premium && !premium && <Lock />}
-              </button>
-            ))}
+          <div className="b-tplbar">
+            <button className="b-tplstep" onClick={() => stepTpl(-1)} aria-label="Previous template"><Arrow className="flip" /></button>
+            <button className="b-tplbtn" onClick={() => setModal("templates")}>
+              <Layout /> <span className="b-tplname">{tdef.name}</span>
+              {tdef.premium && !premium ? <span className="pill gold"><Lock /> Premium</span> : !tdef.premium ? <span className="pill green">Free</span> : null}
+              <span className="b-tplall">All {TEMPLATES.length} templates</span>
+            </button>
+            <button className="b-tplstep" onClick={() => stepTpl(1)} aria-label="Next template"><Arrow /></button>
           </div>
           <div className="b-paper">
             <ScaledResume resume={r} template={tpl} watermark={locked} />
@@ -290,8 +297,16 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
       {/* ---- modals ---- */}
       {modal && (
         <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && setModal(null)}>
-          <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+          <div className={`modal${modal === "templates" ? " modal-wide" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <button className="modal-x icon-btn" aria-label="Close" onClick={() => setModal(null)}><Close /></button>
+
+            {modal === "templates" && (
+              <>
+                <h2 className="modal-h">Choose a template</h2>
+                <p className="modal-sub">Every design is ATS-safe. Your content carries over instantly.</p>
+                <TemplateBrowser dense selected={tpl} unlocked={premium} onPick={(id) => { setTpl(id); setModal(null); }} />
+              </>
+            )}
 
             {modal === "ats" && (
               <>
