@@ -51,6 +51,7 @@ export async function askJSON<T>(opts: {
     if (err instanceof Anthropic.RateLimitError) throw new AiError(429, "We're busy right now. Please try again in a minute.");
     if (err instanceof Anthropic.BadRequestError) {
       console.error("Claude bad request:", err.message);
+      if (/api key|workspace|credit balance|billing/i.test(err.message)) throw new AiError(503, "The AI isn't available right now. Please try again soon.");
       throw new AiError(400, "We couldn't read that input. If you uploaded a PDF, try pasting the text instead.");
     }
     if (err instanceof Anthropic.AuthenticationError) {
