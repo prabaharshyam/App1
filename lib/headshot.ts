@@ -1,5 +1,8 @@
 /* AI headshot settings shared by the lab page and the API route. */
 
+/* Models are listed as "fal:<key>" or "google:<gemini model id>". Google's list is read live from the API. */
+export type ModelInfo = { key: string; name: string; maker: string; approxInr?: number };
+
 export type HeadshotModel = {
   id: string;            // fal endpoint
   name: string;
@@ -9,7 +12,7 @@ export type HeadshotModel = {
 };
 
 /* sync_mode returns images inline and keeps them out of fal's request history (privacy). */
-export const MODELS: Record<string, HeadshotModel> = {
+export const FAL_MODELS: Record<string, HeadshotModel> = {
   seedream: {
     id: "bytedance/seedream/v5.5/edit", name: "Seedream 5.5", maker: "ByteDance", approxInr: 4,
     body: (prompt, image_urls) => ({ prompt, image_urls, image_size: { width: 1024, height: 1280 }, num_images: 1, output_format: "jpeg", sync_mode: true }),

@@ -26,3 +26,7 @@
 .hl-card figcaption span { color: var(--muted); font-size: 13px; }
 .hl-card figcaption a, .hl-card figcaption button { margin-left: auto; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 0; font-family: inherit; }
 .hl-card figcaption a + button { margin-left: 0; }
+.hl-row { display: flex; gap: 8px; }
+.hl-row input { flex: 1; min-width: 0; }
+.hl-err-inline { color: var(--bad); font-size: 13px; }
+.hl-hint { color: var(--muted); font-size: 13px; }

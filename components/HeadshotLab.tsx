@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { MODELS, STYLES } from "@/lib/headshot";
+import { STYLES, type ModelInfo } from "@/lib/headshot";
 
 type Result = { status: "loading" | "done" | "error"; image?: string; seconds?: number; error?: string };
 
@@ -26,7 +26,9 @@ export default function HeadshotLab() {
   const [photos, setPhotos] = useState<string[]>([]);
   const [consent, setConsent] = useState(false);
   const [style, setStyle] = useState("studio");
-  const [picked, setPicked] = useState<string[]>(Object.keys(MODELS));
+  const [models, setModels] = useState<ModelInfo[] | null>(null);
+  const [unlockMsg, setUnlockMsg] = useState("");
+  const [picked, setPicked] = useState<string[]>([]);
   const [results, setResults] = useState<Record<string, Result>>({});
   const input = useRef<HTMLInputElement>(null);
 
@@ -35,6 +37,20 @@ export default function HeadshotLab() {
     const added = await Promise.all(Array.from(files).slice(0, 3).map(shrink)).catch(() => []);
     setPhotos(p => [...p, ...added].slice(0, 3));
     if (input.current) input.current.value = "";
+  }
+
+  async function unlock() {
+    setUnlockMsg("Checking…");
+    try {
+      const res = await fetch("/api/headshot", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password, action: "models" }) });
+      const data = await res.json().catch(() => ({ error: `Error ${res.status}` }));
+      if (!res.ok) { setModels(null); setUnlockMsg(data.error); return; }
+      const list: ModelInfo[] = data.models;
+      setModels(list);
+      const google = list.filter(m => m.key.startsWith("google:")).map(m => m.key);
+      setPicked(google.length ? google : list.map(m => m.key));
+      setUnlockMsg(list.length ? "" : "Unlocked, but no image models are available. Check the API keys in Vercel.");
+    } catch { setUnlockMsg("Network error. Try again."); }
   }
 
   async function run(model: string) {
@@ -52,15 +68,19 @@ export default function HeadshotLab() {
   }
 
   const busy = Object.values(results).some(r => r.status === "loading");
-  const ready = password && photos.length > 0 && consent && picked.length > 0 && !busy;
-  const cost = picked.reduce((n, m) => n + MODELS[m].approxInr, 0);
+  const ready = models && photos.length > 0 && consent && picked.length > 0 && !busy;
+  const byKey = Object.fromEntries((models ?? []).map(m => [m.key, m]));
 
   return (
     <div className="hl">
       <div className="hl-form">
         <label className="hl-field">
           <span>Lab password</span>
-          <input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" />
+          <div className="hl-row">
+            <input type="password" value={password} onChange={e => { setPassword(e.target.value); setModels(null); }} onKeyDown={e => e.key === "Enter" && password && unlock()} autoComplete="current-password" />
+            <button type="button" className="btn btn-ink btn-sm" disabled={!password} onClick={unlock}>{models ? "Unlocked" : "Unlock"}</button>
+          </div>
+          {unlockMsg && <small className="hl-err-inline">{unlockMsg}</small>}
         </label>
 
         <div className="hl-field">
@@ -97,17 +117,18 @@ export default function HeadshotLab() {
         <div className="hl-field">
           <span>Models to compare</span>
           <div className="hl-chips">
-            {Object.entries(MODELS).map(([k, m]) => (
-              <button type="button" key={k} className={picked.includes(k) ? "on" : ""}
-                onClick={() => setPicked(p => p.includes(k) ? p.filter(x => x !== k) : [...p, k])}>
-                {m.name} <small>{m.maker} · ~₹{m.approxInr}</small>
+            {!models && <small className="hl-hint">Unlock with the lab password to see the models.</small>}
+            {models?.map(m => (
+              <button type="button" key={m.key} className={picked.includes(m.key) ? "on" : ""}
+                onClick={() => setPicked(p => p.includes(m.key) ? p.filter(x => x !== m.key) : [...p, m.key])}>
+                {m.name} <small>{m.maker}{m.approxInr ? ` · ~₹${m.approxInr}` : ""}</small>
               </button>
             ))}
           </div>
         </div>
 
         <button type="button" className="btn btn-accent" disabled={!ready} onClick={() => picked.forEach(run)}>
-          {busy ? "Creating headshots…" : `Create ${picked.length} headshot${picked.length === 1 ? "" : "s"} (about ₹${cost})`}
+          {busy ? "Creating headshots…" : `Create ${picked.length} headshot${picked.length === 1 ? "" : "s"}`}
         </button>
         <p className="hl-note">Photos go to the image service only to make these headshots and are not saved by CV Tweak.</p>
       </div>
@@ -115,7 +136,8 @@ export default function HeadshotLab() {
       <div className="hl-results">
         {picked.map(k => {
           const r = results[k];
-          const m = MODELS[k];
+          const m = byKey[k];
+          if (!m) return null;
           return (
             <figure key={k} className="hl-card">
               <div className="hl-frame">
@@ -127,8 +149,8 @@ export default function HeadshotLab() {
               </div>
               <figcaption>
                 <strong>{m.name}</strong> <span>{m.maker}{r?.seconds ? ` · ${r.seconds}s` : ""}</span>
-                {r?.status === "done" && <a href={r.image} download={`headshot-${k}-${style}.jpg`}>Download</a>}
-                {r && r.status !== "loading" && <button type="button" onClick={() => run(k)} disabled={!password || !photos.length || !consent}>Again</button>}
+                {r?.status === "done" && <a href={r.image} download={`headshot-${k.replace(/[^a-z0-9.-]+/gi, "-")}-${style}.jpg`}>Download</a>}
+                {r && r.status !== "loading" && <button type="button" onClick={() => run(k)} disabled={!models || !photos.length || !consent}>Again</button>}
               </figcaption>
             </figure>
           );
