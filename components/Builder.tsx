@@ -1,0 +1,404 @@
+"use client";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import ResumePreview from "./ResumePreview";
+import ScaledResume from "./ScaledResume";
+import AtsReport from "./AtsReport";
+import { Arrow, Check, Close, Download, Eye, Gauge, Lock, Logo, Pen, Plus, Spark, Trash } from "./Icons";
+import {
+  type Education, type Experience, type Project, type Resume,
+  blankEducation, blankExperience, blankProject, emptyResume, resumeToText, sampleResume, splitLines, splitSkills,
+} from "@/lib/resume";
+import { TEMPLATES, type TemplateId, getTemplate } from "@/lib/templates";
+import { atsLeftToday, hasPremium, rewritesLeft, recordAts, recordRewrite } from "@/lib/usage";
+import type { AtsResult } from "@/app/api/ats-score/route";
+import type { RewriteResult } from "@/app/api/rewrite/route";
+
+const KEY = "cvt_resume_v1";
+const KEY_T = "cvt_template_v1";
+const KEY_JD = "cvt_jd_v1";
+
+type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw";
+
+export default function Builder({ initialTemplate }: { initialTemplate?: string }) {
+  const [r, setR] = useState<Resume>(() => sampleResume());
+  const [tpl, setTpl] = useState<TemplateId>("modern");
+  const [jd, setJd] = useState("");
+  const [loaded, setLoaded] = useState(false);
+  const [view, setView] = useState<"edit" | "preview">("edit");
+  const [open, setOpen] = useState<string>("basics");
+  const [modal, setModal] = useState<Modal>(null);
+  const [premium, setPremium] = useState(false);
+
+  const [ats, setAts] = useState<AtsResult | null>(null);
+  const [atsBusy, setAtsBusy] = useState(false);
+  const [atsErr, setAtsErr] = useState("");
+
+  const [rw, setRw] = useState<RewriteResult | null>(null);
+  const [rwBusy, setRwBusy] = useState(false);
+  const [rwErr, setRwErr] = useState("");
+  const [rwPick, setRwPick] = useState<Record<string, boolean>>({});
+
+  /* ---- load / save ---- */
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved) setR(JSON.parse(saved));
+      const t = initialTemplate || localStorage.getItem(KEY_T);
+      if (t && TEMPLATES.some((x) => x.id === t)) setTpl(t as TemplateId);
+      setJd(localStorage.getItem(KEY_JD) || "");
+    } catch { /* ignore corrupt storage */ }
+    setPremium(hasPremium());
+    setLoaded(true);
+  }, [initialTemplate]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    const t = setTimeout(() => {
+      try { localStorage.setItem(KEY, JSON.stringify(r)); localStorage.setItem(KEY_T, tpl); localStorage.setItem(KEY_JD, jd); } catch { /* ignore */ }
+    }, 300);
+    return () => clearTimeout(t);
+  }, [r, tpl, jd, loaded]);
+
+  const set = <K extends keyof Resume>(k: K, v: Resume[K]) => setR((p) => ({ ...p, [k]: v }));
+  const updList = <T extends { id: string }>(k: "experience" | "education" | "projects", id: string, patch: Partial<T>) =>
+    setR((p) => ({ ...p, [k]: (p[k] as unknown as T[]).map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
+  const delList = (k: "experience" | "education" | "projects", id: string) =>
+    setR((p) => ({ ...p, [k]: (p[k] as { id: string }[]).filter((x) => x.id !== id) }));
+
+  const tdef = getTemplate(tpl);
+  const locked = tdef.premium && !premium;
+
+  /* ---- completeness meter (local, instant, free) ---- */
+  const completeness = useMemo(() => {
+    const checks = [
+      !!r.name, !!r.email, !!r.phone, !!r.title,
+      r.summary.split(/\s+/).filter(Boolean).length >= 20,
+      r.experience.some((e) => splitLines(e.bullets).length >= 2) || r.projects.some((p) => splitLines(p.bullets).length >= 1),
+      r.education.some((e) => e.degree && e.school),
+      splitSkills(r.skills).length >= 6,
+      !/\b(i|my|me)\b/i.test(r.summary),
+    ];
+    return Math.round((checks.filter(Boolean).length / checks.length) * 100);
+  }, [r]);
+
+  /* ---- actions ---- */
+  const download = () => {
+    if (locked) { setModal("premium"); return; }
+    const prev = document.title;
+    document.title = `${(r.name || "Resume").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_")}_Resume`;
+    window.print();
+    setTimeout(() => { document.title = prev; }, 500);
+  };
+
+  const runAts = useCallback(async () => {
+    if (atsLeftToday() <= 0) { setModal("limit-ats"); return; }
+    setModal("ats"); setAts(null); setAtsErr(""); setAtsBusy(true);
+    try {
+      const res = await fetch("/api/ats-score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resumeText: resumeToText(r), jobDescription: jd }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      recordAts();
+      setAts(data);
+    } catch (e) { setAtsErr((e as Error).message); } finally { setAtsBusy(false); }
+  }, [r, jd]);
+
+  const runRewrite = useCallback(async () => {
+    if (rewritesLeft() <= 0) { setModal("limit-rw"); return; }
+    setModal("rewrite"); setRw(null); setRwErr(""); setRwBusy(true);
+    const exp = r.experience.filter((e) => e.role || e.company || e.bullets);
+    const proj = r.projects.filter((p) => p.name || p.bullets);
+    try {
+      const res = await fetch("/api/rewrite", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: r.title, summary: r.summary,
+          experience: exp.map((e) => ({ role: e.role, company: e.company, bullets: splitLines(e.bullets) })),
+          projects: proj.map((p) => ({ name: p.name, bullets: splitLines(p.bullets) })),
+          skills: splitSkills(r.skills), jobDescription: jd,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      recordRewrite();
+      setRw(data);
+      const pick: Record<string, boolean> = { summary: true, skills: true };
+      exp.forEach((e) => { pick["e:" + e.id] = true; });
+      proj.forEach((p) => { pick["p:" + p.id] = true; });
+      setRwPick(pick);
+    } catch (e) { setRwErr((e as Error).message); } finally { setRwBusy(false); }
+  }, [r, jd]);
+
+  const applyRewrite = () => {
+    if (!rw) return;
+    const exp = r.experience.filter((e) => e.role || e.company || e.bullets);
+    const proj = r.projects.filter((p) => p.name || p.bullets);
+    setR((p) => ({
+      ...p,
+      summary: rwPick.summary ? rw.summary : p.summary,
+      skills: rwPick.skills && rw.skills.length ? rw.skills.join(", ") : p.skills,
+      experience: p.experience.map((e) => {
+        const i = exp.findIndex((x) => x.id === e.id);
+        return i >= 0 && rwPick["e:" + e.id] && rw.experience[i] ? { ...e, bullets: rw.experience[i].bullets.join("\n") } : e;
+      }),
+      projects: p.projects.map((pr) => {
+        const i = proj.findIndex((x) => x.id === pr.id);
+        return i >= 0 && rwPick["p:" + pr.id] && rw.projects[i] ? { ...pr, bullets: rw.projects[i].bullets.join("\n") } : pr;
+      }),
+    }));
+    setModal(null);
+  };
+
+  return (
+    <div className="builder">
+      {/* app bar */}
+      <header className="b-bar">
+        <Link className="brand" href="/"><span className="mk"><Logo /></span><span className="hide-xs">CV Tweak</span></Link>
+        <div className="b-meter" title="How complete your resume is">
+          <span className="b-meter-track"><span style={{ width: `${completeness}%` }} /></span>
+          <span className="mono">{completeness}% complete</span>
+        </div>
+        <div className="b-actions">
+          <button className="btn btn-ghost btn-sm" onClick={runAts}><Gauge /> <span className="hide-sm">ATS score</span></button>
+          <button className="btn btn-ghost btn-sm ai-btn" onClick={runRewrite}><Spark /> <span className="hide-sm">AI rewrite</span></button>
+          <button className="btn btn-ink btn-sm" onClick={download}>{locked ? <Lock /> : <Download />} <span className="hide-xs">Download PDF</span></button>
+        </div>
+      </header>
+
+      <div className={`b-body view-${view}`}>
+        {/* ---- form ---- */}
+        <div className="b-form">
+          <div className="b-intro">
+            <h1>Free resume builder</h1>
+            <p>Your resume saves automatically in this browser. Nothing to sign up for.</p>
+            <div className="b-intro-actions">
+              <button className="btn btn-xs btn-ghost" onClick={() => { if (confirm("Clear everything and start blank?")) setR(emptyResume()); }}>Start blank</button>
+              <button className="btn btn-xs btn-ghost" onClick={() => { if (confirm("Replace your resume with the example?")) setR(sampleResume()); }}>Load example</button>
+            </div>
+          </div>
+
+          <div className="b-jd">
+            <div className="b-jd-h"><Spark /><strong>Tailor to a job</strong><span className="pill">optional</span></div>
+            <textarea className="textarea" rows={3} value={jd} placeholder="Paste the job description you're applying for. Your ATS score and AI rewrite will match it." onChange={(e) => setJd(e.target.value)} />
+          </div>
+
+          <Section open={open} setOpen={setOpen} id="basics" title="Contact details" done={!!(r.name && r.email && r.phone)}>
+            <div className="grid2">
+              <F label="Full name" value={r.name} onChange={(v) => set("name", v)} placeholder="Priya Sharma" />
+              <F label="Job title you want" value={r.title} onChange={(v) => set("title", v)} placeholder="Data Analyst" />
+              <F label="Email" type="email" value={r.email} onChange={(v) => set("email", v)} placeholder="priya@email.com" />
+              <F label="Phone" value={r.phone} onChange={(v) => set("phone", v)} placeholder="+91 98765 43210" />
+              <F label="City, State" value={r.location} onChange={(v) => set("location", v)} placeholder="Pune, Maharashtra" />
+              <F label="Links" value={r.links} onChange={(v) => set("links", v)} placeholder="linkedin.com/in/you · github.com/you" />
+            </div>
+          </Section>
+
+          <Section open={open} setOpen={setOpen} id="summary" title="Professional summary" done={r.summary.split(/\s+/).filter(Boolean).length >= 20}>
+            <T label="Summary" value={r.summary} onChange={(v) => set("summary", v)} rows={4} placeholder="2–3 sentences: who you are, your strongest skills, and what you want to do next." hint="Tip: skip 'I' and clichés like 'hardworking'. Lead with skills and results." />
+          </Section>
+
+          <Section open={open} setOpen={setOpen} id="experience" title="Work experience & internships" done={r.experience.some((e) => splitLines(e.bullets).length >= 2)}>
+            {r.experience.map((e: Experience, i) => (
+              <div className="b-item" key={e.id}>
+                <div className="b-item-h"><span className="mono">#{i + 1}</span><button className="icon-btn" aria-label="Remove" onClick={() => delList("experience", e.id)}><Trash /></button></div>
+                <div className="grid2">
+                  <F label="Role" value={e.role} onChange={(v) => updList<Experience>("experience", e.id, { role: v })} placeholder="Software Engineer Intern" />
+                  <F label="Company" value={e.company} onChange={(v) => updList<Experience>("experience", e.id, { company: v })} placeholder="Infosys" />
+                  <F label="Start" value={e.start} onChange={(v) => updList<Experience>("experience", e.id, { start: v })} placeholder="Jun 2024" />
+                  <F label="End" value={e.end} onChange={(v) => updList<Experience>("experience", e.id, { end: v })} placeholder="Present" />
+                  <F label="Location" value={e.location} onChange={(v) => updList<Experience>("experience", e.id, { location: v })} placeholder="Hyderabad / Remote" wide />
+                </div>
+                <T label="What you did (one point per line)" value={e.bullets} onChange={(v) => updList<Experience>("experience", e.id, { bullets: v })} rows={4} placeholder={"Built …, which reduced … by …\nLed …"} hint="Start each line with an action verb. Add a number wherever you can." />
+              </div>
+            ))}
+            <button className="btn btn-ghost btn-sm add" onClick={() => set("experience", [...r.experience, blankExperience()])}><Plus /> Add experience</button>
+          </Section>
+
+          <Section open={open} setOpen={setOpen} id="projects" title="Projects" done={r.projects.some((p) => p.name)}>
+            {r.projects.map((p: Project, i) => (
+              <div className="b-item" key={p.id}>
+                <div className="b-item-h"><span className="mono">#{i + 1}</span><button className="icon-btn" aria-label="Remove" onClick={() => delList("projects", p.id)}><Trash /></button></div>
+                <div className="grid2">
+                  <F label="Project name" value={p.name} onChange={(v) => updList<Project>("projects", p.id, { name: v })} placeholder="College Attendance App" />
+                  <F label="Link" value={p.link} onChange={(v) => updList<Project>("projects", p.id, { link: v })} placeholder="github.com/you/project" />
+                </div>
+                <T label="What it does / your role (one point per line)" value={p.bullets} onChange={(v) => updList<Project>("projects", p.id, { bullets: v })} rows={3} />
+              </div>
+            ))}
+            <button className="btn btn-ghost btn-sm add" onClick={() => set("projects", [...r.projects, blankProject()])}><Plus /> Add project</button>
+            <p className="hint">Freshers: projects are your experience. Include 2–3 strong ones.</p>
+          </Section>
+
+          <Section open={open} setOpen={setOpen} id="education" title="Education" done={r.education.some((e) => e.degree && e.school)}>
+            {r.education.map((e: Education, i) => (
+              <div className="b-item" key={e.id}>
+                <div className="b-item-h"><span className="mono">#{i + 1}</span><button className="icon-btn" aria-label="Remove" onClick={() => delList("education", e.id)}><Trash /></button></div>
+                <div className="grid2">
+                  <F label="Degree" value={e.degree} onChange={(v) => updList<Education>("education", e.id, { degree: v })} placeholder="B.Com" />
+                  <F label="College / University" value={e.school} onChange={(v) => updList<Education>("education", e.id, { school: v })} placeholder="Christ University" />
+                  <F label="Start" value={e.start} onChange={(v) => updList<Education>("education", e.id, { start: v })} placeholder="2021" />
+                  <F label="End" value={e.end} onChange={(v) => updList<Education>("education", e.id, { end: v })} placeholder="2024" />
+                  <F label="CGPA / %" value={e.score} onChange={(v) => updList<Education>("education", e.id, { score: v })} placeholder="CGPA 8.2" wide />
+                </div>
+              </div>
+            ))}
+            <button className="btn btn-ghost btn-sm add" onClick={() => set("education", [...r.education, blankEducation()])}><Plus /> Add education</button>
+          </Section>
+
+          <Section open={open} setOpen={setOpen} id="skills" title="Skills & certifications" done={splitSkills(r.skills).length >= 6}>
+            <T label="Skills (comma separated)" value={r.skills} onChange={(v) => set("skills", v)} rows={3} placeholder="Excel, Tally, GST filing, SQL, Communication" hint="Use the exact words from the job description where they're true for you." />
+            <T label="Certifications (one per line)" value={r.certifications} onChange={(v) => set("certifications", v)} rows={3} />
+          </Section>
+
+          <div className="b-upsell">
+            <Spark />
+            <div>
+              <strong>Want it to sound sharper?</strong>
+              <p>AI rewrite turns your points into results-first bullets matched to the job. Your first one is free.</p>
+            </div>
+            <button className="btn btn-accent btn-sm" onClick={runRewrite}>Rewrite with AI</button>
+          </div>
+        </div>
+
+        {/* ---- preview ---- */}
+        <div className="b-preview">
+          <div className="b-tpls" role="radiogroup" aria-label="Template">
+            {TEMPLATES.map((t) => (
+              <button key={t.id} role="radio" aria-checked={tpl === t.id} className={`b-tpl${tpl === t.id ? " on" : ""}`} onClick={() => setTpl(t.id)}>
+                {t.name}{t.premium && !premium && <Lock />}
+              </button>
+            ))}
+          </div>
+          <div className="b-paper">
+            <ScaledResume resume={r} template={tpl} watermark={locked} />
+          </div>
+          {locked && (
+            <div className="b-lockbar"><Lock /> <span><strong>{tdef.name}</strong> is a premium template. Preview it free; download with any pack.</span> <Link href="/pricing" className="btn btn-xs btn-ink">See packs</Link></div>
+          )}
+        </div>
+      </div>
+
+      {/* mobile toggle */}
+      <div className="b-switch">
+        <button className={view === "edit" ? "on" : ""} onClick={() => setView("edit")}><Pen /> Edit</button>
+        <button className={view === "preview" ? "on" : ""} onClick={() => setView("preview")}><Eye /> Preview</button>
+      </div>
+
+      {/* print-only full-size resume */}
+      <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} /></div>
+
+      {/* ---- modals ---- */}
+      {modal && (
+        <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && setModal(null)}>
+          <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-x icon-btn" aria-label="Close" onClick={() => setModal(null)}><Close /></button>
+
+            {modal === "ats" && (
+              <>
+                <p className="tag">ATS score</p>
+                <h2 className="modal-t">{jd ? "Your match for this job" : "Your resume's ATS readiness"}</h2>
+                {!jd && <p className="hint" style={{ marginTop: 6 }}>Tip: paste a job description in &ldquo;Tailor to a job&rdquo; for a sharper, job-specific score.</p>}
+                {atsBusy && <Loading text="Reading your resume like an ATS would…" />}
+                {atsErr && <p className="notice err" style={{ marginTop: 18 }}>{atsErr}</p>}
+                {ats && <AtsReport r={ats} />}
+                {ats && <div className="modal-foot"><button className="btn btn-accent" onClick={runRewrite}><Spark /> Fix it with AI rewrite</button><button className="btn btn-ghost" onClick={() => setModal(null)}>Back to editing</button></div>}
+              </>
+            )}
+
+            {modal === "rewrite" && (
+              <>
+                <p className="tag">AI rewrite</p>
+                <h2 className="modal-t">{rw ? "Review the suggestions" : "Rewriting your resume"}</h2>
+                {rwBusy && <Loading text={jd ? "Tailoring every section to the job…" : "Sharpening every section…"} />}
+                {rwErr && <p className="notice err" style={{ marginTop: 18 }}>{rwErr}</p>}
+                {rw && (
+                  <div className="rw">
+                    {rw.notes.length > 0 && <div className="notice ok"><strong>Before you accept:</strong><ul>{rw.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></div>}
+                    <RwBlock title="Summary" on={rwPick.summary} toggle={() => setRwPick({ ...rwPick, summary: !rwPick.summary })} before={[r.summary]} after={[rw.summary]} />
+                    {r.experience.filter((e) => e.role || e.company || e.bullets).map((e, i) => (
+                      <RwBlock key={e.id} title={`${e.role || "Role"}${e.company ? ", " + e.company : ""}`} on={rwPick["e:" + e.id]} toggle={() => setRwPick({ ...rwPick, ["e:" + e.id]: !rwPick["e:" + e.id] })} before={splitLines(e.bullets)} after={rw.experience[i]?.bullets || []} />
+                    ))}
+                    {r.projects.filter((p) => p.name || p.bullets).map((p, i) => (
+                      <RwBlock key={p.id} title={p.name || "Project"} on={rwPick["p:" + p.id]} toggle={() => setRwPick({ ...rwPick, ["p:" + p.id]: !rwPick["p:" + p.id] })} before={splitLines(p.bullets)} after={rw.projects[i]?.bullets || []} />
+                    ))}
+                    {rw.skills.length > 0 && <RwBlock title="Skills (reordered by relevance)" on={rwPick.skills} toggle={() => setRwPick({ ...rwPick, skills: !rwPick.skills })} before={[splitSkills(r.skills).join(", ")]} after={[rw.skills.join(", ")]} />}
+                    <div className="modal-foot"><button className="btn btn-accent" onClick={applyRewrite}><Check /> Apply selected changes</button><button className="btn btn-ghost" onClick={() => setModal(null)}>Keep my version</button></div>
+                  </div>
+                )}
+              </>
+            )}
+
+            {(modal === "premium" || modal === "limit-rw" || modal === "limit-ats") && (
+              <>
+                <p className="tag">{modal === "premium" ? "Premium template" : "You've used your free allowance"}</p>
+                <h2 className="modal-t">
+                  {modal === "premium" && <>Download <em className="em-accent">{tdef.name}</em> with any pack</>}
+                  {modal === "limit-rw" && <>Get more <em className="em-accent">AI rewrites</em></>}
+                  {modal === "limit-ats" && <>That&apos;s today&apos;s 3 free <em className="em-accent">ATS checks</em></>}
+                </h2>
+                <p style={{ marginTop: 12, color: "var(--muted)" }}>
+                  Packs start at ₹99 for 3 AI rewrites, with all premium templates and unlimited ATS checks. One-time payment by UPI, no subscription.
+                  {modal === "premium" && " Or switch to a free template: they're just as ATS-friendly."}
+                  {modal === "limit-ats" && " Your free checks reset tomorrow."}
+                </p>
+                <div className="modal-foot">
+                  <Link href="/pricing" className="btn btn-accent">See packs <Arrow /></Link>
+                  {modal === "premium" && <button className="btn btn-ghost" onClick={() => { setTpl("modern"); setModal(null); }}>Use a free template</button>}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---- form helpers (module level so inputs keep focus while typing) ---- */
+function Section({ id, title, done, open, setOpen, children }: { id: string; title: string; done?: boolean; open: string; setOpen: (v: string) => void; children: React.ReactNode }) {
+  return (
+    <section className={`b-sec${open === id ? " open" : ""}`}>
+      <button className="b-sec-h" onClick={() => setOpen(open === id ? "" : id)} aria-expanded={open === id}>
+        <span className={`b-dot${done ? " done" : ""}`}>{done ? <Check /> : null}</span>
+        <span>{title}</span>
+        <Plus className="b-chev" />
+      </button>
+      {open === id && <div className="b-sec-b">{children}</div>}
+    </section>
+  );
+}
+function F({ label, value, onChange, placeholder, type = "text", wide }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string; wide?: boolean }) {
+  return (
+    <div className={`field${wide ? " wide" : ""}`}>
+      <label>{label}</label>
+      <input className="input" type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
+function T({ label, value, onChange, placeholder, rows = 4, hint }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; rows?: number; hint?: string }) {
+  return (
+    <div className="field wide">
+      <label>{label}</label>
+      <textarea className="textarea" rows={rows} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      {hint && <span className="hint">{hint}</span>}
+    </div>
+  );
+}
+
+function Loading({ text }: { text: string }) {
+  return <div className="loading"><span className="spinner" /> <span>{text}</span><span className="hint">This usually takes 15–30 seconds.</span></div>;
+}
+
+function RwBlock({ title, on, toggle, before, after }: { title: string; on: boolean; toggle: () => void; before: string[]; after: string[] }) {
+  return (
+    <div className={`rw-b${on ? " on" : ""}`}>
+      <label className="rw-h"><input type="checkbox" checked={!!on} onChange={toggle} /> <strong>{title}</strong></label>
+      <div className="rw-cols">
+        <div><span className="rw-k">Before</span>{before.filter(Boolean).length ? before.map((b, i) => <p key={i}>{b}</p>) : <p className="hint">Empty</p>}</div>
+        <div><span className="rw-k">After</span>{after.map((b, i) => <p key={i} dangerouslySetInnerHTML={{ __html: escapeHtml(b).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>') }} />)}</div>
+      </div>
+    </div>
+  );
+}
+
+const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
