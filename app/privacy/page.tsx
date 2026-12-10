@@ -31,7 +31,7 @@ export default function Page() {
             <h2>Deleting your data</h2>
             <p>Because your resume lives in your browser, clearing this site&apos;s data in your browser settings (or using &ldquo;Start blank&rdquo; in the builder) deletes it completely.</p>
             <h2>Questions</h2>
-            <p>Your rights under India&apos;s Digital Personal Data Protection Act, 2023 apply. If you have a question about your data, contact us and we&apos;ll respond promptly.</p>
+            <p>Your rights under India&apos;s Digital Personal Data Protection Act, 2023 apply. If you have a question about your data, <Link href="/contact">contact us</Link> and we&apos;ll respond promptly.</p>
           </div>
         </div>
       </section>
