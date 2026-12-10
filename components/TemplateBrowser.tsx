@@ -5,7 +5,8 @@ import ScaledResume from "./ScaledResume";
 import { sampleResume } from "@/lib/resume";
 import { CATEGORIES, TEMPLATES, type TemplateDef } from "@/lib/templates";
 
-const SAMPLE = sampleResume();
+// Gallery sample uses an illustrated stand-in, so photo templates show how a headshot sits.
+const SAMPLE = { ...sampleResume(), photo: "/sample-headshot.svg" };
 type Filter = "All" | "Free" | (typeof CATEGORIES)[number];
 const FILTERS: Filter[] = ["All", "Free", ...CATEGORIES];
 
@@ -63,7 +64,7 @@ export default function TemplateBrowser({ onPick, selected, unlocked = false, de
       <div className="tb-filters" role="tablist" aria-label="Filter templates">
         {FILTERS.map((f) => (
           <button key={f} role="tab" aria-selected={filter === f} className={`tb-filter${filter === f ? " on" : ""}`} onClick={() => setFilter(f)}>
-            {f} <span>{count(f)}</span>
+            {f === "Photo" ? "With photo" : f} <span>{count(f)}</span>
           </button>
         ))}
       </div>

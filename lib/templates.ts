@@ -6,13 +6,18 @@
 
 export type Layout =
   | "classic" | "modern" | "compact" | "executive" | "elegant" | "bold" | "gutter"
-  | "swiss" | "monogram" | "timeline" | "tint" | "headline" | "label";
+  | "swiss" | "monogram" | "timeline" | "tint" | "headline" | "label"
+  // Photo layouts
+  | "sidebar" | "panel" | "profile" | "banner" | "portrait" | "halo" | "arc";
+
+/** Layouts with a side column: contact, skills and certifications sit beside the main story. */
+export const SIDE_LAYOUTS: Layout[] = ["sidebar", "panel", "profile"];
 
 export type FontSet =
   | "inter" | "plex" | "manrope" | "dmsans" | "general" | "source" | "garamond"
   | "lora" | "baskerville" | "spectral" | "plexserif";
 
-export type Category = "Simple" | "Modern" | "Executive" | "Editorial" | "Compact";
+export type Category = "Photo" | "Simple" | "Modern" | "Executive" | "Editorial" | "Compact";
 
 export type TemplateDef = {
   id: string;
@@ -24,6 +29,8 @@ export type TemplateDef = {
   band?: string;
   bandHi?: string;
   premium: boolean;
+  /** Shows the candidate's photo (initials if none is added). */
+  photo?: boolean;
   category: Category;
   bestFor: string;
   blurb: string;
@@ -35,6 +42,12 @@ const t = (
   id: string, name: string, layout: Layout, font: FontSet, accent: string, premium: boolean,
   category: Category, bestFor: string, blurb: string, band?: [string, string],
 ): TemplateDef => ({ id, name, layout, font, accent, premium, category, bestFor, blurb, band: band?.[0], bandHi: band?.[1] });
+
+/** Photo templates: creative designs that show a headshot. */
+const p = (
+  id: string, name: string, layout: Layout, font: FontSet, accent: string, premium: boolean,
+  bestFor: string, blurb: string, band?: [string, string],
+): TemplateDef => ({ ...t(id, name, layout, font, accent, premium, "Photo", bestFor, blurb, band), photo: true });
 
 export const TEMPLATES: TemplateDef[] = [
   // Free
@@ -84,14 +97,38 @@ export const TEMPLATES: TemplateDef[] = [
   t("statement", "Statement", "headline", "source", "#16325c", true, "Executive", "Leadership, senior management", "A serif profile statement that frames everything below."),
   t("marker", "Marker", "label", "inter", "#16325c", true, "Modern", "Operations, analytics", "Section names as solid labels. Very easy to scan."),
   t("studio", "Studio", "label", "dmsans", "#5b2a6e", true, "Modern", "Marketing, design, content", "Plum labels with friendly geometric type."),
+  // Photo: free
+  p("nova", "Nova", "sidebar", "dmsans", "#0f766e", false, "Freshers, sales, customer roles", "Deep teal sidebar with your photo, contact and skills.", ["#0f3d3a", "#8fd8c8"]),
+  p("aura", "Aura", "banner", "inter", "#2348e0", false, "IT services, operations, Gulf jobs", "Blue header band with a round photo beside your name.", ["#1b3a8f", "#b9cbff"]),
+  p("halo", "Halo", "halo", "manrope", "#2348e0", false, "Freshers, internships, campus drives", "Centred photo with a soft halo. Friendly and confident."),
+
+  // Photo: premium
+  p("slate", "Slate", "sidebar", "inter", "#2563eb", true, "Tech, product, analytics", "Charcoal sidebar, sky-blue details, sharp sans type.", ["#1e293b", "#93c5fd"]),
+  p("plum", "Plum", "sidebar", "dmsans", "#7b3f8f", true, "Marketing, HR, content", "Rich plum sidebar with a lilac photo ring.", ["#33173f", "#e3b8f0"]),
+  p("terra", "Terra", "sidebar", "lora", "#a4472b", true, "Hospitality, retail, travel", "Warm terracotta sidebar with a serif name.", ["#4a2418", "#f0c29b"]),
+  p("regent", "Regent", "sidebar", "plexserif", "#16325c", true, "Banking, management, senior roles", "Navy sidebar with gold accents. Polished and senior.", ["#13254a", "#d4b06a"]),
+  p("blush", "Blush", "panel", "dmsans", "#b4536a", true, "Design, fashion, communications", "Soft rose side panel and a rounded portrait."),
+  p("mint", "Mint", "panel", "manrope", "#1f7a63", true, "Healthcare, education, NGOs", "Fresh mint panel that keeps skills easy to find."),
+  p("sky", "Sky", "panel", "inter", "#1d6fb8", true, "IT, support, operations", "Light blue panel, clean grid, calm and clear."),
+  p("vista", "Vista", "banner", "general", "#2348e0", true, "Startups, sales, business development", "Midnight header with a bold display name.", ["#0b1f3a", "#9db8ff"]),
+  p("coral", "Coral", "banner", "manrope", "#c2410c", true, "Marketing, events, aviation", "Warm coral header that's hard to miss.", ["#9a3412", "#fed7aa"]),
+  p("vogue", "Vogue", "portrait", "garamond", "#1c1d1f", true, "Fashion, luxury, media", "Magazine-style portrait beside an oversized serif name."),
+  p("gallery", "Gallery", "portrait", "lora", "#8a2433", true, "Architecture, interiors, arts", "Tall portrait and wine accents, like an exhibition card."),
+  p("frame", "Frame", "portrait", "inter", "#2348e0", true, "Product design, UX, creative tech", "Crisp portrait frame with a cobalt underline."),
+  p("lumen", "Lumen", "halo", "lora", "#8a6a1f", true, "Teaching, counselling, wellness", "Warm serif and a golden halo around your photo."),
+  p("wave", "Wave", "arc", "inter", "#2348e0", true, "Freshers, startups, tech sales", "A sweeping blue header with your photo on the curve."),
+  p("dune", "Dune", "arc", "dmsans", "#a4472b", true, "Hospitality, travel, customer success", "Sunset-orange curve and friendly type."),
+  p("aurora", "Aurora", "arc", "manrope", "#5b2a6e", true, "Marketing, media, brand roles", "Deep violet curve with a confident name."),
+  p("focus", "Focus", "profile", "plex", "#0f766e", true, "Engineering, data, research", "Photo and skills in a right-hand column, story on the left."),
+  p("kite", "Kite", "profile", "general", "#c0262d", true, "Creative, media, founders' office", "Red top bar and a bold display name, photo on the right."),
   t("quartz", "Quartz", "label", "plex", "#0f766e", true, "Modern", "Engineering, QA, data", "Teal labels on IBM Plex. Precise and clear."),
 ];
 
 export const FREE_COUNT = TEMPLATES.filter((x) => !x.premium).length;
 export const PREMIUM_COUNT = TEMPLATES.length - FREE_COUNT;
-export const CATEGORIES: Category[] = ["Simple", "Modern", "Executive", "Editorial", "Compact"];
+export const CATEGORIES: Category[] = ["Photo", "Simple", "Modern", "Executive", "Editorial", "Compact"];
 
 /** Six to show on the homepage, mixing free and premium. */
-export const FEATURED = ["classic", "cobalt", "consultant", "executive", "atelier", "pitch"];
+export const FEATURED = ["classic", "nova", "cobalt", "executive", "vista", "atelier"];
 
 export const getTemplate = (id: string) => TEMPLATES.find((x) => x.id === id) ?? TEMPLATES[0];

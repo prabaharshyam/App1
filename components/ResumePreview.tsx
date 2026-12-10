@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { type Resume, splitLines, splitSkills } from "@/lib/resume";
-import { getTemplate, type TemplateId } from "@/lib/templates";
+import { SIDE_LAYOUTS, getTemplate, type TemplateId } from "@/lib/templates";
 
 /**
  * Recruiters skim for numbers. Make quantified results (40,000+, 78%, ₹2 Cr, 5 hours)
@@ -88,20 +88,54 @@ export default function ResumePreview({ resume: r, template, watermark = false }
     : [S.summary, S.experience, S.projects, S.education, S.skills, S.certs];
 
   const style = { "--r-accent": def.accent, ...(def.band ? { "--r-band": def.band, "--r-band-hi": def.bandHi } : {}) } as CSSProperties;
+  const ini = initials(r.name) || "YN";
+
+  // Photo comes after the name in the HTML so ATS software reads the name first; CSS places it.
+  const photo = def.photo
+    ? r.photo
+      ? <img className="r-photo" src={r.photo} alt="" />
+      : <div className="r-photo r-photo-ini" data-initials={ini} aria-hidden="true" />
+    : null;
+
+  const name = <h1 className="r-name">{r.name || <span className="r-empty">Your Name</span>}</h1>;
+  const title = r.title && <p className="r-title">{r.title}</p>;
+  const mark = watermark && <div className="r-watermark" aria-hidden="true"><span>PREVIEW</span></div>;
+
+  if (SIDE_LAYOUTS.includes(def.layout)) {
+    // Two columns: the story (summary, experience, projects) in the main column; contact,
+    // skills, certifications and (for experienced people) education in the side column.
+    const side = fresher ? [S.skills, S.certs] : [S.education, S.skills, S.certs];
+    const main = order.filter((x) => !side.includes(x));
+    return (
+      <article className={`resume L-${def.layout} f-${def.font} has-side`} style={style} aria-label="Resume preview">
+        <div className="r-main">
+          <header className="r-head">{name}{title}</header>
+          {main}
+        </div>
+        <aside className="r-side">
+          {photo}
+          {contact.length > 0 && sec("contact", "Contact", <ul className="r-clist">{contact.map((c, i) => <li key={i}>{c}</li>)}</ul>)}
+          {side}
+        </aside>
+        {mark}
+      </article>
+    );
+  }
 
   return (
-    <article className={`resume L-${def.layout} f-${def.font}`} style={style} aria-label="Resume preview">
-      <header className="r-head" data-initials={initials(r.name) || "YN"}>
-        <h1 className="r-name">{r.name || <span className="r-empty">Your Name</span>}</h1>
-        {r.title && <p className="r-title">{r.title}</p>}
+    <article className={`resume L-${def.layout} f-${def.font}${def.photo ? " has-photo" : ""}`} style={style} aria-label="Resume preview">
+      <header className="r-head" data-initials={ini}>
+        {name}
+        {title}
         {contact.length > 0 && (
           <p className="r-contact">
             {contact.map((c, i) => <span key={i}>{c}</span>)}
           </p>
         )}
+        {photo}
       </header>
       {order}
-      {watermark && <div className="r-watermark" aria-hidden="true"><span>PREVIEW</span></div>}
+      {mark}
     </article>
   );
 }
