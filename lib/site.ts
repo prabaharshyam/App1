@@ -16,3 +16,13 @@ export const PAY_LINKS = {
   pro: process.env.NEXT_PUBLIC_PAY_LINK_249 || "",
 };
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+
+// Business details shown on /contact (needed for payment-gateway verification).
+// Fill in address and phone before submitting to Razorpay; empty fields are hidden.
+export const BUSINESS = {
+  brand: SITE_NAME,
+  owner: "Zereh Ventures",
+  address: "",
+  phone: "",
+  email: CONTACT_EMAIL,
+};
