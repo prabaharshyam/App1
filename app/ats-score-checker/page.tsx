@@ -38,7 +38,6 @@ export default function Page() {
       <section className="block bg-2 ruled">
         <div className="wrap">
           <div className="head reveal">
-            <p className="tag">What we check</p>
             <h2>Four things every ATS <span className="em-accent">cares about.</span></h2>
           </div>
           <div className="steps" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}>
@@ -52,11 +51,11 @@ export default function Page() {
 
       <section className="block">
         <div className="wrap">
-          <div className="head center reveal"><p className="tag">Questions</p><h2>About ATS <span className="em-accent">scores.</span></h2></div>
+          <div className="head center reveal"><h2>About ATS <span className="em-accent">scores.</span></h2></div>
           <div className="reveal"><Faq items={FAQS} /></div>
         </div>
       </section>
-      <FinalCta title={<>Turn your score into <span className="em-grad">an interview.</span></>} body="Build a clean, ATS-friendly resume in minutes, free." />
+      <FinalCta title={<>Turn your score into an interview.</>} body="Build a clean, ATS-friendly resume in minutes, free." />
     </main>
   );
 }

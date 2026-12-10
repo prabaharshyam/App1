@@ -46,7 +46,7 @@ export default function SiteFooter() {
         </div>
         <div className="foot-bottom">
           <span>© {new Date().getFullYear()} CV Tweak, a brand of Zereh Ventures. Made in India.</span>
-          <span>Your resume stays in your browser. We never sell your data.</span>
+          <span>We never sell your data.</span>
         </div>
       </div>
     </footer>

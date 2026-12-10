@@ -1,8 +1,13 @@
 type P = { className?: string };
 const s = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
+/** CV Tweak mark: two stacked resume sheets, the front one ticked. */
 export const Logo = (p: P) => (
-  <svg viewBox="0 0 24 24" {...s} strokeWidth={2.1} {...p}><path d="M4 8h10M18 8h2M4 16h2M10 16h10" /><circle cx="15" cy="8" r="2.4" /><circle cx="8" cy="16" r="2.4" /></svg>
+  <svg viewBox="0 0 32 32" aria-hidden="true" {...p}>
+    <rect x="11" y="2.5" width="17" height="22" rx="4.2" fill="#0b1220" />
+    <rect x="4" y="7.5" width="17" height="22" rx="4.2" fill="#2348e0" />
+    <path d="M8.6 18.9l3.1 3.1 5.4-6.3" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 );
 export const Arrow = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
 export const Check = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M20 6L9 17l-5-5" /></svg>);

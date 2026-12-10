@@ -85,7 +85,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {p.faqs.length > 0 && (
         <section className="block bg-2 ruled" style={{ paddingBlock: 80 }}>
           <div className="wrap">
-            <div className="head center"><p className="tag">FAQ</p><h2>Quick <span className="em-accent">answers.</span></h2></div>
+            <div className="head center"><h2>Quick <span className="em-accent">answers.</span></h2></div>
             <Faq items={p.faqs} />
           </div>
         </section>
@@ -94,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {related.length > 0 && (
         <section className="block" style={{ paddingBottom: 0 }}>
           <div className="wrap">
-            <div className="head"><p className="tag">Keep reading</p></div>
+            <div className="head"><h2>Keep reading</h2></div>
             <div className="post-grid">
               {related.map((r) => (
                 <Link key={r.slug} href={`/blog/${r.slug}`} className="post-card">
@@ -107,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
         </section>
       )}
-      <FinalCta title={<>Put this advice <span className="em-grad">to work.</span></>} body="Build an ATS-friendly resume in minutes with the free CV Tweak builder." />
+      <FinalCta title={<>Put this advice to work.</>} body="Build an ATS-friendly resume in minutes with the free CV Tweak builder." />
     </main>
   );
 }

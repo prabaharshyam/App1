@@ -32,7 +32,7 @@ export default function Page() {
       </section>
       <section className="block bg-2 ruled" id="faq">
         <div className="wrap">
-          <div className="head center reveal"><p className="tag">Questions</p><h2>Pricing, <span className="em-accent">plainly.</span></h2></div>
+          <div className="head center reveal"><h2>Pricing, <span className="em-accent">plainly.</span></h2></div>
           <div className="reveal"><Faq items={FAQS} /></div>
         </div>
       </section>

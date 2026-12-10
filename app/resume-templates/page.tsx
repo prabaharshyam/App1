@@ -33,11 +33,11 @@ export default function Page() {
       </section>
       <section className="block bg-2 ruled">
         <div className="wrap">
-          <div className="head center reveal"><p className="tag">Choosing a format</p><h2>Resume format <span className="em-accent">questions.</span></h2></div>
+          <div className="head center reveal"><h2>Resume format <span className="em-accent">questions.</span></h2></div>
           <div className="reveal"><Faq items={FAQS} /></div>
         </div>
       </section>
-      <FinalCta title={<>Pick a template. <span className="em-grad">Fill it in.</span></>} body="Every template is free to try, and three are free to download forever." />
+      <FinalCta title={<>Pick a template. Fill it in.</>} body="Every template is free to try, and three are free to download forever." />
     </main>
   );
 }
