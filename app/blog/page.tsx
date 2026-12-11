@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BlogCover from "@/components/BlogCover";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function Page() {
           <div className="post-grid">
             {posts.map((p, i) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className={`post-card reveal${i === 0 ? " feature" : ""}`} data-d={String((i % 3) + 1)}>
+                <BlogCover slug={p.slug} className="post-cover" />
                 <span className="tag">{p.category}</span>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
