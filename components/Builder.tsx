@@ -12,7 +12,7 @@ import {
 } from "@/lib/resume";
 import { fileKind, resumeFilePayload } from "@/lib/fileText";
 import { resumeToDocx } from "@/lib/docx";
-import { type Version, type Working, MAX_VERSIONS, activeId, createVersion, ensureStore, loadStore, saveActive, setActive, updateVersion, versionName } from "@/lib/versions";
+import { type Version, type Working, MAX_VERSIONS, activeId, createBase, createVersion, ensureStore, loadStore, saveActive, setActive, updateVersion, versionName } from "@/lib/versions";
 import { TEMPLATES, type FontSet, type TemplateId, getTemplate } from "@/lib/templates";
 import { track } from "@/lib/track";
 import { atsLeftToday, hasPremium, rewritesLeft, recordAts, recordRewrite } from "@/lib/usage";
@@ -88,25 +88,38 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
   /* ---- load / save ---- */
   useEffect(() => {
-    try {
-      // The single-resume keys are the working copy; the versions store is the source of truth once it exists.
-      const saved = localStorage.getItem(KEY);
-      const st = localStorage.getItem(KEY_S);
-      const store = ensureStore({
-        resume: saved ? JSON.parse(saved) : sampleResume(),
-        template: localStorage.getItem(KEY_T) || "modern",
-        style: st ? JSON.parse(st) : {},
-        jd: localStorage.getItem(KEY_JD) || "",
-      });
-      const url = new URL(window.location.href);
-      const want = url.searchParams.get("v");
-      const v = (want && setActive(want)) || store.list.find((x) => x.id === store.active) || store.list[0];
-      applyVersion(v, initialTemplate);
-      if (want) { url.searchParams.delete("v"); window.history.replaceState(null, "", url.pathname + url.search); }
-      refreshVers();
-    } catch { /* ignore corrupt storage */ }
-    setPremium(hasPremium());
-    setLoaded(true);
+    let live = true;
+    (async () => {
+      try {
+        // The single-resume keys are the working copy; the versions store is the source of truth once it exists.
+        const url = new URL(window.location.href);
+        const want = url.searchParams.get("v");
+        const exSlug = url.searchParams.get("example");
+        // A resume example opens as its own version, so the user's own resume is never overwritten.
+        const ex = exSlug ? (await import("@/lib/examples")).getExample(exSlug) : undefined;
+        if (!live) return;
+        const saved = localStorage.getItem(KEY);
+        const st = localStorage.getItem(KEY_S);
+        const firstVisit = !saved && !loadStore();
+        const store = ensureStore({
+          resume: saved ? JSON.parse(saved) : ex && firstVisit ? ex.resume : sampleResume(),
+          template: localStorage.getItem(KEY_T) || (ex && firstVisit ? ex.template : "modern"),
+          style: st ? JSON.parse(st) : {},
+          jd: localStorage.getItem(KEY_JD) || "",
+        });
+        let v = (want && setActive(want)) || store.list.find((x) => x.id === store.active) || store.list[0];
+        if (ex && !firstVisit) {
+          v = createBase({ resume: ex.resume, template: ex.template, style: {}, jd: "" }, `Example: ${ex.role}`) || v;
+        }
+        if (ex) track("example_open", { slug: ex.slug, first_visit: firstVisit });
+        applyVersion(v, ex ? undefined : initialTemplate);
+        if (want || exSlug) { url.searchParams.delete("v"); url.searchParams.delete("example"); window.history.replaceState(null, "", url.pathname + url.search); }
+        refreshVers();
+      } catch { /* ignore corrupt storage */ }
+      setPremium(hasPremium());
+      setLoaded(true);
+    })();
+    return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTemplate]);
 

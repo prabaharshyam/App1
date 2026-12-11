@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ScaledResume from "@/components/ScaledResume";
+import { Arrow, Check, Cross, Gauge } from "@/components/Icons";
+import { Faq, FinalCta, faqJsonLd } from "@/components/Sections";
+import { EXAMPLES, getExample } from "@/lib/examples";
+import { SITE_URL } from "@/lib/site";
+import "../../builder.css";
+
+export function generateStaticParams() {
+  return EXAMPLES.map((e) => ({ slug: e.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const e = getExample((await params).slug);
+  if (!e) return {};
+  return {
+    title: `${e.role} Resume Example & Format (2026)`,
+    description: `A ${e.role.toLowerCase()} resume example for India with a ready-to-edit format, the skills recruiters search for and before-and-after bullet points. Edit it free in the CV Tweak builder.`,
+    alternates: { canonical: `/resume-examples/${e.slug}` },
+    keywords: [`${e.role.toLowerCase()} resume`, `${e.role.toLowerCase()} resume example`, `${e.role.toLowerCase()} resume format`, `${e.role.toLowerCase()} cv`, `${e.role.toLowerCase()} resume sample`],
+  };
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const e = getExample((await params).slug);
+  if (!e) notFound();
+  const others = EXAMPLES.filter((x) => x.slug !== e.slug).slice(0, 6);
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Resume examples", item: `${SITE_URL}/resume-examples` },
+      { "@type": "ListItem", position: 3, name: `${e.role} resume example`, item: `${SITE_URL}/resume-examples/${e.slug}` },
+    ],
+  };
+  return (
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([crumbs, faqJsonLd(e.faqs)]) }} />
+      <section className="page-head" style={{ paddingBottom: 40 }}>
+        <div className="wrap">
+          <p className="crumbs"><Link href="/">Home</Link> / <Link href="/resume-examples">Resume examples</Link> / <span>{e.role}</span></p>
+          <h1>{e.role} resume <span className="em-accent">example.</span></h1>
+          <p className="lede">{e.intro}</p>
+          <div className="ex-cta">
+            <Link href={`/resume-builder?example=${e.slug}`} className="btn btn-accent btn-lg">Edit this example <Arrow /></Link>
+            <Link href="/ats-score-checker" className="btn btn-ghost btn-lg"><Gauge /> Check my resume</Link>
+          </div>
+          <p className="hint" style={{ marginTop: 12 }}>Best for: {e.level}. Opens as a new copy, so your own resume stays as it is.</p>
+        </div>
+      </section>
+
+      <section style={{ paddingBottom: 80 }}>
+        <div className="wrap ex-layout">
+          <div className="ex-doc">
+            <ScaledResume resume={e.resume} template={e.template} />
+            <p className="hint">Fictional example. Names, companies and numbers are made up.</p>
+          </div>
+          <div className="ex-guide">
+            <div className="ex-block">
+              <h2>Summary</h2>
+              <p>{e.summaryTip}</p>
+              <blockquote>{e.resume.summary}</blockquote>
+            </div>
+            <div className="ex-block">
+              <h2>Bullet points: before and after</h2>
+              <p>Swap duties for results. Each strong version says what you did and what changed.</p>
+              {e.bullets.map((b) => (
+                <div className="ex-ba" key={b.weak}>
+                  <p className="weak"><Cross /> {b.weak}</p>
+                  <p className="strong"><Check /> {b.strong}</p>
+                </div>
+              ))}
+            </div>
+            <div className="ex-block">
+              <h2>Skills recruiters search for</h2>
+              <p>Use the ones you really have, in the words the job post uses.</p>
+              <div className="pf-chips">{e.skills.map((s) => <span key={s}>{s}</span>)}</div>
+            </div>
+            <div className="ex-block">
+              <h2>Tips for a {e.role.toLowerCase()} resume</h2>
+              <ul className="pf-wins">{e.tips.map((t) => <li key={t}><Check /> {t}</li>)}</ul>
+            </div>
+            <div className="ex-next">
+              <strong>Want to know how yours compares?</strong>
+              <p>Get your ATS score and a recruiter&apos;s 6-second read, free.</p>
+              <Link href="/ats-score-checker" className="btn btn-glow btn-sm">Check my resume <Arrow /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="block bg-2 ruled" style={{ paddingBlock: 80 }}>
+        <div className="wrap">
+          <div className="head center"><h2>Quick <span className="em-accent">answers.</span></h2></div>
+          <Faq items={e.faqs} />
+        </div>
+      </section>
+
+      <section className="block" style={{ paddingBottom: 0 }}>
+        <div className="wrap">
+          <div className="head"><h2>More resume examples</h2></div>
+          <div className="ex-more">
+            {others.map((o) => <Link key={o.slug} href={`/resume-examples/${o.slug}`}>{o.role} <Arrow /></Link>)}
+            <Link href="/resume-examples">All examples <Arrow /></Link>
+          </div>
+        </div>
+      </section>
+      <FinalCta title={<>Make this example yours.</>} body="Open it in the free builder, swap in your details, and download a PDF or Word file." />
+    </main>
+  );
+}
