@@ -237,8 +237,8 @@ section.block { padding-block: 112px; position: relative; }
 .tape-h .tape-mark { top: -6px; bottom: -6px; height: auto; width: 0; border-top: 0; border-left: 2px solid var(--ink); left: calc(10px + (100% - 20px) * var(--s, 0) / 100); }
 .fit-flag { position: absolute; right: calc(100% + 10px); bottom: -14px; width: 124px; text-align: right; color: var(--chalk); }
 .fit-flag b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 56px; line-height: .9; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.fit-flag span { display: block; margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--chalk-muted); }
-.fit-cap { grid-column: 3; margin-top: 12px; font-size: 12px; color: var(--chalk-muted); }
+.fit-flag span { display: block; margin-top: 8px; text-wrap: balance; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--chalk-muted); }
+.fit-flag i { display: block; margin-top: 10px; font-style: normal; font-size: 11.5px; color: var(--chalk-muted); opacity: .8; }
 /* one AI change, tacked with basting stitches until you accept it */
 .tack { position: absolute; z-index: 4; right: -8px; bottom: 0; width: min(320px, 86%); background: var(--card); color: var(--ink); border-radius: 3px; padding: 16px 18px 14px; box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 30px 50px -24px rgba(0,0,0,.65); animation: rise-in .9s var(--ease) 1.5s backwards; }
 .tack-k { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--baste); display: flex; align-items: center; gap: 8px; }

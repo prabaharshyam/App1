@@ -54,10 +54,9 @@ export default function HeroVisual() {
   return (
     <div className="fit" aria-hidden="true">
       <Tape dir="v" value={score}>
-        <span className="fit-flag"><b>{score}</b><span>ATS fit for this job</span></span>
+        <span className="fit-flag"><b>{score}</b><span>ATS fit for this job</span><i>Sample resume</i></span>
       </Tape>
       <div className="fit-sheet"><ScaledResume resume={SAMPLE} template="modern" /></div>
-      <p className="fit-cap">Sample resume and score, for illustration</p>
       <div className="tack">
         <div className="tack-k">AI rewrite, tacked for your review</div>
         <p className="tack-old">Responsible for making weekly sales reports.</p>
