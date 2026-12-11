@@ -4,8 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ResumePreview, { type ResumeStyle } from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
 import AtsReport from "./AtsReport";
-import { Arrow, Camera, Check, Close, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
+import { Arrow, Camera, Chat, Check, Close, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
 import TemplateBrowser from "./TemplateBrowser";
+import SpotlightCoach from "./SpotlightCoach";
 import {
   type Education, type Experience, type Project, type Resume,
   DECLARATION, blankEducation, blankExperience, blankProject, emptyResume, resumeToText, sampleResume, splitLines, splitSkills,
@@ -29,7 +30,7 @@ const FONTS: { id: FontSet; label: string }[] = [
   { id: "spectral", label: "Spectral" }, { id: "plexserif", label: "IBM Plex Serif" },
 ];
 
-type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "templates" | "headshot";
+type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "limit-coach" | "templates" | "headshot" | "coach";
 
 export default function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const [r, setR] = useState<Resume>(() => sampleResume());
@@ -54,6 +55,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
   const [rwBusy, setRwBusy] = useState(false);
   const [rwErr, setRwErr] = useState("");
   const [rwPick, setRwPick] = useState<Record<string, boolean>>({});
+  const coachActive = useRef(false);
 
   /* ---- load / save ---- */
   useEffect(() => {
@@ -147,6 +149,13 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
     setTimeout(() => { document.title = prev; }, 500);
   };
 
+  const openCoach = (from: string) => { setModal("coach"); track("coach_open", { from }); };
+  const closeModal = () => {
+    if (modal === "coach" && coachActive.current && !confirm("Leave coaching? Lines you've added stay on your resume.")) return;
+    coachActive.current = false;
+    setModal(null);
+  };
+
   const runAts = useCallback(async () => {
     if (atsLeftToday() <= 0) { setModal("limit-ats"); return; }
     setModal("ats"); setAts(null); setAtsErr(""); setAtsBusy(true);
@@ -215,6 +224,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
           <span className="mono">{completeness}% complete</span>
         </div>
         <div className="b-actions">
+          <button className="btn btn-accent btn-sm" onClick={() => openCoach("app_bar")}><Chat /> <span className="hide-sm">Spotlight Coach</span></button>
           <button className="btn btn-ghost btn-sm" onClick={runAts}><Gauge /> <span className="hide-sm">ATS score</span></button>
           <button className="btn btn-ghost btn-sm ai-btn" onClick={runRewrite}><Spark /> <span className="hide-sm">AI rewrite</span></button>
           <button className="btn btn-ink btn-sm" onClick={download}>{locked ? <Lock /> : <Download />} <span className="hide-xs">Download PDF</span></button>
@@ -337,12 +347,15 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
           </Section>
 
           <div className="b-upsell">
-            <Spark />
+            <Chat />
             <div>
-              <strong>Want it to sound sharper?</strong>
-              <p>AI rewrite turns your points into results-first bullets matched to the job. Your first one is free.</p>
+              <strong>Underselling yourself?</strong>
+              <p>Spotlight Coach asks you a few smart questions about your work, picked for the job you want, and turns your answers into lines recruiters notice. Your first session is free.</p>
             </div>
-            <button className="btn btn-accent btn-sm" onClick={runRewrite}>Rewrite with AI</button>
+            <div className="b-upsell-act">
+              <button className="btn btn-accent btn-sm" onClick={() => openCoach("upsell")}>Start coaching</button>
+              <button className="btn btn-ghost btn-sm" onClick={runRewrite}><Spark /> Quick AI rewrite</button>
+            </div>
           </div>
         </div>
 
@@ -403,9 +416,20 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
       {/* ---- modals ---- */}
       {modal && (
-        <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && setModal(null)}>
+        <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && modal !== "coach" && setModal(null)}>
           <div className={`modal${modal === "templates" ? " modal-wide" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-x icon-btn" aria-label="Close" onClick={() => setModal(null)}><Close /></button>
+            <button className="modal-x icon-btn" aria-label="Close" onClick={closeModal}><Close /></button>
+
+            {modal === "coach" && (
+              <SpotlightCoach
+                resume={r} jd={jd} setJd={setJd}
+                apply={(fn) => setR(fn)}
+                setActive={(v) => { coachActive.current = v; }}
+                onLimit={() => setModal("limit-coach")}
+                onCheckScore={() => { coachActive.current = false; runAts(); }}
+                onClose={() => { coachActive.current = false; setModal(null); }}
+              />
+            )}
 
             {modal === "templates" && (
               <>
@@ -437,7 +461,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
                 {atsBusy && <Loading text="Reading your resume like an ATS would…" />}
                 {atsErr && <p className="notice err" style={{ marginTop: 18 }}>{atsErr}</p>}
                 {ats && <AtsReport r={ats} />}
-                {ats && <div className="modal-foot"><button className="btn btn-accent" onClick={runRewrite}><Spark /> Fix it with AI rewrite</button><button className="btn btn-ghost" onClick={() => setModal(null)}>Back to editing</button></div>}
+                {ats && <div className="modal-foot"><button className="btn btn-accent" onClick={() => openCoach("ats_report")}><Chat /> Improve it with Spotlight Coach</button><button className="btn btn-ghost" onClick={runRewrite}><Spark /> Quick AI rewrite</button><button className="btn btn-ghost" onClick={() => setModal(null)}>Back to editing</button></div>}
               </>
             )}
 
@@ -463,16 +487,17 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
               </>
             )}
 
-            {(modal === "premium" || modal === "limit-rw" || modal === "limit-ats") && (
+            {(modal === "premium" || modal === "limit-rw" || modal === "limit-ats" || modal === "limit-coach") && (
               <>
                 <p className="tag">{modal === "premium" ? "Premium template" : "You've used your free allowance"}</p>
                 <h2 className="modal-t">
                   {modal === "premium" && <>Download <em className="em-accent">{tdef.name}</em> with any pack</>}
                   {modal === "limit-rw" && <>Get more <em className="em-accent">AI rewrites</em></>}
                   {modal === "limit-ats" && <>That&apos;s today&apos;s 3 free <em className="em-accent">ATS checks</em></>}
+                  {modal === "limit-coach" && <>Get more <em className="em-accent">coaching sessions</em></>}
                 </h2>
                 <p style={{ marginTop: 12, color: "var(--muted)" }}>
-                  Packs start at ₹99 for 3 AI rewrites, with all premium templates and unlimited ATS checks. One-time payment by UPI, no subscription.
+                  Packs start at ₹99 for 3 AI credits (each one is a coaching session or a rewrite), with all premium templates and unlimited ATS checks. One-time payment by UPI, no subscription.
                   {modal === "premium" && " Or switch to a free template: they're just as ATS-friendly."}
                   {modal === "limit-ats" && " Your free checks reset tomorrow."}
                 </p>

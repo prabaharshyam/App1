@@ -58,3 +58,23 @@ export function MiniAts() {
     </div>
   );
 }
+
+/** A still of a Spotlight Coach chat for the example resume. */
+export function MiniCoach() {
+  return (
+    <div className="scene reveal" aria-hidden="true">
+      <div className="panel mini-coach">
+        <div className="mc-k">Spotlight Coach · Data Analyst job</div>
+        <div className="mc-c">Your collections dashboard replaced 6 Excel reports. Did it change how the team worked, or save anyone time?</div>
+        <div className="mc-why">Analyst recruiters look for proof your work changed a decision.</div>
+        <div className="mc-u">Team leads saw overdue accounts daily instead of waiting for the Monday report. Recoveries went up maybe 10–15%.</div>
+        <div className="mc-c">That&apos;s a strong result. Here&apos;s your new line:</div>
+        <div className="mc-d">
+          <span className="mc-k">New line · Data Analyst, Finserve</span>
+          <p>Built a daily Power BI collections dashboard that replaced 6 manual Excel reports, letting team leads act on overdue accounts sooner and lifting recoveries by about 10–15%</p>
+          <span className="mc-btn">Add to my resume</span>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -2,7 +2,7 @@ import { TEMPLATES } from "@/lib/templates";
 import Link from "next/link";
 import HeroVisual, { HeroWords } from "@/components/HeroVisual";
 import Compare from "@/components/Compare";
-import { MiniAts, MiniBuilder } from "@/components/Features";
+import { MiniAts, MiniBuilder, MiniCoach } from "@/components/Features";
 import { Arrow, Check, Layout } from "@/components/Icons";
 import { Faq, FinalCta, PricingPlans, TemplateGallery, faqJsonLd, type QA } from "@/components/Sections";
 import { getAllPosts } from "@/lib/blog";
@@ -12,8 +12,8 @@ const FAQS: QA[] = [
   { q: "Is CV Tweak really a free resume builder?", a: "Yes. Building your resume, using the standard templates and downloading your PDF are free, with no watermark. You only pay if you want AI rewrites tailored to specific jobs or the premium templates." },
   { q: "What is an ATS score?", a: "Most companies use an applicant tracking system (ATS) to collect and filter resumes. An ATS score estimates how well your resume can be read by that software and how closely it matches the job description, so you can fix gaps before you apply." },
   { q: "Which resume format is best for freshers in India?", a: "A one-page, single-column resume with clear headings: contact details, a short summary, education, projects and internships, skills and certifications. All CV Tweak templates use this ATS-friendly structure." },
-  { q: "Will the AI make things up on my resume?", a: "No. The AI only rewrites and reframes what you have written. If a number would make a bullet stronger, it adds a placeholder like [X%] for you to fill in with the real figure. You review every change before accepting it." },
-  { q: "Is my resume data safe?", a: "When you ask for an ATS score or AI rewrite, the text is sent securely to our AI provider to process that request. It is never sold and never used to build advertising profiles." },
+  { q: "Will the AI make things up on my resume?", a: "No. The AI only rewrites and reframes what you have written. If a number would make a bullet stronger, it adds a placeholder like [X%] for you to fill in with the real figure. You review every change before accepting it. Spotlight Coach goes a step further: it asks about your real work and writes new lines only from your answers." },
+  { q: "Is my resume data safe?", a: "When you ask for an ATS score, AI rewrite or coaching session, the text is sent securely to our AI provider to process that request. It is never sold and never used to build advertising profiles." },
 ];
 
 const Tick = () => <Check />;
@@ -59,7 +59,7 @@ export default function Home() {
         <div className="wrap">
           <div className="head reveal">
             <h2>From blank page to interview call.</h2>
-            <p>Three tools that work on the same resume, so nothing gets copy-pasted between five websites.</p>
+            <p>Four tools that work on the same resume, so nothing gets copy-pasted between five websites.</p>
           </div>
 
           <div className="frow">
@@ -88,6 +88,20 @@ export default function Home() {
               <Link href="/ats-score-checker" className="btn btn-ink go">Check my score <Arrow /></Link>
             </div>
             <MiniAts />
+          </div>
+
+          <div className="frow">
+            <div className="reveal">
+              <h3>A coach that brings out your best work.</h3>
+              <p className="lead">Most people undersell what they&apos;ve done. Spotlight Coach asks you a few smart questions about your experience, picked for the job you want, and turns your answers into lines recruiters notice.</p>
+              <ul className="ticks">
+                <li><Tick /> Questions tailored to your resume and the job</li>
+                <li><Tick /> Answer by typing or speaking, rough notes are fine</li>
+                <li><Tick /> Your stories are saved for your next application</li>
+              </ul>
+              <Link href="/resume-builder" className="btn btn-ink go">Try Spotlight Coach <Arrow /></Link>
+            </div>
+            <MiniCoach />
           </div>
         </div>
       </section>
