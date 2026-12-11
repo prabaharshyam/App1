@@ -606,3 +606,17 @@ section.block.tight .head { margin-bottom: 32px; }
 .mobile-menu .mobile-tools a.tool-item { padding: 10px 6px; border-bottom: 0; font-size: 15px; }
 @media (max-width: 420px) { .mobile-tools { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .tools-menu { animation: none; } }
+
+/* Homepage guides: heading + three equal cards fit one screen. */
+.guides-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.guides-head h2 { font-size: clamp(30px, min(3.8vw, 6svh), 48px); max-width: 20ch; }
+.guides-all { flex: none; font-weight: 600; font-size: 15px; color: var(--ink); padding: 8px 2px; border-bottom: 1px solid var(--rule-2); transition: border-color .25s, color .25s; }
+.guides-all span { display: inline-block; transition: transform .3s var(--ease); }
+.guides-all:hover { border-bottom-color: var(--ink); }
+.guides-all:hover span { transform: translateX(3px); }
+.home-guides .post-card { --pad: 24px; padding: var(--pad); gap: 10px; }
+.home-guides .post-card .post-cover { aspect-ratio: 16 / 9; max-height: clamp(150px, calc(100svh - 520px), 240px); }
+.home-guides .post-card h3 { font-size: 20px; }
+.home-guides .post-card p { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 900px) { .guides-head { flex-direction: column; align-items: flex-start; } .home-guides .post-card .post-cover { max-height: none; } }
+@media (prefers-reduced-motion: reduce) { .guides-all span { transition: none; } }

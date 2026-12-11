@@ -144,14 +144,15 @@ export default function Home() {
       </section>
 
       {posts.length > 0 && (
-        <section className="block">
+        <section className="block tight guides">
           <div className="wrap">
-            <div className="head reveal">
+            <div className="guides-head reveal">
               <h2>Career guides that get to the point.</h2>
+              <Link href="/blog" className="guides-all">All guides <span aria-hidden="true">→</span></Link>
             </div>
-            <div className="post-grid">
+            <div className="post-grid home-guides">
               {posts.map((p, i) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className={`post-card reveal${i === 0 ? " feature" : ""}`} data-d={String(i + 1)}>
+                <Link key={p.slug} href={`/blog/${p.slug}`} className="post-card reveal" data-d={String(i + 1)}>
                   <BlogCover slug={p.slug} className="post-cover" />
                   <span className="tag">{p.category}</span>
                   <h3>{p.title}</h3>
