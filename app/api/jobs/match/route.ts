@@ -62,7 +62,8 @@ const SCHEMA = {
 const SYSTEM = `You match job seekers in India to open jobs. Given a resume and a numbered list of jobs (title, company, location, team), pick the jobs this person could realistically get an interview for.
 - Judge role fit first, then seniority (don't match a fresher to Senior/Staff/Lead/Manager roles, or a 10-year leader to intern roles), then skills and domain.
 - Calibrate fit honestly: 85+ only for a strong match on role, level and core skills; 65–84 a good match with a gap; 50–64 a stretch worth trying. Leave out anything below 50.
-- "why" and "gap" must be specific and grounded in the resume. Never invent experience. Simple English, no clichés.`;
+- "why" and "gap" must be specific and grounded in the resume. Never invent experience. Simple English, no clichés.
+- Address the candidate as "you" (e.g. "Your churn analysis…"). Never use he, she, him or her.`;
 
 export async function POST(req: Request) {
   if (rateLimited("jm:" + clientIp(req), 10, 60 * 60 * 1000)) {
