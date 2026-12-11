@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
+import { PAGES, breadcrumbLd, metaFor } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import { Faq, FinalCta, faqJsonLd, type QA } from "@/components/Sections";
 import TemplateBrowser from "@/components/TemplateBrowser";
 import { FREE_COUNT, TEMPLATES } from "@/lib/templates";
 
-export const metadata: Metadata = {
-  title: "Resume Templates & Formats (ATS-Friendly, Free PDF)",
-  description:
-    `${TEMPLATES.length} ATS-friendly resume templates for freshers and experienced professionals in India. ${FREE_COUNT} are free. Fill one in online and download a PDF.`,
-  alternates: { canonical: "/resume-templates" },
-  keywords: ["resume templates", "resume format", "resume format for freshers", "cv format", "ats friendly resume template", "resume format pdf"],
-};
+export const metadata: Metadata = metaFor(PAGES.templates, {
+  description: `${TEMPLATES.length} ATS-friendly resume templates for freshers and experienced professionals in India, ${FREE_COUNT} free. Fill one in online and download a PDF.`,
+});
 
 const FAQS: QA[] = [
   { q: "Which resume format is best for freshers?", a: "A one-page, reverse-chronological format with education and projects near the top works best for freshers. Keep it single-column with standard headings so applicant tracking systems can read it. CV Tweak does this automatically: if you have no full-time experience yet, your education and projects move up." },
@@ -23,12 +21,12 @@ const FAQS: QA[] = [
 export default function Page() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQS)) }} />
+      <JsonLd data={[breadcrumbLd([{ name: PAGES.templates.name, path: PAGES.templates.path }]), faqJsonLd(FAQS)]} />
       <section className="page-head">
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <span>Resume templates</span></p>
-          <h1>Pass the software. <span className="em-accent">Catch the recruiter&apos;s eye.</span></h1>
-          <p className="lede">{TEMPLATES.length} resume templates built for the 6-second scan: clear hierarchy, your results in bold, and a layout every ATS can read. Creative designs with room for your photo, too. {FREE_COUNT} are free forever.</p>
+          <h1>Resume templates that pass the software <span className="em-accent">and catch the recruiter&apos;s eye.</span></h1>
+          <p className="lede">CV Tweak has {TEMPLATES.length} ATS-friendly resume templates for job seekers in India, built for the 6-second scan: clear hierarchy, your results in bold, and a layout every ATS can read. Creative designs with room for your photo, too. {FREE_COUNT} are free forever.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 104 }}>

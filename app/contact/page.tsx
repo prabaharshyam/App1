@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { PAGES, metaFor } from "@/lib/seo";
 import Link from "next/link";
 import { BUSINESS } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact us",
-  description: "Contact CV Tweak, a brand of Zereh Ventures. Questions about the resume builder, ATS checker, payments or refunds.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = metaFor(PAGES.contact);
 
 export default function Page() {
   const rows: [string, React.ReactNode][] = [
@@ -28,7 +25,7 @@ export default function Page() {
       <section style={{ paddingBottom: 104 }}>
         <div className="wrap">
           <div className="prose">
-            <p><strong>{BUSINESS.brand} is a brand of {BUSINESS.owner}.</strong> All services, payments and refunds on this website are provided and processed by {BUSINESS.owner}.</p>
+            <p>{BUSINESS.brand} (cvtweak.in) is a free resume builder, ATS score checker and AI resume rewriter for job seekers in India. <strong>{BUSINESS.brand} is a brand of {BUSINESS.owner}.</strong> All services, payments and refunds on this website are provided and processed by {BUSINESS.owner}.</p>
             <h2>Business details</h2>
             <table>
               <tbody>

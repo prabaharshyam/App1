@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
+import { PAGES, breadcrumbLd, itemListLd, metaFor } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import BlogCover from "@/components/BlogCover";
 import { getAllPosts } from "@/lib/blog";
 
-export const metadata: Metadata = {
-  title: "Resume & Interview Guides for Job Seekers in India",
-  description: "Practical guides on writing a resume that passes ATS, and answering interview questions like 'tell me about yourself' and 'strengths and weaknesses'.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata: Metadata = metaFor(PAGES.blog);
 
 export default function Page() {
   const posts = getAllPosts();
   return (
     <main>
+      <JsonLd data={[breadcrumbLd([{ name: PAGES.blog.name, path: PAGES.blog.path }]), itemListLd("CV Tweak career guides", posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })))]} />
       <section className="page-head">
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <span>Blog</span></p>
-          <h1>Career guides that <span className="em-accent">get to the point.</span></h1>
-          <p className="lede">Resume advice and interview answers written for real job seekers in India, from campus placements to your next big move.</p>
+          <h1>Resume and interview guides that <span className="em-accent">get to the point.</span></h1>
+          <p className="lede">The CV Tweak blog has practical resume advice and interview answers for job seekers in India, from campus placements to your next big move.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 104 }}>
@@ -27,7 +26,7 @@ export default function Page() {
               <Link key={p.slug} href={`/blog/${p.slug}`} className={`post-card reveal${i === 0 ? " feature" : ""}`} data-d={String((i % 3) + 1)}>
                 <BlogCover slug={p.slug} className="post-cover" />
                 <span className="tag">{p.category}</span>
-                <h3>{p.title}</h3>
+                <h2>{p.title}</h2>
                 <p>{p.description}</p>
                 <span className="meta"><span>{p.readingTime} min read</span></span>
               </Link>

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { PAGES, metaFor } from "@/lib/seo";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { BUSINESS } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Shipping & Delivery Policy",
-  description: "CV Tweak is a digital service. Paid packs are delivered online instantly after payment. Nothing is shipped.",
-  alternates: { canonical: "/shipping-policy" },
-};
+export const metadata: Metadata = metaFor(PAGES.shipping);
 
 export default function Page() {
   return (

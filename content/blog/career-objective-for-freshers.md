@@ -1,7 +1,9 @@
 ---
 title: "Career Objective for Freshers: Formula and Examples by Degree"
+seoTitle: "Career Objective for Freshers (With Examples)"
 description: "Career objective for freshers: when to use one, a fill-in formula, examples for BTech, BCom, BBA, BSc, MBA, nursing and teaching, and rewrites."
 date: "2026-12-11"
+updated: "2026-12-11"
 category: "Resume"
 primaryKeyword: "career objective for freshers"
 keywords: ["career objective for freshers", "resume objective for freshers", "career objective for resume", "objective for fresher resume", "career objective examples"]
@@ -44,7 +46,7 @@ That does not mean freshers should never use an objective. It means the old styl
 
 In practice, the best resume objective for freshers reads almost exactly like a short summary with the target role in it. That is what the formula below produces. If you want to see the summary side in more depth, our guide to [resume summary examples](/blog/resume-summary-examples) pairs well with this one.
 
-## What a Strong Career Objective for Freshers Includes
+## What Should a Career Objective for Freshers Include?
 
 A good objective is short, specific and tied to the job. Aim for two or three lines, roughly 30 to 50 words. It should contain:
 

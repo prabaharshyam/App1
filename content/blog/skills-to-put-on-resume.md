@@ -1,5 +1,6 @@
 ---
 title: "Skills to Put on Resume: 2026 Guide With Lists for 11 Roles"
+seoTitle: "Skills to Put on Resume: Lists for 11 Roles"
 description: "Skills to put on resume in 2026: pick them from the job description, format the section for ATS, prove each one in bullets, plus skill lists for 11 roles."
 date: "2026-12-11"
 category: "Resume"

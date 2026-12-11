@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const LEGAL_UPDATED = "10 December 2026";
+export const LEGAL_UPDATED_ISO = "2026-12-10"; // keep in step with LEGAL_UPDATED (sitemap)
 
 export default function LegalPage({ crumb, title, accent, children }: { crumb: string; title: string; accent: string; children: ReactNode }) {
   return (

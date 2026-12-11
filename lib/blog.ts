@@ -9,8 +9,12 @@ export type Faq = { q: string; a: string };
 export type PostMeta = {
   slug: string;
   title: string;
+  /** Shorter <title> for search results (≤ 49 chars); the H1 keeps `title`. */
+  seoTitle?: string;
   description: string;
   date: string;
+  /** Last meaningful edit (YYYY-MM-DD). Drives dateModified and the sitemap. */
+  updated?: string;
   category: string;
   primaryKeyword: string;
   keywords: string[];
@@ -26,8 +30,10 @@ function readMeta(slug: string, data: Record<string, unknown>): PostMeta {
   return {
     slug,
     title: String(data.title || slug),
+    ...(data.seoTitle ? { seoTitle: String(data.seoTitle) } : {}),
     description: String(data.description || ""),
     date: String(data.date || "2026-12-10"),
+    ...(data.updated ? { updated: String(data.updated) } : {}),
     category: String(data.category || "Resume"),
     primaryKeyword: String(data.primaryKeyword || ""),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
@@ -47,6 +53,13 @@ export function getAllPosts(): PostMeta[] {
       return readMeta(slug, data);
     })
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
+}
+
+/** The post body as Markdown (for /llms-full.txt). */
+export function getPostMarkdown(slug: string): string {
+  const file = path.join(DIR, `${slug}.md`);
+  if (!/^[a-z0-9-]+$/.test(slug) || !fs.existsSync(file)) return "";
+  return matter(fs.readFileSync(file, "utf8")).content.trim();
 }
 
 export function getPost(slug: string): Post | null {

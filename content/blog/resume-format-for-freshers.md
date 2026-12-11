@@ -1,7 +1,9 @@
 ---
 title: "Resume Format for Freshers: Samples for BTech, BCom and MBA"
+seoTitle: "Resume Format for Freshers: BTech, BCom, MBA"
 description: "The right resume format for freshers: section order, what goes in each part, PDF vs Word, plus an annotated BTech sample and BCom and MBA versions."
 date: "2026-12-11"
+updated: "2026-12-11"
 category: "Resume"
 primaryKeyword: "resume format for freshers"
 keywords: ["resume format for freshers", "fresher resume format", "simple resume format", "resume format pdf", "resume for freshers", "best resume format for freshers"]
@@ -16,6 +18,8 @@ faqs:
   - q: "Should I mention backlogs or a gap year on my fresher resume?"
     a: "You do not need to list cleared backlogs on the resume, but answer honestly if an application form or interviewer asks, because many employers verify academic records. For a gap year, add one plain line such as Preparing for competitive exams, 2025, or a certification you completed. A short explanation is better than an unexplained gap."
 ---
+
+**Short answer:** The best resume format for freshers is a one-page, single-column, reverse-chronological layout in this order: header, a two-to-three-line summary or career objective, education, projects, internships and training, skills, then certifications and achievements. Put the most recent item first in every section, and move a strong, relevant internship above projects.
 
 If you are a fresher, your resume has a hard job: it has to show what you can do before you have a work history to prove it. The right resume format for freshers solves this by putting your strongest evidence, your education, projects and internships, exactly where a recruiter looks first. This guide walks through the format section by section: the order to use, what goes in each part, and how to keep it to one clean page.
 

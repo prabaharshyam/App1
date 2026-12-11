@@ -4,7 +4,9 @@ import BlogCover from "@/components/BlogCover";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/lib/blog";
 import { Faq, FinalCta, faqJsonLd } from "@/components/Sections";
+import JsonLd from "@/components/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { ORG_ID, abs, breadcrumbLd, isoDate, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -14,13 +16,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  return {
-    title: { absolute: p.title.length > 50 ? p.title : `${p.title} | ${SITE_NAME}` },
+  const t = p.seoTitle || p.title;
+  return pageMeta({
+    title: t,
+    absoluteTitle: t.length > 48,
+    ogTitle: p.title,
     description: p.description,
+    path: `/blog/${p.slug}`,
+    ownImage: true,
     keywords: p.keywords,
-    alternates: { canonical: `/blog/${p.slug}` },
-    openGraph: { type: "article", title: p.title, description: p.description, publishedTime: p.date, url: `/blog/${p.slug}` },
-  };
+    article: { publishedTime: isoDate(p.date), modifiedTime: isoDate(p.updated || p.date), section: p.category, tags: p.keywords },
+  });
 }
 
 const fmt = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
@@ -34,37 +40,36 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const at = all.findIndex((x) => x.slug === p.slug);
   const related = all.length > 1 ? Array.from({ length: Math.min(3, all.length - 1) }, (_, k) => all[(at + 1 + k) % all.length]) : [];
 
+  const url = abs(`/blog/${p.slug}`);
   const article = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: p.title,
     description: p.description,
-    datePublished: p.date,
-    dateModified: p.date,
-    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` } },
-    mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
+    image: [`${url}/opengraph-image`],
+    datePublished: isoDate(p.date),
+    dateModified: isoDate(p.updated || p.date),
+    author: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    articleSection: p.category,
+    keywords: p.keywords.join(", "),
+    inLanguage: "en-IN",
+    isAccessibleForFree: true,
   };
-  const crumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      { "@type": "ListItem", position: 3, name: p.title, item: `${SITE_URL}/blog/${p.slug}` },
-    ],
-  };
+  const crumbs = breadcrumbLd([{ name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }]);
   const ld = [article, crumbs, ...(p.faqs.length ? [faqJsonLd(p.faqs.map((f) => ({ q: f.q, a: f.a })))] : [])];
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <JsonLd data={ld} />
       <section className="page-head" style={{ paddingBottom: 36 }}>
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <Link href="/blog">Blog</Link> / <span>{p.category}</span></p>
           <h1 style={{ maxWidth: "22ch" }}>{p.title}</h1>
           <p className="lede">{p.description}</p>
-          <p className="hint mono" style={{ marginTop: 18 }}>{fmt(p.date)} · {p.readingTime} min read · By the {SITE_NAME} team</p>
+          <p className="hint mono" style={{ marginTop: 18 }}>{p.updated && p.updated !== p.date ? <>Updated <time dateTime={p.updated}>{fmt(p.updated)}</time></> : <time dateTime={p.date}>{fmt(p.date)}</time>} · {p.readingTime} min read · By the {SITE_NAME} team</p>
           <BlogCover slug={p.slug} className="post-hero-cover" />
         </div>
       </section>
@@ -79,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </nav>
             )}
             <div className="aside-cta">
-              <h4>Is your resume ATS-ready?</h4>
+              <h2>Is your resume ATS-ready?</h2>
               <p>Get a free score and the exact keywords you&apos;re missing.</p>
               <Link href="/ats-score-checker" className="btn btn-glow btn-sm">Check free</Link>
             </div>

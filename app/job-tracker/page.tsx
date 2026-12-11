@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
+import { PAGES, breadcrumbLd, metaFor, webAppLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import JobTracker from "@/components/JobTracker";
 import { Faq, FinalCta, faqJsonLd, type QA } from "@/components/Sections";
 import "../builder.css";
 
-export const metadata: Metadata = {
-  title: "Free Job Application Tracker with a Resume per Job",
-  description:
-    "Track every job you apply to, from applied to interview to offer, with a tailored resume version and ATS match score for each one. Free, no sign-up.",
-  alternates: { canonical: "/job-tracker" },
-  keywords: ["job application tracker", "job tracker", "track job applications", "job search tracker", "resume version for each job"],
-};
+export const metadata: Metadata = metaFor(PAGES.tracker);
 
 const FAQS: QA[] = [
   { q: "Why keep a different resume for each job?", a: "Recruiters and ATS software look for the skills and words in their own job post. A version tailored to each job, with the most relevant work first and the right keywords, gets noticeably more callbacks than one resume sent everywhere." },
@@ -22,12 +18,12 @@ const FAQS: QA[] = [
 export default function Page() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQS)) }} />
+      <JsonLd data={[webAppLd({ name: "CV Tweak Job Application Tracker", path: PAGES.tracker.path, description: PAGES.tracker.summary, features: ["Track applications from applied to offer", "A tailored resume version per job", "ATS match score per job", "Saved privately in your browser"] }), breadcrumbLd([{ name: PAGES.tracker.name, path: PAGES.tracker.path }]), faqJsonLd(FAQS)]} />
       <section className="page-head">
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <span>Job tracker</span></p>
-          <h1>Every application, with the <span className="em-accent">right resume.</span></h1>
-          <p className="lede">Track where each job stands, and keep a resume version tailored to every one of them, with its own match score. Free and private to your device.</p>
+          <h1>Track every job application with <span className="em-accent">the right resume.</span></h1>
+          <p className="lede">CV Tweak&apos;s free job application tracker shows where each job stands and keeps a resume version tailored to every one, with its own match score. It&apos;s private to your device, with no sign-up.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 96 }}>

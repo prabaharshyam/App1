@@ -11,10 +11,10 @@ export default function SiteFooter() {
         <div className="foot-grid">
           <div>
             <Link className="brand" href="/"><span className="mk"><Logo /></span>CV Tweak</Link>
-            <p className="foot-note">The free resume builder and ATS score checker made for job seekers in India.</p>
+            <p className="foot-note">CV Tweak is a free resume builder, ATS score checker and AI resume rewriter for job seekers in India.</p>
           </div>
           <div>
-            <h4>Tools</h4>
+            <h2>Tools</h2>
             <ul>
               <li><Link href="/resume-builder">Free resume builder</Link></li>
               <li><Link href="/ats-score-checker">ATS score checker</Link></li>
@@ -28,7 +28,7 @@ export default function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h4>Guides</h4>
+            <h2>Guides</h2>
             <ul>
               <li><Link href="/blog/resume-best-practices-2026">Resume best practices</Link></li>
               <li><Link href="/blog/things-not-to-put-on-resume-2026">What not to put on a resume</Link></li>
@@ -41,7 +41,7 @@ export default function SiteFooter() {
             </ul>
           </div>
           <div>
-            <h4>Company</h4>
+            <h2>Company</h2>
             <ul>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/pricing#faq">FAQ</Link></li>

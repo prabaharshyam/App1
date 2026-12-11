@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PAGES, breadcrumbLd, itemListLd, metaFor } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import ScaledResume from "@/components/ScaledResume";
 import { FinalCta } from "@/components/Sections";
@@ -15,13 +17,9 @@ const GROUPS: { id: string; title: string; slugs: string[] }[] = [
   { id: "care", title: "Teaching and healthcare", slugs: ["teacher", "staff-nurse"] },
 ];
 
-export const metadata: Metadata = {
-  title: "Resume Examples for Every Job in India (2026)",
-  description:
-    "Free resume examples for engineers, freshers, analysts, accountants, sales, HR, teachers, nurses and more, with before-and-after bullet points you can edit.",
-  alternates: { canonical: "/resume-examples" },
-  keywords: ["resume examples", "resume samples", "cv examples india", "resume format for freshers", "sample resume"],
-};
+export const metadata: Metadata = metaFor(PAGES.examples, {
+  description: `Free resume examples for ${EXAMPLES.length} jobs in India, from freshers and engineers to accountants, nurses and teachers, with before-and-after bullets.`,
+});
 
 export default function Page() {
   const placed = new Set(GROUPS.flatMap((g) => g.slugs));
@@ -31,11 +29,12 @@ export default function Page() {
   ].filter((g) => g.items.length);
   return (
     <main>
+      <JsonLd data={[breadcrumbLd([{ name: PAGES.examples.name, path: PAGES.examples.path }]), itemListLd("Resume examples", groups.flatMap((g) => g.items).map((e) => ({ name: `${e.role} resume example`, path: `/resume-examples/${e.slug}` })))]} />
       <section className="page-head">
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <span>Resume examples</span></p>
           <h1>Resume examples that get <span className="em-accent">shortlisted.</span></h1>
-          <p className="lede">Real-world examples for the jobs people in India apply for most. Each one shows what to write, the skills recruiters search for and how to turn weak bullet points into strong ones. Open any example in the builder and make it yours.</p>
+          <p className="lede">CV Tweak&apos;s resume examples cover {EXAMPLES.length} of the jobs people in India apply for most. Each one shows what to write, the skills recruiters search for and how to turn weak bullet points into strong ones. Open any example in the builder and make it yours.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 96 }}>

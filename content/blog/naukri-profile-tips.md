@@ -1,10 +1,12 @@
 ---
 title: "Naukri Profile Tips: Section-by-Section Guide With Examples"
+seoTitle: "Naukri Profile Tips: Section-by-Section Guide"
 description: "Naukri profile tips for every section: resume headline, key skills, profile summary and more, with sample text and a checklist for more recruiter views."
 date: "2026-12-11"
+updated: "2026-12-11"
 category: "Resume"
 primaryKeyword: "naukri profile tips"
-keywords: ["naukri profile tips", "how to improve naukri profile", "naukri profile summary", "naukri resume headline", "get more recruiter views on naukri", "naukri profile for freshers"]
+keywords: ["naukri profile tips", "how to improve naukri profile", "naukri profile summary", "get more recruiter views on naukri", "naukri profile for freshers"]
 readingTime: 11
 faqs:
   - q: "How often should I update my Naukri profile?"
@@ -19,11 +21,13 @@ faqs:
     a: "Treat it as a useful reminder rather than a score to chase. A complete profile simply gives recruiters more to search and more reasons to trust you. Fill every section that is relevant to you with real, specific information. A fully filled profile with vague text is less useful than a slightly shorter one where every line is clear and accurate."
 ---
 
+**Short answer:** To improve your Naukri profile, write a resume headline with your target role, experience or degree, two or three core skills and one proof point; list key skills in the exact words job postings use, because recruiters search by skill; fill in employment, education, projects and a short profile summary; and update the profile whenever something real changes.
+
 Most job seekers in India fill in their Naukri profile once, upload a resume, and never touch it again. Then they wonder why recruiters never call. These Naukri profile tips walk you through every section of the profile, in the order you see it, with sample text you can adapt and a checklist at the end. The aim is simple: make your profile easy to find in a recruiter's search and easy to trust once they open it.
 
 This guide works whether you are a BTech fresher before campus placements end, a BCom graduate looking off-campus, or a professional with a few years in IT services planning a switch.
 
-## How Recruiters Actually Use Naukri
+## How Do Recruiters Actually Use Naukri?
 
 Before editing anything, it helps to picture the other side of the screen. Recruiters on Naukri do two things: they post jobs and review applicants, and they search the candidate database directly to find people who have not applied yet.
 

@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
+import { PAGES, breadcrumbLd, metaFor, webAppLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import ProfileOptimizer from "@/components/ProfileOptimizer";
 import { Faq, FinalCta, faqJsonLd, type QA } from "@/components/Sections";
 import "../builder.css";
 
-export const metadata: Metadata = {
-  title: "Free LinkedIn & Naukri Profile Optimizer",
-  description:
-    "Turn your resume into a LinkedIn headline and About section, plus a Naukri headline, profile summary and key skills that recruiters find. Free, ready to paste.",
-  alternates: { canonical: "/linkedin-profile-optimizer" },
-  keywords: ["linkedin profile optimization", "linkedin headline generator", "linkedin about section", "naukri resume headline", "naukri profile summary", "naukri profile optimization"],
-};
+export const metadata: Metadata = metaFor(PAGES.linkedin);
 
 const FAQS: QA[] = [
   { q: "How do recruiters find profiles on LinkedIn and Naukri?", a: "They search by job title and skills, then filter by experience and location. Your headline, current title, summary and skills are what get matched, so they need the exact words recruiters type, like \"Data Analyst\" or \"Power BI\", not vague phrases." },
@@ -24,12 +20,12 @@ const FAQS: QA[] = [
 export default function Page() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQS)) }} />
+      <JsonLd data={[webAppLd({ name: "CV Tweak LinkedIn & Naukri Profile Optimizer", path: PAGES.linkedin.path, description: PAGES.linkedin.summary, features: ["LinkedIn headline", "LinkedIn About section", "Naukri resume headline", "Naukri profile summary", "Key skills"] }), breadcrumbLd([{ name: PAGES.linkedin.name, path: PAGES.linkedin.path }]), faqJsonLd(FAQS)]} />
       <section className="page-head">
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <span>LinkedIn &amp; Naukri profile optimizer</span></p>
-          <h1>Get found by recruiters on <span className="em-accent">LinkedIn and Naukri.</span></h1>
-          <p className="lede">Most recruiters search before they post a job. Turn your resume into a headline, About section, summary and skills that match what they type, ready to copy and paste.</p>
+          <h1>Optimize your profile for <span className="em-accent">LinkedIn and Naukri.</span></h1>
+          <p className="lede">CV Tweak&apos;s free profile optimizer turns your resume into a LinkedIn headline and About section, plus a Naukri headline, profile summary and key skills, in the words recruiters search for. Everything is ready to copy and paste.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 96 }}>

@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
+import { PAGES, metaFor } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How CV Tweak handles your data: your resume stays in your browser, AI requests are not stored, and we never sell or share your personal data.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = metaFor(PAGES.privacy);
 
 export default function Page() {
   return (

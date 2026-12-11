@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { PAGES, metaFor } from "@/lib/seo";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { BUSINESS, PRICING } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy",
-  description: "CV Tweak refund and cancellation policy: full refund within 7 days of purchase, no subscriptions, no auto-renewal.",
-  alternates: { canonical: "/refund-policy" },
-};
+export const metadata: Metadata = metaFor(PAGES.refund);
 
 export default function Page() {
   return (

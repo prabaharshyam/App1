@@ -1,7 +1,9 @@
 ---
 title: "Strengths and Weaknesses: Interview Answers With Examples"
+seoTitle: "Strengths and Weaknesses: Interview Answers"
 description: "Answer \"what are your strengths and weaknesses\" with honest, job-matched examples, fill-in templates and full sample answers for freshers and experienced."
 date: "2026-12-10"
+updated: "2026-12-11"
 category: "Interview"
 primaryKeyword: "strengths and weaknesses"
 keywords: ["strengths and weaknesses", "what are your strengths and weaknesses", "strengths and weaknesses for freshers", "weakness answer for interview", "examples of strengths for interview", "greatest weakness interview answer"]
@@ -19,9 +21,11 @@ faqs:
     a: "Expect it. They may ask for a specific example or how you know you have improved. Keep one real situation ready where the weakness showed up, and one recent situation where your new habit helped. Stay calm and honest. A follow-up usually means the interviewer is interested in your answer, not that it went badly."
 ---
 
+**Short answer:** For your strength, pick one the job description asks for, prove it with a short real story and link it back to the role. For your weakness, name a genuine one that is not central to the job, show its impact in one line, and spend most of your answer on what you are doing to improve. Avoid clichés like "I'm a perfectionist".
+
 "What are your strengths and weaknesses?" comes up in almost every interview, from campus placement rounds to senior hiring panels. It sounds simple, yet it trips up many good candidates, who either give a vague list ("I'm hardworking and honest") or a fake weakness that fools no one. This guide shows you how to answer the strengths and weaknesses question with substance: pick the right strength, prove it in 30 seconds, and choose a weakness that is honest without costing you the job. You also get lists, templates and full sample answers for freshers and experienced candidates.
 
-## Why interviewers ask about your strengths and weaknesses
+## Why do interviewers ask about your strengths and weaknesses?
 
 The interviewer is not trying to trap you. They are checking three things:
 

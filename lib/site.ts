@@ -1,4 +1,4 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://cv-tweak.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://cvtweak.in").replace(/\/$/, "");
 export const SITE_NAME = "CV Tweak";
 
 export const PRICING = {
