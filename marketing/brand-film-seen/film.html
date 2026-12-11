@@ -486,17 +486,18 @@ SC.rewrite = (root) => {
   const cap1 = el('div', 'cap', root, 'Illustrative. CV Tweak rewrites what you wrote. It never invents facts.'); S(cap1, V ? { fontSize: '22px', left: '0', width: W + 'px', textAlign: 'center', top: '1700px', whiteSpace: 'normal' } : { fontSize: '19px', left: '900px', top: '860px' });
   return (t, d, cx) => {
     const p = prog(t, 0, .7, eexp);
+    const K = Math.min(1, (d - .3) / 3.9);
     const q = r.items['Responsible for preparing weekly reports'];
-    if (V) S(card, { left: (W - cw) / 2 + 'px', top: lerp(H, 520 - q[1] * s + 60, p) + 'px', transform: `scale(${1 + t * .01})`, filter: `blur(${prog(t, .9, 1.4) * 10}px)` });
-    else S(card, { left: lerp(W, 980, p) + 'px', top: 230 - q[1] * s * .6 + 'px', transform: `rotateY(${lerp(-18, -6, p)}deg) scale(${1 + t * .01})`, filter: `blur(${prog(t, .9, 1.5) * 8}px)`, transformOrigin: '0 0' });
-    dim.style.opacity = prog(t, .9, 1.4) * .86;
-    big.style.opacity = prog(t, 1.0, 1.4);
-    S(strike, { width: prog(t, 1.5, 1.9, eio) * 100 + '%' });
-    bf.style.opacity = lerp(1, .45, prog(t, 1.9, 2.3));
-    afl.style.opacity = prog(t, 1.9, 2.2);
-    const n = words.length; words.forEach((w, i) => { const a = 2.0 + i * (Math.min(1.2, d - 2.6) / n); const pp = eo5((t - a) / .4); S(w, { opacity: pp, transform: `translateY(${(1 - pp) * 18}px)`, filter: `blur(${(1 - pp) * 8}px)` }); });
+    if (V) S(card, { left: (W - cw) / 2 + 'px', top: lerp(H, 520 - q[1] * s + 60, p) + 'px', transform: `scale(${1 + t * .01})`, filter: `blur(${prog(t, .9 * K, 1.4 * K) * 10}px)` });
+    else S(card, { left: lerp(W, 980, p) + 'px', top: 230 - q[1] * s * .6 + 'px', transform: `rotateY(${lerp(-18, -6, p)}deg) scale(${1 + t * .01})`, filter: `blur(${prog(t, .9 * K, 1.5 * K) * 8}px)`, transformOrigin: '0 0' });
+    dim.style.opacity = prog(t, .9 * K, 1.4 * K) * .86;
+    big.style.opacity = prog(t, 1.0 * K, 1.4 * K);
+    S(strike, { width: prog(t, 1.5 * K, 1.9 * K, eio) * 100 + '%' });
+    bf.style.opacity = lerp(1, .45, prog(t, 1.9 * K, 2.3 * K));
+    afl.style.opacity = prog(t, 1.9 * K, 2.2 * K);
+    const n = words.length; words.forEach((w, i) => { const a = 2.0 * K + i * (Math.min(1.2, d - 2.0 * K - 1.0) / n); const pp = eo5((t - a) / .4); S(w, { opacity: pp, transform: `translateY(${(1 - pp) * 18}px)`, filter: `blur(${(1 - pp) * 8}px)` }); });
     if (V) { lay.sup.d.style.top = '262px'; }
-    lay.num.style.opacity = env(t, .2, d, .3, .2); cap1.style.opacity = env(t, 1.6, d, .4, .2);
+    lay.num.style.opacity = env(t, .2, d, .3, .2); cap1.style.opacity = env(t, 1.6 * K, d, .4, .2);
     updSuper(lay.sup, t, .25, d - .25, { lineGap: .15, stagger: .05 });
     if (V) { lay.sup.d.style.display = lay.sup.d.style.display; }
     cx.legal('All names, companies and data are fictional samples.');

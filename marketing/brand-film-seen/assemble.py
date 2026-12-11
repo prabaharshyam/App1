@@ -11,9 +11,10 @@ for line in open("narration.py"):
         k, v = line.split('": "', 1); TXT[k.strip('"')] = v.rstrip('",')
 TXT["hA"] = TXT["hA"].replace("fifty", "50"); TXT["s15b"] = "Start free at cvtweak.in"
 NAMES = {"hero60": "CVTweak_Hero_60s", "cut30_H": "CVTweak_30s_HookQualified", "cut30_A": "CVTweak_30s_HookA_Pain", "cut30_B": "CVTweak_30s_HookB_Realisation", "cut30_C": "CVTweak_30s_HookC_Curiosity",
-         "cut15_H": "CVTweak_15s_HookQualified", "cut15_A": "CVTweak_15s_HookA_Pain", "cut15_B": "CVTweak_15s_HookB_Realisation", "cut15_C": "CVTweak_15s_HookC_Curiosity"}
+         "cut15_H": "CVTweak_15s_HookQualified", "cut15_A": "CVTweak_15s_HookA_Pain", "cut15_B": "CVTweak_15s_HookB_Realisation", "cut15_C": "CVTweak_15s_HookC_Curiosity", "reel25": "CVTweak_InstaReel_25s"}
 def segs(cut, o):
     if cut == "hero60": return [f"build/seg/hero60_{o}_{i}.mp4" for i in range(6)]
+    if cut == "reel25": return [f"build/seg/reel25_{o}_{i}.mp4" for i in range(3)] if o == "v" else ["__none__"]
     h = cut[-1]; n = cut[:5]
     body = [f"build/seg/body30_{o}_{i}.mp4" for i in range(3)] if n == "cut30" else [f"build/seg/body15_{o}_{i}.mp4" for i in range(2)]
     return [f"build/seg/hook{n[3:]}_{h}_{o}.mp4"] + body

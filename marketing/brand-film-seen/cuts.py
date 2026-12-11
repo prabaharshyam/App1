@@ -19,7 +19,11 @@ for h in ["hookH", "hookA", "hookB", "hookC"]:
     s, T = seq((h, 4.0), ("intro", 1.6), ("ats", 3.2), ("coach", 2.2), ("end", 4.0))
     CUTS[f"cut15_{tag}"] = {"dur": T, "scenes": s, "vo": HOOKVO[h] + [["s15a", 4.15], ["s15b", 11.45]]}
 
-for k, c in CUTS.items(): assert abs(c["dur"] - (60 if k == "hero60" else 30 if "30" in k else 15)) < 1e-6, (k, c["dur"])
+# Instagram Reel, 25 s, vertical only: snappy, music-forward, long end card
+s, T = seq(("hookH", 3.6), ("intro", 2.2), ("build", 2.6), ("ats", 3.2), ("rewrite", 3.0), ("coach", 3.2), ("end", 7.2))
+CUTS["reel25"] = {"dur": T, "scenes": s, "vo": [["h2", .3], ["i1", 3.85], ["d1", 5.95], ["d2", 8.6], ["d3", 11.8], ["d4", 14.75], ["e2", 18.5], ["e3", 21.1]]}
+
+for k, c in CUTS.items(): assert abs(c["dur"] - (60 if k == "hero60" else 25 if k == "reel25" else 30 if "30" in k else 15)) < 1e-6, (k, c["dur"])
 json.dump(CUTS, open("cuts.json", "w"), indent=1)
 open("cuts.js", "w").write("window.CUTS=" + json.dumps(CUTS) + ";window.RECTS=" + open("ui/rects.json").read() + ";")
 dur = json.load(open("build/vo/durations.json"))

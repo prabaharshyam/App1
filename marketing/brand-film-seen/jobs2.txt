@@ -1,0 +1,4 @@
+cut30_H l 384 642 build/seg/body30_l_1.mp4
+reel25 v 0 250 build/seg/reel25_v_0.mp4
+reel25 v 250 500 build/seg/reel25_v_1.mp4
+reel25 v 500 750 build/seg/reel25_v_2.mp4
