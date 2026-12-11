@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const LOGO = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2B1A3F"/><g transform="translate(6.4 6.4) scale(.8)"><rect x="12" y="6" width="40" height="52" rx="4" fill="#F5EFE4"/><rect x="20.3" y="22" width="3.4" height="29" rx="1.7" fill="#2B1A3F"/><rect x="17" y="40.5" width="10" height="7" rx="3.5" fill="#2B1A3F"/><rect x="30.3" y="22" width="3.4" height="29" rx="1.7" fill="#2B1A3F"/><rect x="27" y="33.5" width="10" height="7" rx="3.5" fill="#2B1A3F"/><rect x="40.3" y="22" width="3.4" height="29" rx="1.7" fill="#2B1A3F"/><rect x="37" y="26.5" width="10" height="7" rx="3.5" fill="#2B1A3F"/><path d="M37.5 6h9v14l-4.5-3.6-4.5 3.6z" fill="#D4AE5E"/></g></svg>').toString("base64")}`;
+const LOGO = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2B1A3F"/><g transform="translate(6.4 6.4) scale(.8)"><rect x="12" y="6" width="40" height="52" rx="7" fill="#F5EFE4"/><rect x="21.1" y="25" width="1.8" height="23" rx=".9" fill="#2B1A3F"/><rect x="31.1" y="25" width="1.8" height="23" rx=".9" fill="#2B1A3F"/><rect x="41.1" y="25" width="1.8" height="23" rx=".9" fill="#2B1A3F"/><circle cx="22" cy="43" r="3.3" fill="#2B1A3F"/><circle cx="32" cy="37" r="3.3" fill="#2B1A3F"/><circle cx="42" cy="31" r="3.3" fill="#2B1A3F"/><path d="M39 6h6v10l-3-2.4-3 2.4z" fill="#D4AE5E"/></g></svg>').toString("base64")}`;
 
 /** The link preview shown when a page is shared on WhatsApp, LinkedIn, X etc. */
 export async function ogImage(title: string, subtitle: string) {

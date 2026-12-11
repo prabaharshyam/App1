@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-11 (PR #30: homepage guides fit one screen)_
+_Last updated: 2026-12-11 (PR #32: minimal logo)_
 
 ---
 
@@ -145,8 +145,9 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #32 | Logo made minimal (same mark): shorter hairline faders, round dot knobs rising left to right, softer page corners, slimmer gold ribbon. Updated everywhere: `Logo` in `components/Icons.tsx` (nav, footer, builder), `app/icon.svg` favicon, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-maskable-512.png`, `public/logo.png`, share images (`lib/og.tsx`) and the extension icons. The brand film in `marketing/` keeps the old mark (it's a rendered campaign) |
+| #31 | Homepage "Career guides that get to the point." now fits one screen: heading with an "All guides →" link, then three equal cards (16:9 covers that shrink on short screens, 2-line descriptions). Section is 653–717px tall on 1280×680 to 1920×960 |
 | #30 | Marketing: brand film "Your CV deserves to be seen." Source and production bible in `marketing/brand-film-seen/`: 60 s hero, 30 s / 15 s × 4 hooks (16:9 + 9:16), 25 s Instagram Reel, all native 4K from real UI captures with sample data, original score and sonic logo. No site code changes |
-| #30 | Homepage "Career guides that get to the point." now fits one screen: heading with an "All guides →" link, then three equal cards (16:9 covers that shrink on short screens, 2-line descriptions). Section is 653–717px tall on 1280×680 to 1920×960 |
 | #29 | Tools menu icons are now minimal line icons (one weight, aubergine on a quiet ivory tile; tile turns aubergine on hover). No gradients or shadows |
 | #28 | Nav: Resume builder, Templates, ATS checker and Job tracker now sit under one **Tools** menu with app-style icons (opens on hover or click, Esc closes; on mobile they show as icon tiles at the top of the menu). Jobs, Pricing, Blog stay as links. Blog index: heading + featured guide fit one laptop screen (feature is a full-width card, cover left, text right; the grid below ends in even rows) |
 | #27 | SEO/AEO: every page gets a unique keyword-first title under 60 characters, a description under 155, a canonical, hreflang en-IN, Open Graph and Twitter tags (all from one registry, `PAGES` in `lib/seo.ts`). Schema: Organization (brand of Zereh Ventures) + WebSite site-wide, WebApplication (₹0 INR offer) on each tool, BlogPosting with dates and per-post image, BreadcrumbList, ItemList on hubs, FAQPage where FAQs show. robots.txt explicitly allows Google, Bing and AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-User, Google-Extended, Applebot-Extended); sitemap uses real content dates. New: `/llms.txt`, `/llms-full.txt`, `/blog/feed.xml` (RSS), web manifest, PNG logo and apple-touch icon, a 404 page with useful links. Tool pages open with a quotable "CV Tweak's free … " sentence and keyword H1s; 7 posts gain a **Short answer** opening and some question-style H2s. Keyword cannibalisation fixed (home = "AI resume builder", `/resume-builder` = "free resume builder"); full map in `docs/SEO_KEYWORDS.md`. `/resume-builder` is now a static page (metadata in the head for every crawler, one H1). Search Console / Bing verification via env vars |
