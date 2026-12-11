@@ -1,29 +1,14 @@
-import { DECLARATION, uid, type Resume } from "./resume";
+import { DECLARATION } from "./resume";
+import { job, edu, proj, lines, type RoleExample } from "./example-helpers";
+import { MORE_A } from "./examples-a";
+import { MORE_B } from "./examples-b";
+import { MORE_C } from "./examples-c";
+
+export type { RoleExample };
 
 /* Role-based resume examples (SEO pages at /resume-examples/[slug]). Every person, company and number here is fictional. */
 
-export type RoleExample = {
-  slug: string;
-  role: string;
-  /** Who the example is for, e.g. "2 years' experience" or "Fresher". */
-  level: string;
-  template: string;
-  intro: string;
-  resume: Resume;
-  summaryTip: string;
-  bullets: { weak: string; strong: string }[];
-  skills: string[];
-  tips: string[];
-  faqs: { q: string; a: string }[];
-};
-
-const job = (role: string, company: string, location: string, start: string, end: string, bullets: string[]) =>
-  ({ id: uid(), role, company, location, start, end, bullets: bullets.join("\n") });
-const edu = (degree: string, school: string, start: string, end: string, score: string) => ({ id: uid(), degree, school, start, end, score });
-const proj = (name: string, link: string, bullets: string[]) => ({ id: uid(), name, link, bullets: bullets.join("\n") });
-const lines = (...l: string[]) => l.join("\n");
-
-export const EXAMPLES: RoleExample[] = [
+const CORE: RoleExample[] = [
   {
     slug: "software-engineer",
     role: "Software Engineer",
@@ -594,5 +579,7 @@ export const EXAMPLES: RoleExample[] = [
     ],
   },
 ];
+
+export const EXAMPLES: RoleExample[] = [...CORE, ...MORE_A, ...MORE_B, ...MORE_C];
 
 export const getExample = (slug: string) => EXAMPLES.find((e) => e.slug === slug);

@@ -55,8 +55,10 @@ const Ico = ({ k }: { k: IconKind }) => (
 /** Side-column layouts: where the header and contact details go. */
 const FULL_HEAD: Layout[] = ["duo", "strip"];
 
-/** `nameAs="h1"` only for the real document (PDF export); previews use a div so pages keep one h1. */
-export default function ResumePreview({ resume: r, template, watermark = false, style: custom, nameAs: NameTag = "div" }: { resume: Resume; template: TemplateId; watermark?: boolean; style?: ResumeStyle; nameAs?: "h1" | "div" }) {
+/** `headings` only for the real document (PDF export): name as h1, section titles as h2. Previews use divs so host pages keep a clean heading outline. */
+export default function ResumePreview({ resume: r, template, watermark = false, style: custom, headings = false }: { resume: Resume; template: TemplateId; watermark?: boolean; style?: ResumeStyle; headings?: boolean }) {
+  const NameTag = headings ? "h1" : "div";
+  const SecTag = headings ? "h2" : "div";
   const def = getTemplate(template);
   const font = custom?.font ?? def.font;
   const accent = custom?.accent ?? def.accent;
@@ -79,7 +81,7 @@ export default function ResumePreview({ resume: r, template, watermark = false, 
 
   const sec = (key: string, title: string, body: ReactNode) => (
     <section className={`r-sec rs-${key}`} key={key}>
-      <h2 className="r-sec-t">{title}</h2>
+      <SecTag className="r-sec-t">{title}</SecTag>
       <div className="r-sec-b">{body}</div>
     </section>
   );
