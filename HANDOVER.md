@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-11 (PR #24: 7 SEO blog posts)_
+_Last updated: 2026-12-11 (PR #25: internal links to guides)_
 
 ---
 
@@ -135,6 +135,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #25 | SEO internal links: footer lists 8 guides; every resume example page links 3 matching guides (fresher pages get fresher guides); "More examples" and blog "related posts" now rotate so every page is linked from others. Spend-cap errors now show "AI isn't available" instead of a misleading input error |
 | #24 | Blog: 7 SEO posts from docs/SEO_KEYWORDS.md (resume format for freshers, summary examples, career objective, why should we hire you, skills, headline examples, Naukri profile tips). 11 posts total. Cover letter post skipped (out of scope) |
 | #23 | Brand colour blue → aubergine + gold; new logo (resume page with faders + gold ribbon) and Zodiak serif name, everywhere the logo appears. Layout unchanged. Adds this handover doc |
 | #22 | Resume examples: 18 new roles (30 total), grouped by field |

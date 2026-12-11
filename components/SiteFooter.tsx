@@ -34,6 +34,10 @@ export default function SiteFooter() {
               <li><Link href="/blog/things-not-to-put-on-resume-2026">What not to put on a resume</Link></li>
               <li><Link href="/blog/how-to-answer-tell-me-about-yourself">Tell me about yourself</Link></li>
               <li><Link href="/blog/strengths-and-weaknesses-interview-answers">Strengths and weaknesses</Link></li>
+              <li><Link href="/blog/resume-format-for-freshers">Resume format for freshers</Link></li>
+              <li><Link href="/blog/resume-summary-examples">Resume summary examples</Link></li>
+              <li><Link href="/blog/resume-headline-examples">Resume headline examples</Link></li>
+              <li><Link href="/blog/naukri-profile-tips">Naukri profile tips</Link></li>
             </ul>
           </div>
           <div>
