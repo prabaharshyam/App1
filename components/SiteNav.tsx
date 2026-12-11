@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/resume-builder", label: "Resume builder" },
   { href: "/resume-templates", label: "Templates" },
   { href: "/ats-score-checker", label: "ATS checker" },
+  { href: "/job-tracker", label: "Job tracker" },
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
 ];

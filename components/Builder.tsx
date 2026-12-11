@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import ResumePreview, { type ResumeStyle } from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
 import AtsReport from "./AtsReport";
@@ -12,6 +12,7 @@ import {
   DECLARATION, blankEducation, blankExperience, blankProject, emptyResume, fromImported, resumeToText, sampleResume, splitLines, splitSkills,
 } from "@/lib/resume";
 import { fileKind, resumeFilePayload } from "@/lib/fileText";
+import { type Version, type Working, MAX_VERSIONS, activeId, createVersion, ensureStore, loadStore, saveActive, setActive, updateVersion, versionName } from "@/lib/versions";
 import { TEMPLATES, type FontSet, type TemplateId, getTemplate } from "@/lib/templates";
 import { track } from "@/lib/track";
 import { atsLeftToday, hasPremium, rewritesLeft, recordAts, recordRewrite } from "@/lib/usage";
@@ -32,7 +33,7 @@ const FONTS: { id: FontSet; label: string }[] = [
   { id: "spectral", label: "Spectral" }, { id: "plexserif", label: "IBM Plex Serif" },
 ];
 
-type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "limit-coach" | "templates" | "headshot" | "coach" | "import";
+type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "limit-coach" | "templates" | "headshot" | "coach" | "import" | "version";
 
 export default function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const [r, setR] = useState<Resume>(() => sampleResume());
@@ -63,28 +64,78 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
   const [impErr, setImpErr] = useState("");
   const [impDone, setImpDone] = useState<Resume | null>(null);
 
+  /* ---- resume versions (one per job), kept in this browser ---- */
+  const [vers, setVers] = useState<Version[]>([]);
+  const [vActive, setVActive] = useState("");
+  const [vForm, setVForm] = useState({ role: "", company: "", link: "", jd: "" });
+  const [vErr, setVErr] = useState("");
+  const [vMade, setVMade] = useState(false);
+  const refreshVers = () => { const s = loadStore(); setVers(s?.list || []); setVActive(s?.active || ""); };
+  const applyVersion = (v: Version, keepTemplate?: string) => {
+    setR(v.resume);
+    const t = keepTemplate || v.template;
+    if (t && TEMPLATES.some((x) => x.id === t)) setTplRaw(t as TemplateId);
+    setRs(keepTemplate ? {} : v.style || {});
+    setJd(v.jd || "");
+  };
+  const working = (): Working => ({ resume: r, template: tpl, style: rs, jd });
+
   /* ---- load / save ---- */
   useEffect(() => {
     try {
+      // The single-resume keys are the working copy; the versions store is the source of truth once it exists.
       const saved = localStorage.getItem(KEY);
-      if (saved) setR(JSON.parse(saved));
-      const t = initialTemplate || localStorage.getItem(KEY_T);
-      if (t && TEMPLATES.some((x) => x.id === t)) setTplRaw(t as TemplateId);
       const st = localStorage.getItem(KEY_S);
-      if (st && !initialTemplate) setRs(JSON.parse(st));
-      setJd(localStorage.getItem(KEY_JD) || "");
+      const store = ensureStore({
+        resume: saved ? JSON.parse(saved) : sampleResume(),
+        template: localStorage.getItem(KEY_T) || "modern",
+        style: st ? JSON.parse(st) : {},
+        jd: localStorage.getItem(KEY_JD) || "",
+      });
+      const url = new URL(window.location.href);
+      const want = url.searchParams.get("v");
+      const v = (want && setActive(want)) || store.list.find((x) => x.id === store.active) || store.list[0];
+      applyVersion(v, initialTemplate);
+      if (want) { url.searchParams.delete("v"); window.history.replaceState(null, "", url.pathname + url.search); }
+      refreshVers();
     } catch { /* ignore corrupt storage */ }
     setPremium(hasPremium());
     setLoaded(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTemplate]);
 
   useEffect(() => {
     if (!loaded) return;
     const t = setTimeout(() => {
       try { localStorage.setItem(KEY, JSON.stringify(r)); localStorage.setItem(KEY_T, tpl); localStorage.setItem(KEY_JD, jd); localStorage.setItem(KEY_S, JSON.stringify(rs)); } catch { /* ignore */ }
+      saveActive({ resume: r, template: tpl, style: rs, jd });
     }, 300);
     return () => clearTimeout(t);
   }, [r, tpl, jd, rs, loaded]);
+
+  const switchVersion = (id: string) => {
+    saveActive(working());
+    const v = setActive(id);
+    if (!v) return;
+    applyVersion(v);
+    refreshVers();
+    track("version_switch", { has_job: !!v.job });
+  };
+  const openNewVersion = (from: string) => {
+    saveActive(working());
+    setVForm({ role: r.title || "", company: "", link: "", jd: "" });
+    setVErr(""); setVMade(false); setModal("version");
+    track("version_new_open", { from });
+  };
+  const makeVersion = () => {
+    if (!vForm.role.trim() || !vForm.company.trim()) { setVErr("Add the job title and company, so you can find this version later."); return; }
+    const v = createVersion({ ...working(), jd: vForm.jd.trim() }, { role: vForm.role.trim(), company: vForm.company.trim(), link: vForm.link.trim() });
+    if (!v) { setVErr(`You can keep up to ${MAX_VERSIONS} versions. Delete old ones in the job tracker first.`); return; }
+    setJd(v.jd);
+    refreshVers();
+    setVMade(true);
+    track("version_create", { has_jd: !!v.jd });
+  };
 
   const set = <K extends keyof Resume>(k: K, v: Resume[K]) => setR((p) => ({ ...p, [k]: v }));
   const updList = <T extends { id: string }>(k: "experience" | "education" | "projects", id: string, patch: Partial<T>) =>
@@ -198,6 +249,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       recordAts();
       setAts(data);
+      updateVersion(activeId(), { score: data.score });
     } catch (e) { setAtsErr((e as Error).message); } finally { setAtsBusy(false); }
   }, [r, jd]);
 
@@ -276,6 +328,19 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
               <button className="btn btn-xs btn-ghost" onClick={() => { if (confirm("Replace your resume with the example?")) setR(sampleResume()); }}>Load example</button>
             </div>
           </div>
+
+          {vers.length > 0 && (
+            <div className="b-ver">
+              <label className="b-ver-pick">
+                <span>Editing</span>
+                <select className="b-sel" value={vActive} onChange={(e) => switchVersion(e.target.value)} aria-label="Resume version">
+                  {vers.map((v) => <option key={v.id} value={v.id}>{versionName(v)}{v.job ? "" : " (main)"}</option>)}
+                </select>
+              </label>
+              <button className="btn btn-xs btn-ghost" onClick={() => openNewVersion("version_bar")}><Plus /> New version for a job</button>
+              <Link className="btn btn-xs btn-ghost" href="/job-tracker" onClick={() => saveActive(working())}>Job tracker <Arrow /></Link>
+            </div>
+          )}
 
           <div className="b-jd">
             <div className="b-jd-h"><Spark /><strong>Tailor to a job</strong><span className="pill">optional</span></div>
@@ -514,6 +579,37 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
               </>
             )}
 
+            {modal === "version" && !vMade && (
+              <>
+                <p className="tag">Applying somewhere?</p>
+                <h2 className="modal-t">Make a version <em className="em-accent">for this job</em></h2>
+                <p className="modal-sub">We copy your current resume so you can tailor it for this job without touching the original. It shows up in your job tracker too.</p>
+                <div className="grid2" style={{ marginTop: 18 }}>
+                  <F label="Job title" value={vForm.role} onChange={(v) => setVForm({ ...vForm, role: v })} placeholder="Data Analyst" />
+                  <F label="Company" value={vForm.company} onChange={(v) => setVForm({ ...vForm, company: v })} placeholder="Swiggy" />
+                </div>
+                <F label="Job link (optional)" value={vForm.link} onChange={(v) => setVForm({ ...vForm, link: v })} placeholder="naukri.com/job-listings-…" wide />
+                <T label="Job description (optional, recommended)" value={vForm.jd} onChange={(v) => setVForm({ ...vForm, jd: v })} rows={4} placeholder="Paste the job description. Your ATS match score, AI rewrite and Spotlight Coach will use it." />
+                {vErr && <p className="notice err" style={{ marginTop: 12 }}>{vErr}</p>}
+                <div className="modal-foot">
+                  <button className="btn btn-accent" onClick={makeVersion}><Plus /> Create version</button>
+                  <button className="btn btn-ghost" onClick={() => setModal(null)}>Cancel</button>
+                </div>
+              </>
+            )}
+            {modal === "version" && vMade && (
+              <>
+                <p className="tag">Version created</p>
+                <h2 className="modal-t">Now tailor it for <em className="em-accent">{vForm.company}</em></h2>
+                <p className="modal-sub">You&apos;re editing the new version. Your other versions stay as they were.{vForm.jd.trim() ? " Check how well you match this job, then close the gaps." : " Add the job description in “Tailor to a job” for a sharper match."}</p>
+                <div className="modal-foot">
+                  {vForm.jd.trim() && <button className="btn btn-accent" onClick={runAts}><Gauge /> Check my match score</button>}
+                  <button className={`btn ${vForm.jd.trim() ? "btn-ghost" : "btn-accent"}`} onClick={() => openCoach("version_created")}><Chat /> Tailor with Spotlight Coach</button>
+                  <button className="btn btn-ghost" onClick={() => setModal(null)}>Edit it myself</button>
+                </div>
+              </>
+            )}
+
             {modal === "templates" && (
               <>
                 <h2 className="modal-h">Choose a template</h2>
@@ -611,18 +707,20 @@ function Section({ id, title, done, open, setOpen, children }: { id: string; tit
   );
 }
 function F({ label, value, onChange, placeholder, type = "text", wide }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string; wide?: boolean }) {
+  const id = useId();
   return (
     <div className={`field${wide ? " wide" : ""}`}>
-      <label>{label}</label>
-      <input className="input" type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <label htmlFor={id}>{label}</label>
+      <input id={id} className="input" type={type} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
 }
 function T({ label, value, onChange, placeholder, rows = 4, hint }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; rows?: number; hint?: string }) {
+  const id = useId();
   return (
     <div className="field wide">
-      <label>{label}</label>
-      <textarea className="textarea" rows={rows} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <label htmlFor={id}>{label}</label>
+      <textarea id={id} className="textarea" rows={rows} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
       {hint && <span className="hint">{hint}</span>}
     </div>
   );
