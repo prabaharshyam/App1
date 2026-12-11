@@ -339,3 +339,27 @@
 .rr-list .fix { color: var(--muted); margin-top: 4px; font-size: 14.5px; }
 .rr-top { padding: 16px 18px; border-radius: 14px; background: var(--accent-wash); }
 .rr-top p { font-size: 15.5px; color: var(--ink); }
+
+/* ---------- Profile optimiser ---------- */
+.pf-what { padding: 16px 18px; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--rule); display: grid; gap: 10px; }
+.pf-what strong { font-size: 14px; }
+.pf-what ul, .pf-wins { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.pf-what li, .pf-wins li { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; color: var(--ink-2, var(--ink)); }
+.pf-what li svg, .pf-wins li svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--accent); }
+.pf-for { font-size: 14.5px; color: var(--muted); }
+.pf-for strong { color: var(--ink); }
+.pf-result .sp-tabs { margin-top: 0; }
+.pf-panel { display: grid; gap: 14px; }
+.pf-field { display: grid; gap: 10px; padding: 18px 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--rule); }
+.pf-field > strong .hint, .pf-fhead .hint { display: block; font-weight: 400; font-size: 12.5px; margin-top: 2px; }
+.pf-fhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pf-text { white-space: pre-wrap; font-size: 15px; line-height: 1.6; }
+.pf-count { font-size: 12px; color: var(--muted); }
+.pf-count.over { color: #b42318; font-weight: 600; }
+.pf-option { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); }
+.pf-orow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pf-copy { flex: none; gap: 6px; }
+.pf-copy svg { width: 14px; height: 14px; }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-chips span { padding: 6px 12px; border-radius: 99px; background: var(--accent-wash); color: var(--accent-deep); font-size: 13.5px; font-weight: 600; }
+@media (max-width: 520px) { .pf-field { padding: 14px; } }
