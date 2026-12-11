@@ -1,0 +1,300 @@
+import { DECLARATION } from "./resume";
+import { job, edu, proj, type RoleExample } from "./example-helpers";
+
+/* Role-based resume examples, batch B (engineering, commerce and finance). Every person, company, college and number here is fictional. */
+
+export const MORE_B: RoleExample[] = [
+  {
+    slug: "civil-engineer",
+    role: "Civil Engineer",
+    level: "3–5 years' experience",
+    template: "classic",
+    intro: "Construction managers want proof that you can run a site: the type and value of projects, the work you executed and whether it finished on time, on budget and safely. Show your billing and quantity skills too, because that is what gets site engineers promoted.",
+    resume: {
+      name: "Aditya Rathore", title: "Civil Engineer (Site Execution)", email: "aditya.rathore@example.com", phone: "+91 98290 61427", location: "Jaipur, Rajasthan",
+      links: "linkedin.com/in/aditya-rathore-civil",
+      summary: "Site engineer with 4 years on residential towers and rural roads worth ₹180 crore. Handed over a G+14 tower 6 weeks early and cut steel wastage from 4.5% to 2.1%. Skilled in quantity surveying, BOQ, AutoCAD and STAAD.Pro.",
+      experience: [
+        job("Site Engineer", "Deccan Infra Projects Pvt Ltd", "Jaipur", "Jul 2023", "Present", [
+          "Run structural and finishing work on 2 G+14 residential towers with 4 subcontractors and 120+ workers",
+          "Prepare BOQs and monthly RA bills of ₹3–4 crore; every bill certified by the client without major deductions",
+          "Cut reinforcement steel wastage from 4.5% to 2.1% with bar bending schedules and cutting plans",
+          "Run daily toolbox talks and PPE checks; site crossed 4,00,000 safe man-hours with zero lost-time injuries",
+        ]),
+        job("Junior Engineer", "Aravali Buildcon", "Ajmer", "Jul 2022", "Jun 2023", [
+          "Supervised 6 km of bituminous rural road under PMGSY, completed 3 weeks ahead of schedule",
+          "Did quantity surveying and monthly material reconciliation for cement, aggregate and bitumen",
+        ]),
+      ],
+      education: [edu("B.Tech, Civil Engineering", "Rajmahal Institute of Engineering, Jaipur", "2018", "2022", "CGPA 7.8")],
+      projects: [],
+      skills: "Site execution, Quantity surveying, BOQ, Rate analysis, RA billing, Bar bending schedule, AutoCAD, STAAD.Pro, MS Project, Quality control (IS codes), Site safety, Subcontractor management",
+      certifications: "Autodesk Certified User, AutoCAD\nPrimavera P6 Professional (course completed)",
+      languages: "English, Hindi",
+      declaration: DECLARATION,
+    },
+    summaryTip: "Name the type of projects (buildings, roads, bridges, industrial), their value and one result on time, cost or safety.",
+    bullets: [
+      { weak: "Responsible for site supervision.", strong: "Run structural and finishing work on 2 G+14 towers with 4 subcontractors and 120+ workers." },
+      { weak: "Prepared BOQ and bills.", strong: "Prepare BOQs and monthly RA bills of ₹3–4 crore, all certified without major deductions." },
+      { weak: "Ensured safety at site.", strong: "Crossed 4,00,000 safe man-hours with zero lost-time injuries through daily toolbox talks and PPE checks." },
+    ],
+    skills: ["Site execution", "Quantity surveying", "BOQ", "Rate analysis", "RA billing", "Bar bending schedule", "AutoCAD", "STAAD.Pro", "ETABS", "MS Project", "Primavera P6", "Quality control", "IS codes", "Site safety", "Estimation and costing"],
+    tips: [
+      "Give project scale up front: type of structure, contract value and your role, for example 'G+14 residential, ₹120 crore, site engineer'.",
+      "Name the commercial work you own: BOQ, rate analysis, RA bills, material reconciliation. These skills move you into QS and planning roles.",
+      "Show safety as numbers: safe man-hours, zero lost-time injuries, audits passed. Large contractors screen for it.",
+      "List software exactly as job posts write it: AutoCAD, STAAD.Pro, ETABS, Revit, MS Project, Primavera P6.",
+      "Applying to PSUs or state departments? Add your GATE Civil score and year, since many of them shortlist through GATE.",
+    ],
+    faqs: [
+      { q: "Should a site engineer list every project?", a: "No. List the 2–3 biggest or most recent with type, value and your role. Older small jobs can be one line or left out." },
+      { q: "Is GATE useful for a civil engineer with experience?", a: "Yes, if you want a PSU or government job, as many shortlist on GATE scores. Private contractors and developers hire on site results instead." },
+    ],
+  },
+  {
+    slug: "electrical-engineer",
+    role: "Electrical Engineer",
+    level: "2–4 years' experience",
+    template: "graphite",
+    intro: "Plant, EPC and utility recruiters look for the voltage levels and equipment you have handled, and for proof that you improved uptime, safety or energy cost. Licences and software should be easy to spot.",
+    resume: {
+      name: "Meenakshi Pillai", title: "Electrical Engineer (Maintenance)", email: "meenakshi.pillai@example.com", phone: "+91 94470 35812", location: "Kochi, Kerala",
+      links: "linkedin.com/in/meenakshi-pillai-ee",
+      summary: "Electrical engineer with 3 years in plant maintenance and LT panel manufacturing. Cut unplanned electrical downtime by 32% at a 33/11 kV plant substation and led commissioning of a 2 MW rooftop solar plant. Skilled in AutoCAD Electrical, ETAP and PLC fault-finding.",
+      experience: [
+        job("Electrical Engineer (Maintenance)", "Malabar Polymers Ltd", "Kochi", "Jun 2024", "Present", [
+          "Maintain a 33/11 kV substation, 14 transformers and 300+ motors for a 3-shift plastics plant",
+          "Cut unplanned electrical downtime by 32% with a thermography and preventive-maintenance schedule",
+          "Raised power factor from 0.86 to 0.98 with new APFC panels, saving ₹9 lakh a year in penalties",
+          "Led commissioning of a 2 MW rooftop solar plant, including Electrical Inspectorate approval and net metering",
+        ]),
+        job("Graduate Engineer Trainee", "Periyar Switchgear Works", "Aluva", "Jul 2023", "May 2024", [
+          "Tested and dispatched 120+ LT panels (PCC, MCC) against IS and IEC standards",
+          "Drew single-line diagrams and wiring layouts in AutoCAD Electrical for 18 customer orders",
+        ]),
+      ],
+      education: [edu("B.Tech, Electrical and Electronics Engineering", "Vembanad College of Engineering, Kochi", "2019", "2023", "CGPA 8.1")],
+      projects: [],
+      skills: "Substation maintenance, HT/LT switchgear, Transformers, Motors and VFDs, Protection relays, Power factor correction, PLC (Siemens S7), Solar PV, AutoCAD Electrical, ETAP, Preventive maintenance, Electrical safety (LOTO)",
+      certifications: "Electrical Supervisor Competency Certificate, Kerala\nNPTEL: Power System Protection (Elite)",
+      languages: "English, Malayalam, Hindi, Tamil",
+      declaration: DECLARATION,
+    },
+    summaryTip: "Say which side you work on (maintenance, design, EPC, utility), the voltage level you handle and one result on uptime or energy.",
+    bullets: [
+      { weak: "Handled maintenance of electrical equipment.", strong: "Maintain a 33/11 kV substation, 14 transformers and 300+ motors for a 3-shift plant." },
+      { weak: "Worked on power factor improvement.", strong: "Raised power factor from 0.86 to 0.98 with new APFC panels, saving ₹9 lakh a year in penalties." },
+      { weak: "Reduced breakdowns in the plant.", strong: "Cut unplanned electrical downtime by 32% with a thermography and preventive-maintenance schedule." },
+    ],
+    skills: ["Substation maintenance", "HT/LT switchgear", "Transformers", "Protection relays", "Motors and VFDs", "PLC", "SCADA", "Power factor correction", "Solar PV", "AutoCAD Electrical", "ETAP", "Preventive maintenance", "Electrical safety", "Load calculation"],
+    tips: [
+      "State the voltage levels and equipment you handle, such as 33/11 kV, transformer ratings, motor count and panel types.",
+      "Quote reliability and energy numbers: downtime, MTBF, power factor, units saved, penalties avoided.",
+      "Put your state electrical supervisor licence near the top. Many maintenance and EPC jobs ask for it by name.",
+      "For PSU and power utility jobs, add your GATE EE score and year; most of them shortlist through GATE.",
+      "Solar and EV charging are growing fast in India. List any rooftop solar, inverter or charger work, even a small project.",
+    ],
+    faqs: [
+      { q: "Is GATE needed for electrical engineering jobs?", a: "Only for most PSUs and some government roles, which shortlist by GATE score. Private plants, EPC firms and equipment makers hire on skills and experience." },
+      { q: "Should I list PLC and SCADA if I only did basic troubleshooting?", a: "Yes, but be precise, for example 'PLC fault-finding (Siemens S7)'. Interviewers will ask about anything you list." },
+    ],
+  },
+  {
+    slug: "bcom-fresher",
+    role: "B.Com Fresher",
+    level: "Fresher",
+    template: "campus",
+    intro: "A B.Com fresher resume has to show that you can already do basic accounting work, not just that you studied it. Put your scores up front, then prove it with an internship, Tally and GST work and Excel skills.",
+    resume: {
+      name: "Ananya Ghosh", title: "B.Com (Hons) Graduate", email: "ananya.ghosh@example.com", phone: "+91 90073 48251", location: "Kolkata, West Bengal",
+      links: "linkedin.com/in/ananya-ghosh-bcom",
+      summary: "B.Com (Hons) graduate (2026) with 78% and hands-on Tally Prime and GST work from an internship at a CA firm. Kept books and prepared GST working files for 15 small business clients. Looking for an accounts or finance executive role.",
+      experience: [
+        job("Accounts Intern", "Banerjee & Dutta Associates (Chartered Accountants)", "Kolkata", "Jan 2026", "Mar 2026", [
+          "Recorded purchase, sales and expense entries in Tally Prime for 15 small business clients",
+          "Prepared GSTR-1 and GSTR-3B working files and matched input tax credit with GSTR-2B for 8 clients",
+        ]),
+      ],
+      education: [
+        edu("B.Com (Hons), Accounting and Finance", "Hooghly Riverside College, Kolkata", "2023", "2026", "78%"),
+        edu("Class XII (Commerce)", "Gariahat Model Higher Secondary School, Kolkata", "2021", "2023", "89%"),
+      ],
+      projects: [
+        proj("Final-year project: ratio analysis of 3 FMCG companies", "", ["Compared 5 years of liquidity and profitability ratios in Excel; graded A+ by the department"]),
+      ],
+      skills: "Tally Prime, GST returns, Bookkeeping, Bank reconciliation, Advanced Excel (VLOOKUP, pivot tables), TDS basics, Financial statements, MS Word",
+      certifications: "Tally Prime with GST (certificate course); NISM Series V-A: Mutual Fund Distributors",
+      achievements: "2nd place, inter-college commerce quiz, 2025",
+      languages: "English, Bengali, Hindi",
+      personal: "Date of birth: 9 August 2005",
+      declaration: DECLARATION,
+    },
+    summaryTip: "State your degree, year and score, the practical accounting you have done (Tally, GST, an internship) and the role you want.",
+    bullets: [
+      { weak: "Did internship at a CA firm.", strong: "Recorded purchase, sales and expense entries in Tally Prime for 15 small business clients." },
+      { weak: "Knowledge of GST.", strong: "Prepared GSTR-1 and GSTR-3B working files and matched input tax credit with GSTR-2B for 8 clients." },
+      { weak: "Good in Excel.", strong: "Built a 5-year ratio analysis of 3 FMCG companies in Excel for my final-year project, graded A+." },
+    ],
+    skills: ["Tally Prime", "GST", "TDS", "Bookkeeping", "Journal entries", "Bank reconciliation", "Accounts payable", "Accounts receivable", "Advanced Excel", "VLOOKUP", "Pivot tables", "Financial statements", "MS Office"],
+    tips: [
+      "Put your B.Com and Class XII percentages near the top. Campus drives and many employers use a 60% cut-off.",
+      "An internship or part-time job at a CA firm counts as real work. Say what you did in Tally and GST, and for how many clients.",
+      "Write Excel skills by name (VLOOKUP, pivot tables). Accounts and MIS interviews often include a short Excel test.",
+      "Add short, relevant certifications: Tally Prime with GST, NISM modules for banking or broking roles, or CA/CMA Foundation if cleared.",
+      "Keep the one-line declaration for banks, PSUs and government jobs, and leave out father's name, religion and marital status.",
+    ],
+    faqs: [
+      { q: "What jobs can a B.Com fresher apply for?", a: "Common starting roles are accounts executive, accounts assistant, audit assistant at a CA firm, GST or tax assistant, banking operations and MIS executive." },
+      { q: "Should I mention CA or CMA if I stopped midway?", a: "Yes, list the level you cleared, for example 'CA Foundation cleared'. It shows accounting depth even if you are no longer pursuing it." },
+    ],
+  },
+  {
+    slug: "mba-fresher",
+    role: "MBA Fresher",
+    level: "Fresher (with internship)",
+    template: "spotlight",
+    intro: "An MBA fresher resume is judged mostly on the summer internship, so it has to show a real business problem, what you did and a number that moved. Live projects and competitions then prove you fit your specialisation.",
+    resume: {
+      name: "Imran Qureshi", title: "MBA, Marketing and Finance", email: "imran.qureshi@example.com", phone: "+91 97944 52016", location: "Lucknow, Uttar Pradesh",
+      links: "linkedin.com/in/imran-qureshi-mba",
+      summary: "MBA (Marketing) student graduating in 2027, with a summer internship in FMCG sales where my distributor scheme raised outlet coverage by 18% in 8 weeks. Comfortable with Excel, market research and retail sales data. Looking for a sales or brand management role.",
+      experience: [
+        job("Summer Intern, Sales and Marketing", "Awadh Foods Pvt Ltd", "Lucknow", "Apr 2026", "Jun 2026", [
+          "Mapped 420 retail outlets across 3 Lucknow zones and found 75 high-potential outlets not stocking our snacks range",
+          "Designed a distributor incentive scheme that raised outlet coverage by 18% in 8 weeks",
+          "Built an Excel tracker for daily secondary sales, now used by the area sales manager",
+        ]),
+      ],
+      education: [
+        edu("MBA, Marketing and Finance", "Lucknow School of Management Studies", "2025", "2027", "CGPA 7.8 (till Sem 3)"),
+        edu("BBA", "Avadh College of Commerce, Lucknow", "2022", "2025", "74%"),
+      ],
+      projects: [
+        proj("Live project: pack-size study for Gomti Dairy", "", ["Surveyed 300 households and recommended 2 new pack sizes; the brand launched the 200 ml pack in Kanpur"]),
+      ],
+      skills: "Market research, Sales analysis, Distribution management, Advanced Excel, PowerPoint, Consumer surveys, SPSS, Canva, Google Analytics basics",
+      certifications: "Google Analytics Certification (2026)",
+      achievements: "Winner, inter-college marketing case competition, 2026",
+      languages: "English, Hindi, Urdu",
+    },
+    summaryTip: "Give your specialisation and graduation year, your best internship result with a number, and the role you are targeting.",
+    bullets: [
+      { weak: "Did summer internship in sales.", strong: "Designed a distributor incentive scheme that raised outlet coverage by 18% in 8 weeks." },
+      { weak: "Conducted market survey.", strong: "Surveyed 300 households and recommended 2 pack sizes; the brand launched the 200 ml pack in Kanpur." },
+      { weak: "Worked on Excel reports.", strong: "Built an Excel tracker for daily secondary sales, now used by the area sales manager." },
+    ],
+    skills: ["Market research", "Sales and distribution", "Brand management", "Business development", "Financial analysis", "Advanced Excel", "PowerPoint", "SPSS", "Google Analytics", "Digital marketing", "Consumer insights", "Presentation skills", "Team leadership"],
+    tips: [
+      "Lead with your summer internship. Give the brief in one line, then what you did and the result in numbers.",
+      "Put your specialisation (Marketing, Finance, HR, Operations, Business Analytics) in your title so the resume matches the role.",
+      "If you worked before the MBA, show it in months with one result. Even 6 months changes how recruiters read your profile.",
+      "List live projects, case competitions and club roles with outcomes, not just names and positions.",
+      "Many placement cells ask for Class X, XII and graduation scores in a fixed format. Follow it for campus drives and use a one-page version like this for off-campus jobs.",
+    ],
+    faqs: [
+      { q: "How long should an MBA fresher resume be?", a: "One page. Recruiters at placements spend under a minute on each resume, so keep only your strongest internship, projects and achievements." },
+      { q: "What if my summer internship was not in my specialisation?", a: "Highlight the transferable work, such as analysis, client contact, Excel models or presentations, and its result. Then show fit through electives, live projects and competitions." },
+    ],
+  },
+  {
+    slug: "financial-analyst",
+    role: "Financial Analyst",
+    level: "2–4 years' experience",
+    template: "oxford",
+    intro: "Finance managers want to see models that drove decisions and reports they can trust: forecasts that landed close to actuals, costs you flagged and time you saved at month-end. Your CFA, CA or MBA progress is a key filter, so state it precisely.",
+    resume: {
+      name: "Kavya Hegde", title: "Financial Analyst (FP&A)", email: "kavya.hegde@example.com", phone: "+91 98201 74390", location: "Mumbai, Maharashtra",
+      links: "linkedin.com/in/kavya-hegde-fpa",
+      summary: "Financial analyst with 3 years in FP&A and equity research, now supporting the CFO of a ₹900 crore consumer goods company. Built the rolling forecast model that keeps variance within 3% of actuals. CFA Level II candidate, strong in Excel modelling and Power BI.",
+      experience: [
+        job("Financial Analyst, FP&A", "Konkan Consumer Products Ltd", "Mumbai", "Jul 2024", "Present", [
+          "Own the monthly rolling forecast for 6 business units; variance now within 3% of actuals",
+          "Built a driver-based Excel budget model that cut the annual budget cycle from 7 weeks to 4",
+          "Prepare monthly MIS and variance analysis for the CFO; flagged ₹6 crore of freight overruns, later renegotiated",
+          "Automated 10 monthly reports in Power BI, cutting close-to-report time by 4 days",
+        ]),
+        job("Research Analyst", "Sahyadri Capital Advisors", "Mumbai", "Jun 2023", "Jun 2024", [
+          "Built 3-statement and DCF models for 12 mid-cap companies in auto and chemicals",
+          "Wrote quarterly result updates read by 40+ institutional clients",
+        ]),
+      ],
+      education: [
+        edu("MBA, Finance", "Westcoast Institute of Management, Mumbai", "2021", "2023", "CGPA 8.2"),
+        edu("B.Com", "Dadar College of Commerce, Mumbai", "2018", "2021", "81%"),
+      ],
+      projects: [],
+      skills: "Financial modelling, FP&A, Budgeting and forecasting, Variance analysis, DCF valuation, MIS reporting, Advanced Excel, Power BI, SAP FICO, SQL basics",
+      certifications: "CFA Program: Level I passed (2024), Level II candidate\nFinancial Modelling and Valuation (certificate course)",
+      languages: "English, Hindi, Marathi, Kannada",
+    },
+    summaryTip: "Name your track (FP&A, research, credit, corporate finance), the size of the business you support and one model or analysis that changed a decision.",
+    bullets: [
+      { weak: "Responsible for forecasting.", strong: "Own the monthly rolling forecast for 6 business units; variance now within 3% of actuals." },
+      { weak: "Did variance analysis.", strong: "Flagged ₹6 crore of freight overruns in monthly variance analysis, later renegotiated with transporters." },
+      { weak: "Made financial models.", strong: "Built 3-statement and DCF models for 12 mid-cap companies in auto and chemicals." },
+    ],
+    skills: ["Financial modelling", "FP&A", "Budgeting", "Forecasting", "Variance analysis", "DCF valuation", "Ratio analysis", "MIS reporting", "Advanced Excel", "Power BI", "SAP FICO", "SQL", "Ind AS", "Business partnering"],
+    tips: [
+      "Say which finance track you are in: FP&A, equity research, credit, corporate finance or treasury. Recruiters filter each one differently.",
+      "Show modelling depth with specifics (3-statement, DCF, driver-based budget) and the decision the model supported.",
+      "Quantify accuracy and speed: forecast variance, days to close, reports automated, costs flagged.",
+      "Write CFA, FRM or CA progress exactly, for example 'CFA Level I passed'. Never write 'CFA' alone unless you hold the charter.",
+      "Name the tools job posts ask for: Excel, Power BI or Tableau, SAP, and any market databases you have used.",
+    ],
+    faqs: [
+      { q: "Is CFA or an MBA better for a financial analyst job in India?", a: "For research and investment roles, CFA levels carry more weight. For corporate FP&A, an MBA in Finance or a CA is more common. Many analysts take CFA levels while working." },
+      { q: "Should I mention a financial modelling course?", a: "Yes, early in your career, as it helps you pass filters. Once you have 2–3 years of real models, your work results matter far more." },
+    ],
+  },
+  {
+    slug: "chartered-accountant",
+    role: "Chartered Accountant",
+    level: "Newly qualified to 3 years",
+    template: "proof",
+    intro: "Firms and companies hiring a young CA want to see when you qualified, the audits and tax work you have owned, and the standards you know. Articleship is real experience, so treat it like a job with results.",
+    resume: {
+      name: "Siddharth Mehta", title: "Chartered Accountant", email: "siddharth.mehta@example.com", phone: "+91 99251 63084", location: "Ahmedabad, Gujarat",
+      links: "linkedin.com/in/siddharth-mehta-ca",
+      summary: "Chartered Accountant (May 2024, first attempt) with 2 years in statutory audit after a 3-year articleship. Lead audits of 9 companies with turnover up to ₹600 crore, including 3 under Ind AS. Strong in direct tax, GST and audit documentation.",
+      experience: [
+        job("Assistant Manager, Audit and Assurance", "Shah Parikh & Co., Chartered Accountants", "Ahmedabad", "Jul 2024", "Present", [
+          "Lead statutory audits of 9 companies with turnover up to ₹600 crore, including 3 under Ind AS",
+          "Found ₹4.2 crore of revenue cut-off errors while reviewing Ind AS 115 workings for a listed client",
+          "Review 20+ tax audit reports (Form 3CD) a year; all filed before the due date",
+          "Supervise 5 article assistants and train them on audit documentation and sampling",
+        ]),
+        job("Article Assistant", "Desai Mistry & Associates", "Ahmedabad", "Apr 2020", "Mar 2023", [
+          "Worked on statutory, tax and GST audits for 30+ manufacturing and trading clients",
+          "Prepared income tax returns and GST annual returns (GSTR-9, 9C) for 50+ clients",
+        ]),
+      ],
+      education: [
+        edu("Chartered Accountant (CA)", "The Institute of Chartered Accountants of India", "2017", "2024", "Final cleared in first attempt"),
+        edu("B.Com", "Sabarmati College of Commerce, Ahmedabad", "2017", "2020", "78%"),
+      ],
+      projects: [],
+      skills: "Statutory audit, Tax audit, Ind AS, Schedule III, CARO 2020, Direct tax, GST, Income tax returns, Financial statement finalisation, Tally Prime, SAP FICO, Advanced Excel",
+      certifications: "Certificate Course on Ind AS, ICAI",
+      languages: "English, Gujarati, Hindi",
+    },
+    summaryTip: "Open with your qualification month and year, then the type and size of audits or tax work you own, and the standards you work with.",
+    bullets: [
+      { weak: "Handled statutory audits.", strong: "Lead statutory audits of 9 companies with turnover up to ₹600 crore, including 3 under Ind AS." },
+      { weak: "Worked on Ind AS.", strong: "Found ₹4.2 crore of revenue cut-off errors while reviewing Ind AS 115 workings for a listed client." },
+      { weak: "Did tax audits.", strong: "Review 20+ tax audit reports (Form 3CD) a year, all filed before the due date." },
+    ],
+    skills: ["Statutory audit", "Internal audit", "Tax audit", "Ind AS", "Schedule III", "CARO 2020", "Standards on Auditing", "Direct tax", "Income tax returns", "GST", "Transfer pricing", "Financial reporting", "SAP FICO", "Tally Prime", "Advanced Excel"],
+    tips: [
+      "Write your qualification month and year (for example, CA, May 2024) and say 'first attempt' or your all-India rank if it applies.",
+      "Treat articleship as a job: list the audit and tax work, client types and volume, with results where you can.",
+      "Name the standards and laws you have applied: Ind AS, Schedule III, CARO 2020, Standards on Auditing, Income-tax Act, GST law.",
+      "ICAI runs campus placements for newly qualified CAs twice a year. Keep a sharp one-page resume ready well before the dates.",
+      "Pick a direction (audit, taxation, controllership, advisory) and tailor the summary to it, since firms and companies read for different things.",
+    ],
+    faqs: [
+      { q: "Should a newly qualified CA put articleship under experience?", a: "Yes. Articleship is supervised professional work, so list it as a job with your main audit and tax responsibilities and results." },
+      { q: "Should I mention my CA Final marks or attempts?", a: "Mention a first-attempt pass or an all-India rank, as both are strong signals. You don't need to list marks or the number of attempts." },
+    ],
+  },
+];
