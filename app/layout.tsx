@@ -15,6 +15,7 @@ const display = localFont({
   ],
   variable: "--font-cabinet",
   display: "swap",
+  preload: false, // only used by resume templates now
 });
 const body = localFont({
   src: [
@@ -24,6 +25,25 @@ const body = localFont({
     { path: "./fonts/general-sans-700.woff2", weight: "700" },
   ],
   variable: "--font-general",
+  display: "swap",
+  preload: false, // only used by resume templates now
+});
+// Brand faces: Recia (display serif) and Switzer (text), both from the Indian Type Foundry.
+const brandDisplay = localFont({
+  src: [
+    { path: "./fonts/recia-500.woff2", weight: "500" },
+    { path: "./fonts/recia-600.woff2", weight: "600" },
+  ],
+  variable: "--font-recia",
+  display: "swap",
+});
+const brandBody = localFont({
+  src: [
+    { path: "./fonts/switzer-400.woff2", weight: "400" },
+    { path: "./fonts/switzer-500.woff2", weight: "500" },
+    { path: "./fonts/switzer-600.woff2", weight: "600" },
+  ],
+  variable: "--font-switzer",
   display: "swap",
 });
 
@@ -39,7 +59,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#12352b", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const org = {
@@ -50,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     logo: `${SITE_URL}/icon.svg`,
   };
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${brandDisplay.variable} ${brandBody.variable}`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </head>

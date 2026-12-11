@@ -36,7 +36,7 @@ export default function Home() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([app, faqJsonLd(FAQS)]) }} />
 
-      <section className="hero">
+      <section className="hero cloth">
         <div className="wrap">
           <div>
             <h1 aria-label="Get your resume shortlisted, not skipped.">
@@ -45,7 +45,7 @@ export default function Home() {
             <p className="sub rise" data-d="2">Get past the ATS, then win the six-second recruiter scan. CV Tweak frames your real skills, projects and results the way hiring managers read, without making anything up.</p>
             <div className="cta rise" data-d="3">
               <Link href="/resume-builder" className="btn btn-accent btn-lg">Build my resume <Arrow /></Link>
-              <Link href="/ats-score-checker" className="btn btn-ghost btn-lg">Check my ATS score</Link>
+              <Link href="/ats-score-checker" className="btn btn-ghost-light btn-lg">Check my ATS score</Link>
             </div>
             <p className="facts rise" data-d="4">
               <span><Tick /> Free PDF, no watermark</span>

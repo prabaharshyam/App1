@@ -1,4 +1,5 @@
 import ScaledResume from "./ScaledResume";
+import Tape from "./Tape";
 import { sampleResume } from "@/lib/resume";
 
 const SAMPLE = sampleResume();
@@ -23,8 +24,6 @@ export function MiniBuilder() {
   );
 }
 
-const R = 48, C = 2 * Math.PI * R;
-
 /** A still of an ATS report for an illustrative resume. */
 export function MiniAts() {
   const score = 74;
@@ -32,14 +31,8 @@ export function MiniAts() {
     <div className="scene flip reveal" aria-hidden="true">
       <div className="panel mini-ats">
         <div className="ma-top">
-          <div className="ring">
-            <svg viewBox="0 0 112 112">
-              <circle className="track" cx="56" cy="56" r={R} fill="none" strokeWidth="9" />
-              <circle className="meter" cx="56" cy="56" r={R} fill="none" strokeWidth="9" strokeDasharray={C}
-                style={{ ["--c" as string]: C, ["--off" as string]: C * (1 - score / 100) }} />
-            </svg>
-            <span className="val">{score}<small>out of 100</small></span>
-          </div>
+          <div className="ma-score"><b>{score}</b><small>out of 100 for this job</small></div>
+          <Tape value={score} />
           <div>
             <h4>Good, with gaps</h4>
             <p>Readable by ATS software. 3 keywords from this job are missing.</p>
