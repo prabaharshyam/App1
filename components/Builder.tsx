@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import ResumePreview, { type ResumeStyle } from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
-import { Arrow, Camera, Chat, Check, Close, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
+import { Arrow, Camera, Chat, Check, Close, Doc, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
 import TemplateBrowser from "./TemplateBrowser";
 import SpotlightCoach from "./SpotlightCoach";
 import {
@@ -11,6 +11,7 @@ import {
   DECLARATION, blankEducation, blankExperience, blankProject, emptyResume, fromImported, resumeToText, sampleResume, splitLines, splitSkills,
 } from "@/lib/resume";
 import { fileKind, resumeFilePayload } from "@/lib/fileText";
+import { resumeToDocx } from "@/lib/docx";
 import { type Version, type Working, MAX_VERSIONS, activeId, createVersion, ensureStore, loadStore, saveActive, setActive, updateVersion, versionName } from "@/lib/versions";
 import { TEMPLATES, type FontSet, type TemplateId, getTemplate } from "@/lib/templates";
 import { track } from "@/lib/track";
@@ -211,6 +212,17 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
     setTimeout(() => { document.title = prev; }, 500);
   };
 
+  /* Word (.docx): one clean ATS-friendly layout, free with every template. */
+  const downloadWord = () => {
+    track("docx_download", { template: tdef.id });
+    const url = URL.createObjectURL(resumeToDocx(r, rs.accent ?? tdef.accent));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${(r.name || "Resume").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_") || "Resume"}_Resume.docx`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   /* ---- import an existing resume (PDF or Word) ---- */
   const startImport = (from: string) => {
     const hasOwn = !!r.name.trim() && r.name !== sampleResume().name;
@@ -329,6 +341,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
           <button className="btn btn-accent btn-sm" onClick={() => openCoach("app_bar")}><Chat /> <span className="hide-sm">Spotlight Coach</span></button>
           <button className="btn btn-ghost btn-sm" onClick={() => runAts()}><Gauge /> <span className="hide-sm">ATS score</span></button>
           <button className="btn btn-ghost btn-sm ai-btn" onClick={runRewrite}><Spark /> <span className="hide-sm">AI rewrite</span></button>
+          <button className="btn btn-ghost btn-sm" onClick={downloadWord} title="Download as a Word file (.docx)" aria-label="Download Word file"><Doc /> <span className="hide-sm">Word</span></button>
           <button className="btn btn-ink btn-sm" onClick={download}>{locked ? <Lock /> : <Download />} <span className="hide-xs">Download PDF</span></button>
         </div>
       </header>
