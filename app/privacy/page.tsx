@@ -21,7 +21,11 @@ export default function Page() {
           <div className="prose">
             <p><strong>Your resume stays with you.</strong> What you type in the resume builder is saved only in your own browser (local storage). We don&apos;t have an account system and we don&apos;t store your resume on our servers.</p>
             <h2>When you use AI features</h2>
-            <p>When you ask for an ATS score, an AI rewrite, a coaching session or a resume import, the resume text (or file) and any job description you add are sent over an encrypted connection to our AI provider, Anthropic, only to produce your result. We don&apos;t keep a copy, and we don&apos;t use your resume to build profiles, train models or for advertising.</p>
+            <p>When you ask for an ATS score, an AI rewrite, a coaching session, a resume import, a LinkedIn or Naukri profile, interview prep or job matches, the resume text (or file) and any job description you add are sent over an encrypted connection to our AI provider, Anthropic, only to produce your result. We don&apos;t keep a copy, and we don&apos;t use your resume to build profiles, train models or for advertising.</p>
+            <h2>Job listings</h2>
+            <p>The jobs we show come from public job boards that companies publish themselves (Greenhouse, Lever and Ashby). When you open or apply to a job, you go to the company&apos;s own page. We never apply for you or send your resume to any employer.</p>
+            <h2>The CV Tweak Autofill browser extension</h2>
+            <p>If you install our Chrome extension, it reads your name, email, phone, location and profile links from the resume saved in your browser on cvtweak.in, and keeps them in the extension&apos;s own storage on your computer. When you click &ldquo;Fill this application&rdquo;, it types those details into the empty fields of the job form you have open. It sends nothing to us or anyone else, never submits a form for you, and removing the extension deletes what it stored.</p>
             <h2>Your photo</h2>
             <p>If you add a photo, it is resized in your browser and saved there with your resume. It is never uploaded to our servers.</p>
             <h2>Anonymous usage counts</h2>

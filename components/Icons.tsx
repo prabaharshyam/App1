@@ -34,3 +34,4 @@ export const Mic = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><rect x="9"
 export const Chat = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" /><path d="M9 11h.01M12 11h.01M15 11h.01" /></svg>);
 export const Copy = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg>);
 export const User = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0116 0" /></svg>);
+export const Search = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>);
