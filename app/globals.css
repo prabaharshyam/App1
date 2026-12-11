@@ -545,3 +545,6 @@ section.block.tight .head { margin-bottom: 32px; }
 .post-card.feature .tag { margin-bottom: 0; }
 .post-hero-cover { aspect-ratio: 2 / 1; height: auto; margin-top: 36px; max-width: 1040px; border-radius: 20px; box-shadow: var(--shadow-lg), 0 0 0 1px var(--rule); }
 @media (prefers-reduced-motion: reduce) { .post-card:hover .post-cover { transform: none; } }
+.mc-slot.on > :not(.mc-dots) { transition-delay: .14s; }
+.mc-slot.on .mc-why { transition-delay: .4s; }
+.mc-slot:not(.typing) .mc-dots { transition-duration: .12s; }
