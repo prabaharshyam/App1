@@ -272,7 +272,7 @@ sf.write("build/_st_vo.wav", (np.stack([vo, vo], 1) * .9)[:L].astype(np.float32)
 meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", "build/_mix_pre.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 js = json.loads(meas[meas.rindex("{"):meas.rindex("}") + 1])
 gain = -14 - float(js["input_i"])
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "build/_mix_pre.wav", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.8:level=disabled:attack=2:release=60", "-ar", "48000", "-c:a", "pcm_s24le", f"build/mix_{cut}.wav"], check=True)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "build/_mix_pre.wav", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.74:level=disabled:attack=2:release=60", "-ar", "48000", "-c:a", "pcm_s24le", f"build/mix_{cut}.wav"], check=True)
 chk = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"build/mix_{cut}.wav", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 summ = chk[chk.rindex("Summary:"):]
 print(cut, "I/LRA/TP:", " ".join(l.strip() for l in summ.splitlines() if l.strip().startswith(("I:", "LRA:", "Peak:"))))

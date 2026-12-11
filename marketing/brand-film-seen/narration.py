@@ -3,7 +3,7 @@ The final ad needs a human Indian-English VO artist recorded to the same timings
 import json, sys, numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 from kokoro_onnx import Kokoro
-VOICE = sys.argv[1] if len(sys.argv) > 1 else "hm_omega"
+VOICE = sys.argv[1] if len(sys.argv) > 1 else "af_heart"
 LINES = {
  "h1": "You have the skills. You have the experience.",
  "h2": "So why isn't your CV getting noticed?",
@@ -28,11 +28,12 @@ LINES = {
  "s15a": "CV Tweak shows what your resume is missing, and helps you fix it.",
  "s15b": "Start free, at CV Tweak dot in.",
 }
-SPEED = {"h1": 1.0, "h2": 1.0}
+SPEED = {"h1": 1.0, "h2": 1.0, "hA": 1.02, "s15a": 1.02}
 k = Kokoro("assets/tts/kokoro-v1.0.onnx", "assets/tts/voices-v1.0.bin")
 out = {}
 for key, txt in LINES.items():
-    a, sr = k.create(txt, voice=VOICE, speed=SPEED.get(key, 0.98), lang="en-us")
+    say = txt.replace("resume", "résumé")  # noun, not the verb "re-zoom"
+    a, sr = k.create(say, voice=VOICE, speed=SPEED.get(key, 0.96), lang="en-us")
     a = np.asarray(a, np.float32)
     nz = np.where(np.abs(a) > 0.012)[0]
     a = a[max(0, nz[0] - 240): nz[-1] + 1200]

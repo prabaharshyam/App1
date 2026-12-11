@@ -87,7 +87,7 @@ Each length has four openings (same body after the hook):
 
 ## 5. Voiceover: script for the human voice artist
 
-The guide track in the files is synthetic text-to-speech, used only to lock the timing. **Replace it with a professional Indian-English voice before paid spend.** Brief for the artist: a warm voice aged 25–35, Indian English, confident and controlled, never "announcer". Recorded dry at 48 kHz / 24-bit, one file per line, named as below.
+The guide track in the files is synthetic text-to-speech (a warm, neutral female voice; "resume" is forced to the noun "résumé"), used to lock timing. **Replace it with a professional Indian-English voice before paid spend.** Brief for the artist: a warm voice aged 25–35, Indian English, confident and controlled, never "announcer". Recorded dry at 48 kHz / 24-bit, one file per line, named as below.
 
 | File | Line | Starts at (60 s) | Fits in |
 |---|---|---|---|
