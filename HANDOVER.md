@@ -1,0 +1,169 @@
+# CV Tweak: handover
+
+Read this first when you pick up the work in a new chat or from another Claude account.
+It says where the product stands, how to ship, and what the founder has decided.
+
+**Rule: update this file in every PR.** Before you open a PR, add a line to
+"Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
+
+_Last updated: 2026-12-11 (PR: brand colour and logo)_
+
+---
+
+## 1. The product in one minute
+
+- **CV Tweak** (https://cvtweak.in): a free resume builder, ATS score checker and AI
+  resume rewriter for job seekers in India. Users are freshers and people 1-5 years
+  into their careers.
+- **Company:** CV Tweak is a brand of **Zereh Ventures**. That must appear on the
+  contact page and in the footer.
+- **Money:** free to build and download. Paid one-time UPI packs: ₹99 for 3 AI
+  rewrites and ₹249 for 10. **Payments are not live yet:** buy buttons say
+  "Payments opening soon" until the pay-link env vars are set.
+- **No accounts yet.** Resumes, versions and the job tracker live in the
+  browser's local storage.
+- Product context and principles are in `PRODUCT.md`. SEO keyword plan is in
+  `docs/SEO_KEYWORDS.md`. The blog brief is in `content/BLOG_BRIEF.md`.
+
+## 2. Who you work with
+
+- The founder is **not a coder**. Explain in plain language what each choice
+  means for the product, cost and timeline. Lead with one recommendation.
+- Claude acts as co-founder and CTO (see `CLAUDE.md`).
+- **The gate for every significant change:**
+  1. Commit and push to a branch.
+  2. Show a preview: screenshots plus a Vercel preview link.
+  3. Ask "Open PR and merge it?"
+  4. Merge only after an explicit yes.
+- **Always ask first** about anything touching payments or pricing, any spend
+  beyond normal AI usage, or deleting user data.
+- **Out of scope** (founder's call): Razorpay work, cloud-account setup, cover
+  letters, Hindi and other languages.
+- **Founder preferences learned the hard way:**
+  - **Change only what is asked.** In December 2026 a full site redesign (green
+    "tailor" theme, new fonts, new layouts) was built and **rejected**: the founder
+    wanted only a new logo and brand colour. Do not propose site-wide visual
+    revamps unasked. The rejected branch `claude/rebrand-1796979918` (App1) is
+    kept for reference only. Do not merge it.
+  - Never invent testimonials, user counts, success rates or company logos.
+    Use fictional, clearly sample data in demos.
+
+## 3. Where things live
+
+| What | Where |
+|---|---|
+| Product code | GitHub `prabaharshyam/App1` (this repo), branch `main` = live site |
+| Working repo for Claude sessions | GitHub `prabaharshyam/Donna`: skills in `.claude/skills/`, preview images in `cvtweak-deliverables/` |
+| Hosting | Vercel project `cv-tweak` (`prj_6eLVoDNOp8EqbDA3XXg54vKb0wNf`), team `team_SKgzGTT3G4r69p9QhZlVlfmE`, region `bom1` (Mumbai) |
+| Domain | `cvtweak.in`, pointed at Vercel |
+| AI | Anthropic Claude via `lib/claude.ts` (key: `ANTHROPIC_API_KEY`) |
+| Analytics | PostHog via `lib/track.ts` |
+| Chrome extension | `extension/`: CV Tweak Autofill. Not yet published; steps in `extension/README.md` |
+
+### Code map
+
+- `app/`: Next.js 15 App Router pages. `app/api/*` holds the AI endpoints:
+  `ats-score`, `rewrite`, `coach`, `recruiter-read`, `import`, `profile`,
+  `interview-prep`, `jobs`, `headshot`.
+- `components/`: UI. `Builder.tsx` is the resume editor; `Icons.tsx` holds the logo.
+- `lib/`:
+  - `templates.ts`: 82 resume templates. Their colours are users' choices, so
+    don't recolour them for branding.
+  - `examples*.ts`: 30 role examples.
+  - `boards.ts` / `jobs.ts`: job boards, 61 companies.
+  - `og.tsx`: share images.
+- `app/globals.css`: site styles and the **brand tokens** (top of the file).
+  `app/builder.css` is the editor. `app/resume.css` is resume documents and must
+  stay ATS-safe.
+- `content/blog/`: blog posts in Markdown.
+
+### Brand (current)
+
+- Colour: deep emerald `--accent: #0f513d` (hover `#0a3d2e`), with a gold highlight
+  `--accent-bright: #e3bd63` on dark sections. Dark sections use `--night: #0b1c17`.
+  All of these are in `app/globals.css` `:root`.
+- Logo: a serif "cv" monogram in ivory on emerald `#0b3d2e`, with a gold rule.
+  The same SVG is in four places; change all four together:
+  - `app/icon.svg` (favicon);
+  - `components/Icons.tsx` (`Logo`);
+  - `lib/og.tsx` (share images);
+  - `extension/icons/*.png`, regenerated from `app/icon.svg`.
+- Fonts: General Sans for text and Cabinet Grotesk for headings, self-hosted in
+  `app/fonts/`.
+
+### Environment variables (names only; values are in Vercel)
+
+| Variable | Purpose |
+|---|---|
+| `ANTHROPIC_API_KEY` | All AI features |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs and sitemap |
+| `NEXT_PUBLIC_PAY_LINK_99`, `NEXT_PUBLIC_PAY_LINK_249` | Payment links; unset means "Payments opening soon" |
+| `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` | Analytics |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact page |
+| `FAL_KEY`, `GEMINI_API_KEY`, `HEADSHOT_LAB_PASSWORD` | Private headshot lab (`/headshot-lab`) |
+
+Never paste secrets into chat or commit them.
+
+## 4. How to ship (for Claude)
+
+1. Start from the latest `main`. Use
+   `git fetch origin main:refs/remotes/origin/main` (a bare `git fetch origin main`
+   may not move `origin/main`), then branch `claude/<topic>-<timestamp>`.
+2. Build locally with `npx next build`. Check visually with Playwright at 1440px
+   and 390px; use `reducedMotion: 'reduce'` so animations don't catch mid-way.
+3. Push, then create a Vercel **preview** deployment from the branch (Vercel MCP
+   `create_deployment` with `gitSource` and no `target`).
+4. Verify the preview with Vercel's `web_fetch_vercel_url`. The live domain shows a
+   Vercel security checkpoint to scripts, so plain curl gets 403.
+5. Show the founder screenshots and the preview link. Ask "Open PR and merge it?"
+6. After a yes:
+   - Open the PR with `gh api repos/prabaharshyam/App1/pulls ...`.
+   - Squash-merge with `gh api -X PUT .../pulls/N/merge -f merge_method=squash`.
+   - Deploy production from `main` with `target: "production"` and the merge sha.
+   - Verify live.
+7. Update this file in the same PR.
+
+## 5. Shipped (newest first)
+
+| PR | What |
+|---|---|
+| (this PR) | Brand colour blue → deep emerald + gold; new serif "cv" logo (site, favicon, share images, extension). Layout unchanged. Adds this handover doc |
+| #22 | Resume examples: 18 new roles (30 total), grouped by field |
+| #21 | Jobs: 27 more companies (61 total) |
+| #20 | Site health fixes: share images, search snippets, faster homepage |
+| #19 | Job matches address the user as "you" |
+| #18 | Jobs for you + CV Tweak Autofill Chrome extension |
+| #17 | Interview prep from the job description |
+| #16 | Resume examples for 12 roles |
+| #15 | LinkedIn & Naukri profile optimiser |
+| #14 | Word (.docx) download |
+| #13 | Recruiter read: what a human notices in a 6-second skim |
+| #12 | Resume versions per job + job tracker |
+| #11 | Import a resume from PDF or Word |
+| #10 | Spotlight Coach: AI resume coaching |
+| #9 | Previous logo ("cv" with a tick) |
+| #8 | Popup fixes; clearer AI setup error |
+| #7 | Private headshot lab: compare AI headshot models |
+| #6 | Template customisation, new sections, 16 new layouts |
+| #5 | 66 templates with photo designs, recruiter-first rendering, PDF fixes |
+| #4 | Premium redesign: identity, fonts, 3D motion |
+| #2, #3 | Contact page (Zereh Ventures); Terms, Refund, Shipping pages |
+| #1 | First version: builder, ATS checker, AI rewrite, blog |
+
+## 6. In progress
+
+- Brand colour + logo PR: waiting for the founder's "merge" approval. Two
+  alternative palettes were shown for comparison: midnight black + gold, and
+  oxblood + champagne.
+
+## 7. Next up / open items
+
+- **Headshot model bake-off:** waiting on Google Cloud credit.
+- **Payments:** not live. The pricing card says "Most popular" on the ₹99 pack
+  though nobody can buy yet. Suggest rewording until payments open (founder's call:
+  it touches pricing).
+- **AI spend:** set a monthly spend limit in the Anthropic Console (founder action).
+- **Chrome extension:** publish it to the Chrome Web Store (founder action, US$5
+  fee; steps in `extension/README.md`).
+- **Housekeeping:** delete leftover test branches in App1.
+- **Accounts / sign-in:** described in `PRODUCT.md` but not built.

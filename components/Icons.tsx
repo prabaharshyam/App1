@@ -1,15 +1,10 @@
 type P = { className?: string };
 const s = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
-/** CV Tweak mark: two stacked resume sheets, the front one ticked. */
-/* CV Tweak mark: "cv" where the v is also a tick (your CV, approved). */
+/** CV Tweak mark: a serif "cv" monogram in ivory on deep emerald, with a gold rule. */
 export const Logo = (p: P) => (
   <svg viewBox="0 0 32 32" aria-hidden="true" {...p}>
-    <rect width="32" height="32" rx="8.5" fill="#2348e0" />
-    <g transform="translate(-0.2 0.9)" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15.1 12.2A5.9 5.9 0 1 0 15.1 21.8" />
-      <path d="M17.4 15.6 20.4 22.6 26.6 7.8" />
-    </g>
+    <rect className="lg-bg" width="32" height="32" rx="7" fill="#0b3d2e"/><g className="lg-fg" fill="#f4f1e8"><path transform="translate(3.749 19.2) scale(0.0215 -0.0215)" d="M40 262Q40 389 113.0 465.0Q186 541 314 541Q346 541 482 506Q482 444 475 355H404L393 462Q331 480 312 480Q246 480 208.5 422.5Q171 365 171 269Q171 177 213.5 117.0Q256 57 330 57Q370 57 400.0 67.5Q430 78 472 102Q494 82 492 54Q399 -10 302 -10Q184 -10 112.0 64.0Q40 138 40 262Z"/><path transform="translate(15.015 19.2) scale(0.0215 -0.0215)" d="M7 508Q7 522 11 531H260Q264 522 264.0 508.0Q264 494 261 487L200 476L329 135L461 478L397 489Q392 499 392 509Q392 518 397 531H587Q591 522 591 509Q591 497 587 489L534 478L335 0H262L63 477L12 487Q7 497 7 508Z"/></g><rect className="lg-ac" x="9" y="23.2" width="14" height="1.6" rx=".8" fill="#d4ac52"/>
   </svg>
 );
 export const Arrow = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);

@@ -10,7 +10,7 @@ How it works:
    own storage (`chrome.storage.local`). Nothing leaves the computer.
 2. On a job form, the person clicks the extension icon, then **Fill this application**.
    `popup.js` injects `fillForm`, which matches fields by their label, name and autocomplete
-   attributes, fills the empty ones, and outlines them in blue for 4 seconds.
+   attributes, fills the empty ones, and outlines them in green for 4 seconds.
 
 ## Try it locally (2 minutes)
 

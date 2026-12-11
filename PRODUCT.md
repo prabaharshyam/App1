@@ -43,7 +43,7 @@ An India-first resume tool: examples, roles, companies and job portals are India
 - Name: CV Tweak. CV Tweak is a brand of Zereh Ventures (must appear on contact page and footer).
 - Domain: cvtweak.in.
 - Must not look like a generic template or AI-generated site, and must not look cheap or playful. Premium, credible, serious about careers.
-- Logo, fonts and visual world are being replaced (founder request, December 2026).
+- Brand colour is deep emerald with a gold highlight; logo is a serif "cv" monogram (December 2026). The founder rejected a site-wide visual revamp: change only what is asked, keep the live layout.
 
 ## Evidence on Hand
 
