@@ -66,6 +66,7 @@ All people, companies and data on screen are fictional samples: Priya Sharma is 
 | Cut | Structure (s) |
 |---|---|
 | 30 s | Hook 4.2 → Meet 2.8 → Build 3.0 → ATS 3.5 → Rewrite 3.3 → Coach 3.6 → Transform 3.6 → End 6.0 |
+| 25 s Instagram Reel (vertical) | Hook 3.6 → Meet 2.2 → Build 2.6 → ATS 3.2 → Rewrite 3.0 → Coach 3.2 → End 7.2 (post kit: `REEL_POST.md`) |
 | 15 s | Hook 4.0 → Logo 1.6 → ATS 3.2 → Coach 2.2 → End 4.0 ("CV Tweak shows what your resume is missing, and helps you fix it." / "Start free at cvtweak.in") |
 
 Each length has four openings (same body after the hook):
@@ -130,7 +131,7 @@ To swap in the real voice: drop the files into `build/vo/` with the same names, 
 |---|---|
 | `CVTweak_Hero_60s_16x9_3840x2160.mp4` | 4K UHD 3840×2160, 30 fps, H.264 High, CRF 16, BT.709, AAC 320 kbps 48 kHz stereo, −14 LUFS, ≤ −1.5 dBTP |
 | `…_9x16_2160x3840.mp4` | Vertical master recomposed (not cropped): phone-UI captures, stacked layouts, centred supers |
-| 30 s × 4 hooks, 15 s × 4 hooks | Same specs, both orientations (18 masters in total) |
+| 30 s × 4 hooks, 15 s × 4 hooks, 25 s Reel | Same specs; hooks in both orientations, the Reel vertical only (19 masters in total) |
 | `preview/*_1080p.mp4` | Lightweight copies for review on a phone |
 | `captions/*.srt` | Subtitles for sound-off viewing (upload as captions on YouTube; Reels auto-captions can be edited to match) |
 

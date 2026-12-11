@@ -20,7 +20,10 @@ def segs(cut, o):
     return [f"build/seg/hook{n[3:]}_{h}_{o}.mp4"] + body
 def ts(t): h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60; return f"{h:02d}:{m:02d}:{int(s):02d},{int(round((s % 1) * 1000)):03d}"
 def run(*a): subprocess.run(a, check=True)
+import sys
+ONLY = sys.argv[1:]
 for cut, c in CUTS.items():
+    if ONLY and cut not in ONLY: continue
     name = NAMES[cut]
     # captions: one cue per VO line
     with open(f"out/captions/{name}.srt", "w") as f:
@@ -31,12 +34,10 @@ for cut, c in CUTS.items():
         if not all(os.path.exists(p) for p in parts): print("missing", cut, o); continue
         lst = f"build/concat_{cut}_{o}.txt"; open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
         master = f"out/{name}_{tag}.mp4"
-        # master: re-encode the joined picture once (H.264 High, CRF 16, 4K30), AAC 320k stereo
+        # master: join the segments losslessly (each is H.264 High, CRF 14, 4K30, BT.709) + AAC 320k stereo
         run("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", f"build/mix_{cut}.wav",
-            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-level", "5.2", "-pix_fmt", "yuv420p",
-            "-x264-params", "aq-mode=3:aq-strength=0.9", "-tune", "film", "-r", "30", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-            "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", str(c["dur"]), master)
+            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", str(c["dur"]), master)
         pv = f"out/preview/{name}_{'16x9' if o == 'l' else '9x16'}_1080p.mp4"
         run("ffmpeg", "-y", "-loglevel", "error", "-i", master, "-vf", "scale=" + ("1920:1080" if o == "l" else "1080:1920") + ":flags=lanczos",
-            "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", pv)
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", pv)
         print("ok", master)
