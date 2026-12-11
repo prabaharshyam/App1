@@ -1,7 +1,9 @@
 ---
 title: "Resume Headline Examples: 50+ Lines for Freshers and Experienced"
+seoTitle: "Resume Headline Examples: 50+ Lines by Role"
 description: "Resume headline examples for freshers and experienced, by role. A simple formula, weak vs strong rewrites and tips for your Naukri resume headline."
 date: "2026-12-11"
+updated: "2026-12-11"
 category: "Resume"
 primaryKeyword: "resume headline examples"
 keywords: ["resume headline examples", "resume headline for freshers", "naukri resume headline", "resume headline for experienced", "profile headline", "resume title examples"]
@@ -43,7 +45,7 @@ Because it is a text field, it is also made of words a recruiter might search fo
 
 The same idea applies to the headline on your LinkedIn profile. A good profile headline on either platform follows the same formula as the one on your resume.
 
-## Why Your Headline Matters
+## Why Does Your Resume Headline Matter?
 
 Many recruiters skim the top third of a resume first and decide from there whether to keep reading. A headline puts the most important facts where they look first.
 

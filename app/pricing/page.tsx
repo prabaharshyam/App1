@@ -1,13 +1,11 @@
 import { FREE_COUNT } from "@/lib/templates";
+import { PAGES, breadcrumbLd, metaFor } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq, PricingPlans, faqJsonLd, type QA } from "@/components/Sections";
 
-export const metadata: Metadata = {
-  title: "Pricing: Free Resume Builder, AI Rewrites from ₹99",
-  description: "Build and download your resume free. AI rewrites tailored to each job start at ₹99 for 3 or ₹249 for 10, with premium templates included. One-time UPI payment.",
-  alternates: { canonical: "/pricing" },
-};
+export const metadata: Metadata = metaFor(PAGES.pricing);
 
 const FAQS: QA[] = [
   { q: "What counts as one AI rewrite?", a: "One rewrite is a full pass over your resume: summary, every experience and project bullet, and your skills order, tailored to one job description if you add it. You review each suggestion and accept only what you like." },
@@ -21,12 +19,12 @@ const FAQS: QA[] = [
 export default function Page() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQS)) }} />
+      <JsonLd data={[breadcrumbLd([{ name: PAGES.pricing.name, path: PAGES.pricing.path }]), faqJsonLd(FAQS)]} />
       <section className="page-head">
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <span>Pricing</span></p>
           <h1>Free to build. <span className="em-accent">₹99 to perfect.</span></h1>
-          <p className="lede">The builder, templates and PDF download are free forever. Pay once, only when you want AI to tailor your resume to the jobs you&apos;re applying for.</p>
+          <p className="lede">CV Tweak&apos;s resume builder, standard templates and PDF download are free forever. Pay once, only when you want AI to tailor your resume to the jobs you&apos;re applying for.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 104 }}>

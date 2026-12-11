@@ -1,7 +1,9 @@
 ---
 title: "Resume Summary Examples: 20+ Samples by Role and Experience"
+seoTitle: "Resume Summary Examples: 20+ Samples by Role"
 description: "20+ resume summary examples for freshers and 1 to 5 years' experience, by role, plus a simple 3-part formula and before/after rewrites of weak summaries."
 date: "2026-12-11"
+updated: "2026-12-11"
 category: "Resume"
 primaryKeyword: "resume summary examples"
 keywords: ["resume summary examples", "professional summary for resume", "resume summary for freshers", "profile summary", "summary for resume experienced", "how to write a resume summary"]
@@ -23,7 +25,7 @@ Your resume summary is the two or three lines just under your name, and it is of
 
 There are also before-and-after rewrites of weak summaries, so you can see exactly what to change in your own. Treat every example as a starting point. Swap in your own degree, tools and numbers, because a summary only works when it could belong to one person.
 
-## What a Good Resume Summary Does
+## What Does a Good Resume Summary Do?
 
 A resume summary, also called a professional summary or profile summary, answers four questions in a few seconds:
 

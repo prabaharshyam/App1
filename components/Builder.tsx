@@ -112,7 +112,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
           v = createBase({ resume: ex.resume, template: ex.template, style: {}, jd: "" }, `Example: ${ex.role}`) || v;
         }
         if (ex) track("example_open", { slug: ex.slug, first_visit: firstVisit });
-        applyVersion(v, ex ? undefined : initialTemplate);
+        applyVersion(v, ex ? undefined : initialTemplate || url.searchParams.get("template") || undefined);
         if (want || exSlug) { url.searchParams.delete("v"); url.searchParams.delete("example"); window.history.replaceState(null, "", url.pathname + url.search); }
         refreshVers();
       } catch { /* ignore corrupt storage */ }
@@ -555,7 +555,8 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
       <input ref={photoInput} type="file" accept="image/*" hidden onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ""; }} />
 
       {/* print-only full-size resume */}
-      <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} style={rs} headings /></div>
+      {/* Client-only: its h1/h2 are for the PDF, and would give the page a second H1 in the server HTML. */}
+      {loaded && <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} style={rs} headings /></div>}
 
       {/* ---- modals ---- */}
       {modal && (

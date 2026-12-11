@@ -1,7 +1,9 @@
 ---
 title: "What Not to Put on a Resume in 2026: 18 Things to Remove Now"
+seoTitle: "What Not to Put on a Resume: 18 Things to Remove"
 description: "What not to put on a resume in 2026, with India-specific advice on photos, date of birth, declarations and CGPA, plus a real before-and-after makeover."
 date: "2026-12-10"
+updated: "2026-12-11"
 category: "Resume"
 primaryKeyword: "what not to put on a resume"
 keywords: ["what not to put on a resume", "things to avoid in resume", "resume mistakes", "should I put a photo on my resume", "personal details in resume India", "resume do's and don'ts"]
@@ -18,6 +20,8 @@ faqs:
   - q: "Should I mention my notice period on my resume?"
     a: "Usually not. Notice period changes, and recruiters in India ask about it in the first call anyway. Put it in your job portal profile, the application form, or your cover email instead. The exception is if you are an immediate joiner or serving notice with a short time left, which can be worth one line in your summary because it is a real advantage."
 ---
+
+**Short answer:** Leave out personal details an employer does not need (date of birth, marital status, religion, caste, father's name and your full home address), a photo unless the employer asks for one, the "Declaration" and signature, a generic objective, "references available on request", salary figures, school marks once you have work experience, and tables, columns or skill bars that ATS software cannot read.
 
 Most resumes do not fail because of what is missing. They fail because of what is there: a passport photo, a date of birth, a "Declaration" signed at the bottom, and three lines about being a "hardworking, dynamic team player." This guide covers exactly what not to put on a resume in 2026, why each item hurts, and what to write instead. It is written for job seekers in India, so it deals honestly with the local habits that many templates still carry, and it tells you where an Indian employer genuinely expects something different.
 

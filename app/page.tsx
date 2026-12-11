@@ -6,7 +6,11 @@ import { MiniAts, MiniBuilder, MiniCoach } from "@/components/Features";
 import { Arrow, Check, Layout } from "@/components/Icons";
 import { Faq, FinalCta, PricingPlans, TemplateGallery, faqJsonLd, type QA } from "@/components/Sections";
 import { getAllPosts } from "@/lib/blog";
-import { SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { ENTITY, PAGES, metaFor, webAppLd } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = metaFor(PAGES.home);
 
 const FAQS: QA[] = [
   { q: "Is CV Tweak really a free resume builder?", a: "Yes. Building your resume, using the standard templates and downloading your PDF are free, with no watermark. You only pay if you want AI rewrites tailored to specific jobs or the premium templates." },
@@ -22,19 +26,16 @@ const Tick = () => <Check />;
 
 export default function Home() {
   const posts = getAllPosts().slice(0, 3);
-  const app = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "CV Tweak Resume Builder",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: `${SITE_URL}/resume-builder`,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-  };
+  const app = webAppLd({
+    name: "CV Tweak",
+    path: "/",
+    description: ENTITY,
+    features: ["Free resume builder with ATS-friendly templates", "ATS score checker", "AI resume rewrite", "Spotlight Coach", "PDF and Word download", "Resume import from PDF or Word"],
+  });
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([app, faqJsonLd(FAQS)]) }} />
+      <JsonLd data={[app, faqJsonLd(FAQS)]} />
 
       <section className="hero">
         <div className="wrap">

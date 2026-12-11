@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import ScaledResume from "@/components/ScaledResume";
 import { Arrow, Check, Cross, Gauge } from "@/components/Icons";
 import { Faq, FinalCta, faqJsonLd } from "@/components/Sections";
-import { EXAMPLES, getExample } from "@/lib/examples";
-import { SITE_URL } from "@/lib/site";
+import { EXAMPLES, getExample, type RoleExample } from "@/lib/examples";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import "../../builder.css";
 
 const GUIDES = [
@@ -23,15 +24,28 @@ export function generateStaticParams() {
   return EXAMPLES.map((e) => ({ slug: e.slug }));
 }
 
+// Shorter names for titles, where the on-page role label is long.
+const TITLE_ROLE: Record<string, string> = { fresher: "Engineering Fresher", "project-manager": "IT Project Manager", "store-manager": "Retail Store Manager" };
+
+/** "<Role> Resume Example & Format", trimmed to fit 60 characters with the brand. Fresher pages skip
+ *  "Format" because /blog/resume-format-for-freshers owns "resume format for freshers". */
+function exampleTitle(e: RoleExample) {
+  const role = TITLE_ROLE[e.slug] || e.role;
+  const long = `${role} Resume Example & Format`;
+  return e.slug.includes("fresher") || long.length > 48 ? `${role} Resume Example` : long;
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const e = getExample((await params).slug);
   if (!e) return {};
-  return {
-    title: e.role.length > 22 ? `${e.role} Resume Example (2026)` : `${e.role} Resume Example & Format (2026)`,
-    description: `${e.role} resume example for India: a ready-to-edit format, the skills recruiters search for and stronger bullet points. Edit it free.`,
-    alternates: { canonical: `/resume-examples/${e.slug}` },
-    keywords: [`${e.role.toLowerCase()} resume`, `${e.role.toLowerCase()} resume example`, `${e.role.toLowerCase()} resume format`, `${e.role.toLowerCase()} cv`, `${e.role.toLowerCase()} resume sample`],
-  };
+  const role = (TITLE_ROLE[e.slug] || e.role).toLowerCase();
+  return pageMeta({
+    title: exampleTitle(e),
+    description: `${TITLE_ROLE[e.slug] || e.role} resume example for India: a ready-to-edit sample, the skills recruiters search for and stronger bullet points. Free.`,
+    path: `/resume-examples/${e.slug}`,
+    ownImage: true,
+    keywords: [`${role} resume`, `${role} resume example`, `${role} resume sample`, `${role} cv`, ...(e.slug.includes("fresher") ? [] : [`${role} resume format`])],
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,18 +55,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const i = EXAMPLES.findIndex((x) => x.slug === e.slug);
   const others = Array.from({ length: 6 }, (_, k) => EXAMPLES[(i + 1 + k) % EXAMPLES.length]);
   const guides = e.slug.includes("fresher") ? FRESHER_GUIDES : GUIDES;
-  const crumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Resume examples", item: `${SITE_URL}/resume-examples` },
-      { "@type": "ListItem", position: 3, name: `${e.role} resume example`, item: `${SITE_URL}/resume-examples/${e.slug}` },
-    ],
-  };
+  const crumbs = breadcrumbLd([{ name: "Resume examples", path: "/resume-examples" }, { name: `${e.role} resume example`, path: `/resume-examples/${e.slug}` }]);
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([crumbs, faqJsonLd(e.faqs)]) }} />
+      <JsonLd data={[crumbs, faqJsonLd(e.faqs)]} />
       <section className="page-head" style={{ paddingBottom: 40 }}>
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <Link href="/resume-examples">Resume examples</Link> / <span>{e.role}</span></p>

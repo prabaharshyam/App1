@@ -1,7 +1,9 @@
 ---
 title: "Tell Me About Yourself: How to Answer (With 6 Sample Answers)"
-description: "Learn how to answer tell me about yourself in 60 to 90 seconds. A simple 3-part structure, a fill-in template and 6 sample answers for freshers and experienced."
+seoTitle: "Tell Me About Yourself: 6 Sample Answers"
+description: "How to answer tell me about yourself in 60 to 90 seconds: a simple 3-part structure, a fill-in template and 6 sample answers for freshers and experienced."
 date: "2026-12-10"
+updated: "2026-12-11"
 category: "Interview"
 primaryKeyword: "tell me about yourself"
 keywords: ["tell me about yourself", "tell me about yourself answer for freshers", "tell me about yourself sample answer", "how to introduce yourself in an interview", "self introduction for interview", "tell me about yourself for experienced"]
@@ -19,11 +21,13 @@ faqs:
     a: "That is usually a good sign. It means something you said caught their interest. Stop, answer their question fully, and do not try to return to your script. If there is a key point you did not reach, you can bring it up naturally later, for example when they ask why you want the role or whether you have questions."
 ---
 
+**Short answer:** Answer "tell me about yourself" in 60 to 90 seconds with three parts: present (who you are now and your strongest skill for this job), past (the one or two experiences that got you here) and future (why you want this role). Keep it about the job, not your life story, and practise it out loud instead of memorising it word for word.
+
 "Tell me about yourself" is usually the first question in an interview, and it quietly sets the tone for everything after it. A clear, confident answer makes the interviewer relax and lean in. A rambling one makes them start reading your resume instead of listening to you. The good news: this is the one question you know is coming, so you can prepare it properly.
 
 This guide covers what the interviewer actually wants, a simple three-part structure, a fill-in-the-blank template, and six sample answers for common Indian profiles, from a BTech fresher to someone returning after a career break.
 
-## What the interviewer is really asking
+## What is the interviewer really asking?
 
 When an interviewer says "tell me about yourself", they are not asking for your life story or a spoken copy of your resume. They are asking a few quieter questions at once:
 

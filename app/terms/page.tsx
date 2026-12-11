@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { PAGES, metaFor } from "@/lib/seo";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
 import { BUSINESS } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: "Terms and conditions for using CV Tweak, a brand of Zereh Ventures: the resume builder, ATS score checker, AI rewrites and paid packs.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = metaFor(PAGES.terms);
 
 export default function Page() {
   const o = BUSINESS.owner;

@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
+import { PAGES, breadcrumbLd, metaFor, webAppLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import AtsChecker from "@/components/AtsChecker";
 import { Faq, FinalCta, faqJsonLd, type QA } from "@/components/Sections";
 import "../builder.css";
 
-export const metadata: Metadata = {
-  title: "Free ATS Score Checker: Check Your Resume Score Online",
-  description:
-    "Check your resume's ATS score free. Upload a PDF or Word file, add the job description, and see your match score, missing keywords and the top fixes.",
-  alternates: { canonical: "/ats-score-checker" },
-  keywords: ["ats score checker", "ats score online", "resume checker", "ats resume checker free", "resume score", "resume optimiser"],
-};
+export const metadata: Metadata = metaFor(PAGES.ats);
 
 const FAQS: QA[] = [
   { q: "What is a good ATS score?", a: "Treat 80 or above as strong and 60–79 as decent but worth improving. Below 60 usually means missing keywords, vague bullets or a layout the software struggles to read. Scores vary by tool, so focus on the specific fixes rather than the exact number." },
@@ -24,12 +20,12 @@ const FAQS: QA[] = [
 export default function Page() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQS)) }} />
+      <JsonLd data={[webAppLd({ name: "CV Tweak ATS Score Checker", path: PAGES.ats.path, description: PAGES.ats.summary, features: ["ATS match score against a job description", "Missing keywords", "Recruiter 6-second read", "Ranked fixes", "PDF and Word upload"] }), breadcrumbLd([{ name: PAGES.ats.name, path: PAGES.ats.path }]), faqJsonLd(FAQS)]} />
       <section className="page-head">
         <div className="wrap">
           <p className="crumbs"><Link href="/">Home</Link> / <span>ATS score checker</span></p>
           <h1>Free ATS score checker for your <span className="em-accent">resume.</span></h1>
-          <p className="lede">See your resume the way hiring software sees it, and the way a busy recruiter skims it. Get your ATS match score, the keywords you&apos;re missing, what a recruiter notices in 6 seconds, and the fixes that move the needle most.</p>
+          <p className="lede">CV Tweak&apos;s free ATS score checker reads your resume the way applicant tracking systems do and scores how well it matches the job. You get your match score, the keywords you&apos;re missing, what a recruiter notices in 6 seconds, and the fixes that matter most.</p>
         </div>
       </section>
       <section style={{ paddingBottom: 96 }}>

@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-11 (PR #25: internal links to guides)_
+_Last updated: 2026-12-11 (PR #TBD: SEO/AEO pass)_
 
 ---
 
@@ -75,7 +75,8 @@ _Last updated: 2026-12-11 (PR #25: internal links to guides)_
 - `app/globals.css`: site styles and the **brand tokens** (top of the file).
   `app/builder.css` is the editor. `app/resume.css` is resume documents and must
   stay ATS-safe.
-- `content/blog/`: blog posts in Markdown.
+- `content/blog/`: blog posts in Markdown. Frontmatter can set `seoTitle` (shorter `<title>`) and `updated` (drives dateModified and the sitemap).
+- `lib/seo.ts`: SEO source of truth: per-page titles, descriptions and keywords (`PAGES`), `pageMeta()` and the JSON-LD helpers. `lib/llms.ts` builds `/llms.txt` and `/llms-full.txt`.
 
 ### Brand (current)
 
@@ -107,7 +108,9 @@ _Last updated: 2026-12-11 (PR #25: internal links to guides)_
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs and sitemap |
 | `NEXT_PUBLIC_PAY_LINK_99`, `NEXT_PUBLIC_PAY_LINK_249` | Payment links; unset means "Payments opening soon" |
 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` | Analytics |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact page |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact page (also added to the Organization schema when set) |
+| `NEXT_PUBLIC_GSC_VERIFICATION` | Google Search Console HTML-tag verification (the tag's `content` value). Optional |
+| `NEXT_PUBLIC_BING_VERIFICATION` | Bing Webmaster Tools `msvalidate.01` value. Optional |
 | `FAL_KEY`, `GEMINI_API_KEY`, `HEADSHOT_LAB_PASSWORD` | Private headshot lab (`/headshot-lab`) |
 
 Never paste secrets into chat or commit them.
@@ -135,6 +138,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #TBD | SEO/AEO: every page gets a unique keyword-first title under 60 characters, a description under 155, a canonical, hreflang en-IN, Open Graph and Twitter tags (all from one registry, `PAGES` in `lib/seo.ts`). Schema: Organization (brand of Zereh Ventures) + WebSite site-wide, WebApplication (₹0 INR offer) on each tool, BlogPosting with dates and per-post image, BreadcrumbList, ItemList on hubs, FAQPage where FAQs show. robots.txt explicitly allows Google, Bing and AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-User, Google-Extended, Applebot-Extended); sitemap uses real content dates. New: `/llms.txt`, `/llms-full.txt`, `/blog/feed.xml` (RSS), web manifest, PNG logo and apple-touch icon, a 404 page with useful links. Tool pages open with a quotable "CV Tweak's free … " sentence and keyword H1s; 7 posts gain a **Short answer** opening and some question-style H2s. Keyword cannibalisation fixed (home = "AI resume builder", `/resume-builder` = "free resume builder"); full map in `docs/SEO_KEYWORDS.md`. `/resume-builder` is now a static page (metadata in the head for every crawler, one H1). Search Console / Bing verification via env vars |
 | #25 | SEO internal links: footer lists 8 guides; every resume example page links 3 matching guides (fresher pages get fresher guides); "More examples" and blog "related posts" now rotate so every page is linked from others. Spend-cap errors now show "AI isn't available" instead of a misleading input error |
 | #24 | Blog: 7 SEO posts from docs/SEO_KEYWORDS.md (resume format for freshers, summary examples, career objective, why should we hire you, skills, headline examples, Naukri profile tips). 11 posts total. Cover letter post skipped (out of scope) |
 | #23 | Brand colour blue → aubergine + gold; new logo (resume page with faders + gold ribbon) and Zodiak serif name, everywhere the logo appears. Layout unchanged. Adds this handover doc |
@@ -178,4 +182,14 @@ Never paste secrets into chat or commit them.
 - **Chrome extension:** publish it to the Chrome Web Store (founder action, US$5
   fee; steps in `extension/README.md`).
 - **Housekeeping:** delete leftover test branches in App1.
+- **SEO founder actions (need your accounts):** verify the domain in Google Search Console and
+  Bing Webmaster Tools (set the two verification env vars in Vercel, redeploy, click Verify),
+  then submit `https://cvtweak.in/sitemap.xml` in both. Check `NEXT_PUBLIC_SITE_URL` in Vercel
+  is `https://cvtweak.in` (canonicals and the sitemap use it). Add real social profile links
+  when they exist so they can go in the Organization schema (`sameAs`).
+- **SEO follow-ups (not done on purpose):** the homepage H1 ("Get your resume shortlisted, not
+  skipped.") has no keyword; when the homepage redesign lands, consider "AI resume builder" in
+  the H1 or the line under it. Content mismatch to settle: the "what not to put on a resume"
+  post says skip the photo unless asked, while the templates FAQ says photos are common in
+  India. `/pricing` jumps from H1 to the plan-card H3s (minor).
 - **Accounts / sign-in:** described in `PRODUCT.md` but not built.
