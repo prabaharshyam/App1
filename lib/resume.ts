@@ -111,3 +111,29 @@ export function resumeToText(r: Resume): string {
   if (r.personal) out.push("\nPERSONAL DETAILS\n" + splitLines(r.personal).join("\n"));
   return out.join("\n");
 }
+
+/** Turn AI-imported fields into the builder's resume format. Keeps the user's photo. */
+export function fromImported(x: import("@/app/api/import/route").ImportedResume, photo?: string): Resume {
+  const lines = (a: string[] | undefined) => (a || []).map((s) => s.trim()).filter(Boolean).join("\n");
+  const r: Resume = {
+    name: x.name || "", title: x.title || "", email: x.email || "", phone: x.phone || "", location: x.location || "",
+    links: (x.links || []).map((s) => s.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "")).filter(Boolean).join(" · "),
+    summary: x.summary || "",
+    experience: (x.experience || []).map((e) => ({ id: uid(), role: e.role, company: e.company, location: e.location, start: e.start, end: e.end, bullets: lines(e.bullets) })),
+    education: (x.education || []).map((e) => ({ id: uid(), degree: e.degree, school: e.school, start: e.start, end: e.end, score: e.score })),
+    projects: (x.projects || []).map((p) => ({ id: uid(), name: p.name, link: p.link, bullets: lines(p.bullets) })),
+    skills: (x.skills || []).map((s) => s.trim()).filter(Boolean).join(", "),
+    certifications: lines(x.certifications),
+  };
+  if (!r.experience.length) r.experience = [blankExperience()];
+  if (!r.education.length) r.education = [blankEducation()];
+  const comma = (a: string[] | undefined) => (a || []).map((s) => s.trim()).filter(Boolean).join(", ");
+  if (x.achievements?.length) r.achievements = lines(x.achievements);
+  if (x.volunteering?.length) r.volunteering = lines(x.volunteering);
+  if (x.personal?.length) r.personal = lines(x.personal);
+  if (x.languages?.length) r.languages = comma(x.languages);
+  if (x.interests?.length) r.interests = comma(x.interests);
+  if (x.hasDeclaration) r.declaration = DECLARATION;
+  if (photo) r.photo = photo;
+  return r;
+}

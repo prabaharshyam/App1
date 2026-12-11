@@ -10,10 +10,11 @@ import { SITE_URL } from "@/lib/site";
 
 const FAQS: QA[] = [
   { q: "Is CV Tweak really a free resume builder?", a: "Yes. Building your resume, using the standard templates and downloading your PDF are free, with no watermark. You only pay if you want AI rewrites tailored to specific jobs or the premium templates." },
+  { q: "Can I upload my old resume instead of typing it again?", a: "Yes. In the builder, click “Import my resume” and upload a PDF or Word (.docx) file. We fill in every section with your own words, so you can switch templates, check your ATS score or improve it with Spotlight Coach in minutes." },
   { q: "What is an ATS score?", a: "Most companies use an applicant tracking system (ATS) to collect and filter resumes. An ATS score estimates how well your resume can be read by that software and how closely it matches the job description, so you can fix gaps before you apply." },
   { q: "Which resume format is best for freshers in India?", a: "A one-page, single-column resume with clear headings: contact details, a short summary, education, projects and internships, skills and certifications. All CV Tweak templates use this ATS-friendly structure." },
   { q: "Will the AI make things up on my resume?", a: "No. The AI only rewrites and reframes what you have written. If a number would make a bullet stronger, it adds a placeholder like [X%] for you to fill in with the real figure. You review every change before accepting it. Spotlight Coach goes a step further: it asks about your real work and writes new lines only from your answers." },
-  { q: "Is my resume data safe?", a: "When you ask for an ATS score, AI rewrite or coaching session, the text is sent securely to our AI provider to process that request. It is never sold and never used to build advertising profiles." },
+  { q: "Is my resume data safe?", a: "When you ask for an ATS score, AI rewrite, coaching session or resume import, the text is sent securely to our AI provider to process that request. It is never sold and never used to build advertising profiles." },
 ];
 
 const Tick = () => <Check />;

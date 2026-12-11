@@ -112,7 +112,10 @@
 .loading .hint { width: 100%; padding-left: 30px; font-weight: 400; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
-@media (max-width: 560px) { .modal { padding: 24px 18px; } }
+@media (max-width: 560px) {
+  .modal { padding: 24px 18px; min-width: 0; }
+  .modal-foot .btn { flex: 1 1 100%; white-space: normal; height: auto; min-height: 48px; padding-block: 10px; text-align: center; }
+}
 
 /* ---------- rewrite review ---------- */
 .rw { display: grid; gap: 14px; margin-top: 22px; }
@@ -255,3 +258,8 @@
 .coach-added { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 10px; }
 .coach-added li { border: 1px solid var(--rule); background: var(--card); border-radius: 12px; padding: 10px 14px; display: grid; gap: 4px; font-size: 14.5px; }
 @media (max-width: 560px) { .coach-send { padding: 0 14px; } .coach-vrow { flex-direction: column; align-items: stretch; } .coach-prog { margin-left: 0; } }
+
+/* ---- resume import ---- */
+.imp-sum { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.imp-sum li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.imp-sum li svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
