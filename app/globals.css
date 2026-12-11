@@ -388,7 +388,7 @@ section.block { padding-block: 112px; position: relative; }
 .plan.featured { background-color: var(--cloth); background-image: var(--worsted); color: var(--chalk); box-shadow: 0 30px 70px -30px rgba(11,36,29,.7); }
 .plan.featured .for, .plan.featured .per { color: var(--chalk-muted); }
 .plan.featured li svg { stroke: var(--tape); }
-.plan .ribbon { position: absolute; top: 30px; right: 24px; }
+.plan .ribbon { align-self: flex-start; margin: -6px 0 14px; }
 @media (max-width: 900px) { .price-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .plan:hover { transform: none; } }
 
