@@ -314,3 +314,28 @@
 .jt-privacy { margin-top: 18px; }
 @media (max-width: 1100px) { .jt-board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .jt-board { grid-template-columns: 1fr; } .jt-col { min-height: 0; } .jt-col:not(:has(.jt-card)) { display: none; } }
+
+/* ---- two scores: ATS + recruiter read ---- */
+.sp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.sp-tabs button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--rule); background: var(--card); cursor: pointer; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+.sp-tabs button:hover { border-color: var(--rule-2); }
+.sp-tabs button.on { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-wash); }
+.sp-tabs button > svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+.sp-tabs button > span:not(.sp-chip):not(.spinner) { flex: 1; min-width: 0; display: grid; }
+.sp-tabs strong { font-size: 14.5px; }
+.sp-tabs small { font-size: 12.5px; color: var(--muted); }
+.sp-chip { flex: none; min-width: 40px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--paper-2); }
+.spinner.sm { width: 16px; height: 16px; border-width: 2px; color: var(--accent); flex: none; }
+@media (max-width: 520px) { .sp-tabs { grid-template-columns: 1fr; } }
+.rr-quote { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: var(--ink); font-style: italic; }
+.rr-scan { list-style: none; padding: 0; margin: -6px 0 0; display: grid; gap: 8px; }
+.rr-scan li { display: flex; gap: 12px; align-items: baseline; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--rule); font-size: 15px; }
+.rr-scan .mono { color: var(--accent); font-size: 12px; }
+.rr-list { list-style: none; padding: 0; margin: -6px 0 0; display: grid; gap: 10px; }
+.rr-list li { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--c); }
+.rr-buried { --c: var(--accent); }
+.rr-doubt { --c: var(--warn); }
+.rr-list .prob { font-weight: 600; }
+.rr-list .fix { color: var(--muted); margin-top: 4px; font-size: 14.5px; }
+.rr-top { padding: 16px 18px; border-radius: 14px; background: var(--accent-wash); }
+.rr-top p { font-size: 15.5px; color: var(--ink); }
