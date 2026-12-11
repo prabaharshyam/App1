@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/resume-builder", label: "Resume builder" },
   { href: "/resume-templates", label: "Templates" },
   { href: "/ats-score-checker", label: "ATS checker" },
+  { href: "/jobs", label: "Jobs" },
   { href: "/job-tracker", label: "Job tracker" },
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
@@ -36,7 +37,7 @@ export default function SiteNav() {
           {LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={path.startsWith(l.href) ? "page" : undefined}>{l.label}</Link>)}
         </nav>
         <div className="nav-right">
-          <Link href="/ats-score-checker" className="btn btn-ghost btn-sm hide-sm">Check ATS score</Link>
+          <Link href="/ats-score-checker" className="btn btn-ghost btn-sm hide-sm hide-md">Check ATS score</Link>
           <Link href="/resume-builder" className="btn btn-accent btn-sm hide-sm">Build my resume</Link>
           <button className="nav-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <Close /> : <Menu />}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CV Tweak Autofill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header><img src="icons/icon32.png" alt="" width="22" height="22" /><strong>CV Tweak Autofill</strong></header>
+  <main id="app">
+    <section id="empty" hidden>
+      <p>Open your resume on CV Tweak once, and this extension picks up your details.</p>
+      <a class="btn" href="https://cvtweak.in/resume-builder" target="_blank" rel="noopener">Open CV Tweak</a>
+    </section>
+    <section id="ready" hidden>
+      <div class="card">
+        <div class="name" id="p-name"></div>
+        <div class="sub" id="p-sub"></div>
+        <div class="sub small" id="p-sync"></div>
+      </div>
+      <button class="btn" id="fill">Fill this application</button>
+      <p class="hint" id="result"></p>
+      <p class="hint">Works on Greenhouse, Lever and Ashby job forms. Only empty fields are filled. Check every field, attach your resume, and submit yourself.</p>
+      <a class="link" href="https://cvtweak.in/resume-builder" target="_blank" rel="noopener">Edit my resume on CV Tweak</a>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
