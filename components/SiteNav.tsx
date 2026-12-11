@@ -4,26 +4,26 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Close, Logo, Menu } from "./Icons";
 
-/* App-style icon glyphs, drawn on a 40x40 rounded tile (colours come from CSS). */
-const G = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+/* Minimal line icons: one weight, one colour (set in CSS). */
+const G = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 const IconBuilder = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.2" {...G} /><path d="M8.5 7.5h5M8.5 11h7M8.5 14.5h7" {...G} /><path d="M8.5 18h3.5" {...G} stroke="var(--tile-accent)" /></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7a1.5 1.5 0 00-1.5 1.5v14A1.5 1.5 0 007 20.5h10a1.5 1.5 0 001.5-1.5V8z" {...G} /><path d="M14 3.5V8h4.5M9 12.5h6M9 16h4" {...G} /></svg>
 );
 const IconTemplates = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="9.5" rx="1.6" {...G} /><rect x="13" y="3.5" width="7.5" height="5.5" rx="1.6" {...G} /><rect x="3.5" y="15" width="7.5" height="5.5" rx="1.6" {...G} /><rect x="13" y="11" width="7.5" height="9.5" rx="1.6" {...G} /></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3.5" width="11" height="14" rx="1.5" {...G} /><path d="M5.5 7v11.5A2 2 0 007.5 20.5H15" {...G} /></svg>
 );
 const IconAts = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0" {...G} /><path d="M12 17l4.2-4.6" {...G} stroke="var(--tile-accent)" /><circle cx="12" cy="17" r="1.4" fill="currentColor" /></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5a8.5 8.5 0 1117 0" {...G} /><path d="M12 17.5l4-4.5" {...G} /><path d="M3.5 20h17" {...G} /></svg>
 );
 const IconTracker = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.2" {...G} /><path d="M9.2 4v16M14.8 4v16" {...G} /><path d="M5.6 8h1.6M11.2 8h1.6M11.2 11.5h1.6M16.8 8h1.6" {...G} stroke="var(--tile-accent)" /></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="1.5" {...G} /><path d="M9 7.5V6a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 6v1.5M3.5 12.5h17" {...G} /></svg>
 );
 
 const TOOLS = [
-  { href: "/resume-builder", label: "Resume builder", note: "Build and download, free", tone: "plum", Icon: IconBuilder },
-  { href: "/resume-templates", label: "Templates", note: "ATS-friendly designs", tone: "gold", Icon: IconTemplates },
-  { href: "/ats-score-checker", label: "ATS checker", note: "Score your resume for a job", tone: "night", Icon: IconAts },
-  { href: "/job-tracker", label: "Job tracker", note: "A tailored resume per job", tone: "ivory", Icon: IconTracker },
+  { href: "/resume-builder", label: "Resume builder", note: "Build and download, free", Icon: IconBuilder },
+  { href: "/resume-templates", label: "Templates", note: "ATS-friendly designs", Icon: IconTemplates },
+  { href: "/ats-score-checker", label: "ATS checker", note: "Score your resume for a job", Icon: IconAts },
+  { href: "/job-tracker", label: "Job tracker", note: "A tailored resume per job", Icon: IconTracker },
 ];
 
 const LINKS = [
@@ -35,7 +35,7 @@ const LINKS = [
 function ToolTile({ t, onPick }: { t: (typeof TOOLS)[number]; onPick?: () => void }) {
   return (
     <Link href={t.href} className="tool-item" onClick={onPick}>
-      <span className={`app-tile ${t.tone}`}><t.Icon /></span>
+      <span className="app-tile"><t.Icon /></span>
       <span className="tool-text"><b>{t.label}</b><small>{t.note}</small></span>
     </Link>
   );

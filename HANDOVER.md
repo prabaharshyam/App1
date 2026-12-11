@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-11 (PR #28: Tools menu, blog index fits one screen)_
+_Last updated: 2026-12-11 (PR #29: minimal Tools menu icons)_
 
 ---
 
@@ -144,6 +144,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #29 | Tools menu icons are now minimal line icons (one weight, aubergine on a quiet ivory tile; tile turns aubergine on hover). No gradients or shadows |
 | #28 | Nav: Resume builder, Templates, ATS checker and Job tracker now sit under one **Tools** menu with app-style icons (opens on hover or click, Esc closes; on mobile they show as icon tiles at the top of the menu). Jobs, Pricing, Blog stay as links. Blog index: heading + featured guide fit one laptop screen (feature is a full-width card, cover left, text right; the grid below ends in even rows) |
 | #27 | SEO/AEO: every page gets a unique keyword-first title under 60 characters, a description under 155, a canonical, hreflang en-IN, Open Graph and Twitter tags (all from one registry, `PAGES` in `lib/seo.ts`). Schema: Organization (brand of Zereh Ventures) + WebSite site-wide, WebApplication (₹0 INR offer) on each tool, BlogPosting with dates and per-post image, BreadcrumbList, ItemList on hubs, FAQPage where FAQs show. robots.txt explicitly allows Google, Bing and AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-User, Google-Extended, Applebot-Extended); sitemap uses real content dates. New: `/llms.txt`, `/llms-full.txt`, `/blog/feed.xml` (RSS), web manifest, PNG logo and apple-touch icon, a 404 page with useful links. Tool pages open with a quotable "CV Tweak's free … " sentence and keyword H1s; 7 posts gain a **Short answer** opening and some question-style H2s. Keyword cannibalisation fixed (home = "AI resume builder", `/resume-builder` = "free resume builder"); full map in `docs/SEO_KEYWORDS.md`. `/resume-builder` is now a static page (metadata in the head for every crawler, one H1). Search Console / Bing verification via env vars |
 | #26 | Homepage feels like an app: feature demos sit in app windows; the builder demo types job titles live (Data Analyst, Software Engineer…) and the preview updates; the coach demo plays as a real chat (typing dots, messages one by one, loops); "Same experience. Said better." counts the score up and highlights keywords; "Good to know" FAQ is compact (all closed). Original SVG cover art for every blog post (`components/BlogCover.tsx`, one motif per slug, default for new posts) on blog index, posts, related posts and the homepage. All motion respects reduced-motion. Competitor report in `docs/COMPETITOR_ANALYSIS.md` |
