@@ -61,7 +61,7 @@ function fillForm(p) {
     if (!key || !p[key] || (used.has(key) && key !== "website")) continue;
     setValue(el, p[key]);
     used.add(key);
-    el.style.outline = "2px solid #0f513d";
+    el.style.outline = "2px solid #2b1a3f";
     el.style.outlineOffset = "2px";
     setTimeout(() => { el.style.outline = ""; el.style.outlineOffset = ""; }, 4000);
     filled.push(key);

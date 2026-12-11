@@ -79,17 +79,25 @@ _Last updated: 2026-12-11 (PR: brand colour and logo)_
 
 ### Brand (current)
 
-- Colour: deep emerald `--accent: #0f513d` (hover `#0a3d2e`), with a gold highlight
-  `--accent-bright: #e3bd63` on dark sections. Dark sections use `--night: #0b1c17`.
-  All of these are in `app/globals.css` `:root`.
-- Logo: a serif "cv" monogram in ivory on emerald `#0b3d2e`, with a gold rule.
-  The same SVG is in four places; change all four together:
-  - `app/icon.svg` (favicon);
-  - `components/Icons.tsx` (`Logo`);
-  - `lib/og.tsx` (share images);
-  - `extension/icons/*.png`, regenerated from `app/icon.svg`.
-- Fonts: General Sans for text and Cabinet Grotesk for headings, self-hosted in
-  `app/fonts/`.
+- Colour: aubergine `--accent: #2b1a3f` (hover `#1c1029`), with a gold highlight
+  `--accent-bright: #d4ae5e`. Dark sections use `--night: #1d1229`.
+  These are all in `app/globals.css` `:root`.
+- Semantic green (`--good`) stays for "positive" signals: ATS score bars and added keywords.
+- Logo: a resume page with three faders (sliders) rising left to right, the top one
+  running up into a gold shortlist ribbon. It means "tweak your resume until it's
+  shortlisted". It is an original drawing.
+  - Header/footer mark: `components/Icons.tsx` (`Logo`). It uses an SVG mask, so the
+    faders are real cut-outs and it works on any light background.
+  - App-icon tile (aubergine square, ivory page): `app/icon.svg` (favicon),
+    `lib/og.tsx` (share images) and `extension/icons/*.png`, regenerated from
+    `app/icon.svg`.
+- Name: "CV Tweak" in **Zodiak 700** serif (`app/fonts/zodiak-700.woff2`, CSS var
+  `--font-brand`, `.brand` class; `lib/og-fonts/zodiak-700.ttf` for share images).
+- Site fonts are unchanged: General Sans for text, Cabinet Grotesk for headings.
+- Rejected brand attempts (do not revive):
+  - the full-site "tailor" redesign;
+  - emerald green with a serif "cv" monogram;
+  - the onyx "CT" monogram and the oxblood "focus" frame were shown and not chosen.
 
 ### Environment variables (names only; values are in Vercel)
 
@@ -127,7 +135,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
-| (this PR) | Brand colour blue → deep emerald + gold; new serif "cv" logo (site, favicon, share images, extension). Layout unchanged. Adds this handover doc |
+| (this PR) | Brand colour blue → aubergine + gold; new logo (resume page with faders + gold ribbon) and Zodiak serif name, everywhere the logo appears. Layout unchanged. Adds this handover doc |
 | #22 | Resume examples: 18 new roles (30 total), grouped by field |
 | #21 | Jobs: 27 more companies (61 total) |
 | #20 | Site health fixes: share images, search snippets, faster homepage |
@@ -152,9 +160,9 @@ Never paste secrets into chat or commit them.
 
 ## 6. In progress
 
-- Brand colour + logo PR: waiting for the founder's "merge" approval. Two
-  alternative palettes were shown for comparison: midnight black + gold, and
-  oxblood + champagne.
+- Brand colour + logo PR (aubergine and gold, faders-and-ribbon logo): waiting for the
+  founder's "merge" approval. The founder picked this direction from the logo boards
+  in `prabaharshyam/Donna` `cvtweak-deliverables/`.
 
 ## 7. Next up / open items
 
