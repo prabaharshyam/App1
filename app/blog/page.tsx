@@ -24,10 +24,9 @@ export default function Page() {
           <div className="post-grid">
             {posts.map((p, i) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className={`post-card reveal${i === 0 ? " feature" : ""}`} data-d={String((i % 3) + 1)}>
-                <span className="tag">{p.category}</span>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
-                <span className="meta"><span>{p.readingTime} min read</span></span>
+                <span className="meta"><span>{p.category} · {p.readingTime} min read</span></span>
               </Link>
             ))}
           </div>

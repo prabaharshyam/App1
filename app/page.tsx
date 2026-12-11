@@ -73,7 +73,7 @@ export default function Home() {
                 <li><Tick /> Your numbers in bold, so results catch the eye first</li>
                 <li><Tick /> Download a text-based PDF, free</li>
               </ul>
-              <Link href="/resume-builder" className="btn btn-ink go">Start building <Arrow /></Link>
+              <Link href="/resume-builder" className="btn btn-accent go">Start building <Arrow /></Link>
             </div>
             <MiniBuilder />
           </div>
@@ -87,7 +87,7 @@ export default function Home() {
                 <li><Tick /> Fixes ranked by how much they matter</li>
                 <li><Tick /> {"Three free checks every day"}</li>
               </ul>
-              <Link href="/ats-score-checker" className="btn btn-ink go">Check my score <Arrow /></Link>
+              <Link href="/ats-score-checker" className="btn btn-accent go">Check my score <Arrow /></Link>
             </div>
             <MiniAts />
           </div>
@@ -101,7 +101,7 @@ export default function Home() {
                 <li><Tick /> Answer by typing or speaking, rough notes are fine</li>
                 <li><Tick /> Your stories are saved for your next application</li>
               </ul>
-              <Link href="/resume-builder" className="btn btn-ink go">Try Spotlight Coach <Arrow /></Link>
+              <Link href="/resume-builder" className="btn btn-accent go">Try Spotlight Coach <Arrow /></Link>
             </div>
             <MiniCoach />
           </div>
@@ -150,10 +150,9 @@ export default function Home() {
             <div className="post-grid">
               {posts.map((p, i) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className={`post-card reveal${i === 0 ? " feature" : ""}`} data-d={String(i + 1)}>
-                  <span className="tag">{p.category}</span>
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
-                  <span className="meta"><span>{p.readingTime} min read</span></span>
+                  <span className="meta"><span>{p.category} · {p.readingTime} min read</span></span>
                 </Link>
               ))}
             </div>

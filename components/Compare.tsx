@@ -6,9 +6,8 @@ export default function Compare() {
     <>
       <div className="cmp2">
         <div className="cmp-card before reveal">
-          <span className="cmp-badge">Your draft</span>
-          <div className="cmp-role">Data Analyst application</div>
-          <div className="cmp-score">48<small> / 100 ATS</small></div>
+          <div className="cmp-role">Your draft</div>
+          <div className="cmp-score">48<small> / 100 ATS for a Data Analyst job</small></div>
           <div className="cmp-list">
             <div className="cmp-item"><Cross /> <span>&ldquo;Responsible for working with data and making reports.&rdquo;</span></div>
             <div className="cmp-item"><Cross /> <span>Summary says &ldquo;hardworking team player&rdquo;, none of the job&apos;s keywords.</span></div>
@@ -17,9 +16,8 @@ export default function Compare() {
         </div>
         <span className="cmp-arrow" aria-hidden="true"><Arrow /></span>
         <div className="cmp-card after reveal" data-d="2">
-          <span className="cmp-badge">After CV Tweak</span>
-          <div className="cmp-role">Data Analyst application</div>
-          <div className="cmp-score">91<small> / 100 ATS</small></div>
+          <div className="cmp-role">After CV Tweak</div>
+          <div className="cmp-score">91<small> / 100 ATS for the same job</small></div>
           <div className="cmp-list">
             <div className="cmp-item"><Check /> <span>Built <em>Power BI</em> dashboards with <em>SQL</em>, replacing 6 manual Excel reports.</span></div>
             <div className="cmp-item"><Check /> <span>Summary mirrors the role: <em>A/B testing</em>, <em>stakeholder</em> reporting.</span></div>

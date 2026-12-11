@@ -72,7 +72,7 @@ export function PricingPlans() {
       </div>
 
       <div className="plan featured reveal" data-d="2">
-        <span className="ribbon pill gold">Most popular</span>
+        <span className="ribbon pill gold">Best for one job switch</span>
         <h3>{PRICING.starter.name}</h3>
         <p className="for">For a focused round of applications.</p>
         <div className="amt">₹{PRICING.starter.price}</div>

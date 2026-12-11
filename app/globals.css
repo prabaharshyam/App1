@@ -104,8 +104,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn:active:not(:disabled) { transform: translateY(0) scale(.985); }
 .btn-ink { background: var(--ink); color: var(--chalk); box-shadow: var(--shadow-sm); }
 .btn-ink:hover:not(:disabled) { background: var(--cloth); box-shadow: var(--shadow-md); transform: translateY(-1px); }
-.btn-glow, .btn-accent { background: var(--cloth); color: var(--chalk); box-shadow: 0 1px 2px rgba(11,36,29,.2), 0 10px 22px -12px rgba(11,36,29,.7), inset 0 1px 0 rgba(255,255,255,.08); }
-.btn-glow:hover:not(:disabled), .btn-accent:hover:not(:disabled) { background: var(--cloth-2); transform: translateY(-1px); box-shadow: 0 1px 2px rgba(11,36,29,.2), 0 16px 28px -14px rgba(11,36,29,.75), inset 0 1px 0 rgba(255,255,255,.08); }
+/* The primary action is always cut from measuring tape: yellow, ink text, a stitched edge */
+.btn-glow, .btn-accent { background: var(--tape); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(20,34,29,.85), 0 8px 18px -12px rgba(20,34,29,.5); }
+.btn-glow:hover:not(:disabled), .btn-accent:hover:not(:disabled) { background: #f6d464; transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--ink), 0 14px 24px -14px rgba(20,34,29,.55); }
+.btn-glow::after, .btn-accent::after { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(20, 34, 29, .38); border-radius: 2px; pointer-events: none; }
+.btn-sm.btn-accent::after, .btn-xs.btn-accent::after, .btn-sm.btn-glow::after, .btn-xs.btn-glow::after { inset: 3px; }
 /* On cloth the action is cut from measuring tape, with a stitched edge */
 .btn-tape, .cloth .btn-accent, .night .btn-accent, .final-card .btn-accent, .plan.featured .btn-glow, .aside-cta .btn-accent { background: var(--tape); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.18), 0 14px 26px -14px rgba(0,0,0,.6); }
 .btn-tape::after, .cloth .btn-accent::after, .night .btn-accent::after, .final-card .btn-accent::after, .plan.featured .btn-glow::after, .aside-cta .btn-accent::after { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(20, 34, 29, .38); border-radius: 2px; pointer-events: none; }
@@ -253,7 +256,7 @@ section.block { padding-block: 112px; position: relative; }
 @media (max-width: 1100px) { .fit { grid-template-columns: auto 42px minmax(0, 340px); } }
 @media (max-width: 980px) { .fit { justify-content: start; padding-left: 104px; } }
 @media (max-width: 560px) {
-  .fit { grid-template-columns: auto 34px minmax(0, 1fr); padding-left: 84px; padding-bottom: 112px; }
+  .fit { grid-template-columns: auto 34px minmax(0, 1fr); padding-left: 84px; padding-bottom: 112px; margin-top: 40px; }
   .fit-flag { width: 76px; right: calc(100% + 6px); }
   .tape-v .tape-n { left: 18px; font-size: 9px; }
   .tape-v .tape-ticks { background-size: 16px 1px, 16px 100%, 11px 100%, 6px 100%; }
