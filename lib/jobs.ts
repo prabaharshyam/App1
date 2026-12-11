@@ -99,6 +99,6 @@ export async function jobText(id: string): Promise<string> {
     const lists = (d.lists || []).map((l) => `${l.text}\n${strip(l.content)}`).join("\n");
     return [d.descriptionPlain, lists, d.additionalPlain].filter(Boolean).join("\n").slice(0, 12000);
   }
-  const all = await fetchBoard(b);
-  return all?.find((j) => j.id === id)?.text || "";
+  const d = (await getJson(`https://api.ashbyhq.com/posting-api/job-board/${token}`)) as { jobs?: { id: string; descriptionPlain?: string }[] } | null;
+  return (d?.jobs?.find((j) => j.id === jobId)?.descriptionPlain || "").slice(0, 12000);
 }
