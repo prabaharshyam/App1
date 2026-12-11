@@ -1,6 +1,6 @@
 import type { Board } from "./jobs";
 
-/* Company career boards with public listing APIs that had India openings when checked (Dec 2026).
+/* Company career boards with public listing APIs that had India openings when checked (Dec 2026; 61 companies).
  * Add a company: confirm its board token returns India jobs, then add a line here. */
 export const BOARDS: Board[] = [
   // Greenhouse
@@ -28,11 +28,35 @@ export const BOARDS: Board[] = [
   { ats: "greenhouse", token: "samsara", company: "Samsara" },
   { ats: "greenhouse", token: "datadog", company: "Datadog" },
   { ats: "greenhouse", token: "figma", company: "Figma" },
+  { ats: "greenhouse", token: "coursera", company: "Coursera" },
+  { ats: "greenhouse", token: "turing", company: "Turing" },
+  { ats: "greenhouse", token: "observeai", company: "Observe.AI" },
+  { ats: "greenhouse", token: "harnessinc", company: "Harness" },
+  { ats: "greenhouse", token: "sigmoid", company: "Sigmoid" },
+  { ats: "greenhouse", token: "wizinc", company: "Wiz" },
+  { ats: "greenhouse", token: "fivetran", company: "Fivetran" },
+  { ats: "greenhouse", token: "yugabyte", company: "YugabyteDB" },
+  { ats: "greenhouse", token: "agoda", company: "Agoda" },
+  { ats: "greenhouse", token: "smartsheet", company: "Smartsheet" },
+  { ats: "greenhouse", token: "startree", company: "StarTree" },
+  { ats: "greenhouse", token: "glance", company: "Glance" },
+  { ats: "greenhouse", token: "stage", company: "KKR" },
+  { ats: "greenhouse", token: "zinnia", company: "Zinnia" },
+  { ats: "greenhouse", token: "commvault", company: "Commvault" },
+  { ats: "greenhouse", token: "tide", company: "Tide" },
+  { ats: "greenhouse", token: "adyen", company: "Adyen" },
+  { ats: "greenhouse", token: "payoneer", company: "Payoneer" },
+  { ats: "greenhouse", token: "ebanx", company: "EBANX" },
+  { ats: "greenhouse", token: "tamara", company: "Tamara" },
+  { ats: "greenhouse", token: "cloudsek", company: "CloudSEK" },
   // Lever
   { ats: "lever", token: "paytm", company: "Paytm" },
   { ats: "lever", token: "meesho", company: "Meesho" },
   { ats: "lever", token: "zeta", company: "Zeta" },
   { ats: "lever", token: "fampay", company: "FamPay" },
+  { ats: "lever", token: "hevodata", company: "Hevo Data" },
+  { ats: "lever", token: "pocketfm", company: "Pocket FM" },
+  { ats: "lever", token: "nium", company: "Nium" },
   // Ashby
   { ats: "ashby", token: "sarvam", company: "Sarvam AI" },
   { ats: "ashby", token: "openai", company: "OpenAI" },
@@ -40,4 +64,7 @@ export const BOARDS: Board[] = [
   { ats: "ashby", token: "composio", company: "Composio" },
   { ats: "ashby", token: "anyscale", company: "Anyscale" },
   { ats: "ashby", token: "notion", company: "Notion" },
+  { ats: "ashby", token: "tekion", company: "Tekion" },
+  { ats: "ashby", token: "uipath", company: "UiPath" },
+  { ats: "ashby", token: "airwallex", company: "Airwallex" },
 ];
