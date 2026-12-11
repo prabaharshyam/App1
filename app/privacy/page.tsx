@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description: "How CV Tweak handles your resume data.",
+  title: "Privacy Policy",
+  description: "How CV Tweak handles your data: your resume stays in your browser, AI requests are not stored, and we never sell or share your personal data.",
   alternates: { canonical: "/privacy" },
 };
 

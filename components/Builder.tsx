@@ -555,7 +555,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
       <input ref={photoInput} type="file" accept="image/*" hidden onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ""; }} />
 
       {/* print-only full-size resume */}
-      <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} style={rs} /></div>
+      <div className="print-area" aria-hidden="true"><ResumePreview resume={r} template={tpl} watermark={locked} style={rs} nameAs="h1" /></div>
 
       {/* ---- modals ---- */}
       {modal && (

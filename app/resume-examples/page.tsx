@@ -8,7 +8,7 @@ import "../builder.css";
 export const metadata: Metadata = {
   title: "Resume Examples for Every Job in India (2026)",
   description:
-    "Free resume examples for software engineers, freshers, data analysts, accountants, sales, HR, teachers, nurses and more. See what to write, with before-and-after bullet points, then edit the example in the free builder.",
+    "Free resume examples for engineers, freshers, analysts, accountants, sales, HR, teachers, nurses and more, with before-and-after bullet points you can edit.",
   alternates: { canonical: "/resume-examples" },
   keywords: ["resume examples", "resume samples", "cv examples india", "resume format for freshers", "sample resume"],
 };

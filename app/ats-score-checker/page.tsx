@@ -7,7 +7,7 @@ import "../builder.css";
 export const metadata: Metadata = {
   title: "Free ATS Score Checker: Check Your Resume Score Online",
   description:
-    "Check your resume's ATS score online for free. Upload your PDF or Word file, add the job description, and see your match score, missing keywords, what a recruiter notices in 6 seconds, and top fixes.",
+    "Check your resume's ATS score free. Upload a PDF or Word file, add the job description, and see your match score, missing keywords and the top fixes.",
   alternates: { canonical: "/ats-score-checker" },
   keywords: ["ats score checker", "ats score online", "resume checker", "ats resume checker free", "resume score", "resume optimiser"],
 };

@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const e = getExample((await params).slug);
   if (!e) return {};
   return {
-    title: `${e.role} Resume Example & Format (2026)`,
-    description: `A ${e.role.toLowerCase()} resume example for India with a ready-to-edit format, the skills recruiters search for and before-and-after bullet points. Edit it free in the CV Tweak builder.`,
+    title: e.role.length > 22 ? `${e.role} Resume Example (2026)` : `${e.role} Resume Example & Format (2026)`,
+    description: `${e.role} resume example for India: a ready-to-edit format, the skills recruiters search for and stronger bullet points. Edit it free.`,
     alternates: { canonical: `/resume-examples/${e.slug}` },
     keywords: [`${e.role.toLowerCase()} resume`, `${e.role.toLowerCase()} resume example`, `${e.role.toLowerCase()} resume format`, `${e.role.toLowerCase()} cv`, `${e.role.toLowerCase()} resume sample`],
   };

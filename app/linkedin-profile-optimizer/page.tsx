@@ -5,9 +5,9 @@ import { Faq, FinalCta, faqJsonLd, type QA } from "@/components/Sections";
 import "../builder.css";
 
 export const metadata: Metadata = {
-  title: "Free LinkedIn & Naukri Profile Optimizer: Headline, About & Skills",
+  title: "Free LinkedIn & Naukri Profile Optimizer",
   description:
-    "Turn your resume into a LinkedIn headline, About section and a Naukri resume headline, profile summary and key skills that recruiters find. Free, no sign-up, ready to copy and paste.",
+    "Turn your resume into a LinkedIn headline and About section, plus a Naukri headline, profile summary and key skills that recruiters find. Free, ready to paste.",
   alternates: { canonical: "/linkedin-profile-optimizer" },
   keywords: ["linkedin profile optimization", "linkedin headline generator", "linkedin about section", "naukri resume headline", "naukri profile summary", "naukri profile optimization"],
 };

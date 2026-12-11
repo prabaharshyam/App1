@@ -7,7 +7,7 @@ import "../builder.css";
 export const metadata: Metadata = {
   title: "Jobs That Match Your Resume: Live Openings in India",
   description:
-    "Upload your resume and see live openings in India that fit you, from company career pages, with a fit score and the reason for each. Tailor your resume to any job in one click. Free.",
+    "Upload your resume and see live job openings in India that fit you, with a fit score and the reason for each. Tailor your resume to any job in one click. Free.",
   alternates: { canonical: "/jobs" },
   keywords: ["jobs matching my resume", "job search india", "jobs for me", "resume job match", "tech jobs bangalore"],
 };

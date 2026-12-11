@@ -42,12 +42,12 @@ export default function Home() {
             <h1 aria-label="Get your resume shortlisted, not skipped.">
               <HeroWords lines={[[{ text: "Get" }, { text: "your" }, { text: "resume" }], [{ text: "shortlisted," }], [{ text: "not", em: true }, { text: "skipped.", em: true }]]} />
             </h1>
-            <p className="sub reveal" data-d="2">Get past the ATS, then win the six-second recruiter scan. CV Tweak frames your real skills, projects and results the way hiring managers read, without making anything up.</p>
-            <div className="cta reveal" data-d="3">
+            <p className="sub rise" data-d="2">Get past the ATS, then win the six-second recruiter scan. CV Tweak frames your real skills, projects and results the way hiring managers read, without making anything up.</p>
+            <div className="cta rise" data-d="3">
               <Link href="/resume-builder" className="btn btn-accent btn-lg">Build my resume <Arrow /></Link>
               <Link href="/ats-score-checker" className="btn btn-ghost btn-lg">Check my ATS score</Link>
             </div>
-            <p className="facts reveal" data-d="4">
+            <p className="facts rise" data-d="4">
               <span><Tick /> Free PDF, no watermark</span>
               <span><Tick /> AI rewrites from ₹99</span>
               <span><Tick /> Pay by UPI, no subscription</span>

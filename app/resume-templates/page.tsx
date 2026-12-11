@@ -7,7 +7,7 @@ import { FREE_COUNT, TEMPLATES } from "@/lib/templates";
 export const metadata: Metadata = {
   title: "Resume Templates & Formats (ATS-Friendly, Free PDF)",
   description:
-    `${TEMPLATES.length} ATS-friendly resume templates designed to catch a recruiter's eye, for freshers and experienced professionals in India. ${FREE_COUNT} are free. Fill one in online and download a PDF.`,
+    `${TEMPLATES.length} ATS-friendly resume templates for freshers and experienced professionals in India. ${FREE_COUNT} are free. Fill one in online and download a PDF.`,
   alternates: { canonical: "/resume-templates" },
   keywords: ["resume templates", "resume format", "resume format for freshers", "cv format", "ats friendly resume template", "resume format pdf"],
 };
