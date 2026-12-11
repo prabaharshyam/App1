@@ -1,5 +1,5 @@
 "use client";
-import { FREE_ATS_PER_DAY, FREE_REWRITES } from "./site";
+import { FREE_ATS_PER_DAY, FREE_COACH_SESSIONS, FREE_REWRITES } from "./site";
 
 /* Free-tier counters live in the browser. Paid credits will move server-side with payments (phase 2). */
 const today = () => new Date().toISOString().slice(0, 10);
@@ -26,5 +26,16 @@ export function rewritesLeft(): number {
 export function recordRewrite() {
   const freeUsed = read<number>("cvt_rw_free", 0);
   if (freeUsed < FREE_REWRITES) write("cvt_rw_free", freeUsed + 1);
+  else write("cvt_credits", Math.max(0, credits() - 1));
+}
+
+/* Spotlight Coach: free sessions first, then one credit per session (same pool as rewrites). */
+export function coachLeft(): number {
+  const freeUsed = read<number>("cvt_coach_free", 0);
+  return Math.max(0, FREE_COACH_SESSIONS - freeUsed) + credits();
+}
+export function recordCoach() {
+  const freeUsed = read<number>("cvt_coach_free", 0);
+  if (freeUsed < FREE_COACH_SESSIONS) write("cvt_coach_free", freeUsed + 1);
   else write("cvt_credits", Math.max(0, credits() - 1));
 }

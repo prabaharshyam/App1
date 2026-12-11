@@ -10,6 +10,7 @@ export const PRICING = {
 // Free-tier allowances (enforced in the browser; the Anthropic spend cap is the hard limit).
 export const FREE_ATS_PER_DAY = 3;
 export const FREE_REWRITES = 1;
+export const FREE_COACH_SESSIONS = 1;
 
 export const PAY_LINKS = {
   starter: process.env.NEXT_PUBLIC_PAY_LINK_99 || "",

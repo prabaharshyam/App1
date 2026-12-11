@@ -30,3 +30,5 @@ export const Menu = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M
 export const Close = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M6 6l12 12M18 6L6 18" /></svg>);
 export const Eye = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>);
 export const Pen = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /></svg>);
+export const Mic = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0014 0M12 18v3" /></svg>);
+export const Chat = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" /><path d="M9 11h.01M12 11h.01M15 11h.01" /></svg>);

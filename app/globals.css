@@ -456,3 +456,13 @@ em.em-accent { font-style: normal; }
 @media (max-width: 1100px) { .tb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .tb-grid, .tb.dense .tb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; } .tb-meta strong { font-size: 16px; } .tb-best { font-size: 13px; } }
 @media (max-width: 760px) { .tb-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px; scrollbar-width: none; } .tb-filters::-webkit-scrollbar { display: none; } .tb-filter { flex: none; } }
+
+/* home: Spotlight Coach still */
+.mini-coach { padding: 24px; display: grid; gap: 10px; font-size: 14.5px; line-height: 1.5; }
+.mc-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mc-c { justify-self: start; max-width: 86%; background: #f5f7fb; border: 1px solid var(--rule); border-radius: 14px 14px 14px 4px; padding: 10px 13px; }
+.mc-why { font-size: 12.5px; color: var(--muted); margin: -4px 0 2px 4px; }
+.mc-u { justify-self: end; max-width: 80%; background: var(--accent); color: #fff; border-radius: 14px 14px 4px 14px; padding: 10px 13px; }
+.mc-d { border: 1.5px solid rgba(35, 72, 224, .35); background: var(--accent-wash); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
+.mc-d p { font-weight: 500; color: var(--ink); }
+.mc-btn { justify-self: start; font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 99px; padding: 6px 14px; }
