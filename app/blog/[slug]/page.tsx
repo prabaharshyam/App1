@@ -28,7 +28,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) notFound();
-  const related = getAllPosts().filter((x) => x.slug !== p.slug).slice(0, 3);
+  // The next 3 posts after this one (wrapping), so every post gets linked from others.
+  const all = getAllPosts();
+  const at = all.findIndex((x) => x.slug === p.slug);
+  const related = all.length > 1 ? Array.from({ length: Math.min(3, all.length - 1) }, (_, k) => all[(at + 1 + k) % all.length]) : [];
 
   const article = {
     "@context": "https://schema.org",

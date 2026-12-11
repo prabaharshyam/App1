@@ -8,6 +8,17 @@ import { EXAMPLES, getExample } from "@/lib/examples";
 import { SITE_URL } from "@/lib/site";
 import "../../builder.css";
 
+const GUIDES = [
+  { href: "/blog/resume-summary-examples", label: "Resume summary examples" },
+  { href: "/blog/skills-to-put-on-resume", label: "Skills to put on a resume" },
+  { href: "/blog/resume-headline-examples", label: "Resume headline examples" },
+];
+const FRESHER_GUIDES = [
+  { href: "/blog/resume-format-for-freshers", label: "Resume format for freshers" },
+  { href: "/blog/career-objective-for-freshers", label: "Career objective for freshers" },
+  { href: "/blog/skills-to-put-on-resume", label: "Skills to put on a resume" },
+];
+
 export function generateStaticParams() {
   return EXAMPLES.map((e) => ({ slug: e.slug }));
 }
@@ -26,7 +37,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const e = getExample((await params).slug);
   if (!e) notFound();
-  const others = EXAMPLES.filter((x) => x.slug !== e.slug).slice(0, 6);
+  // The next 6 examples after this one (wrapping), so every example page gets linked from others.
+  const i = EXAMPLES.findIndex((x) => x.slug === e.slug);
+  const others = Array.from({ length: 6 }, (_, k) => EXAMPLES[(i + 1 + k) % EXAMPLES.length]);
+  const guides = e.slug.includes("fresher") ? FRESHER_GUIDES : GUIDES;
   const crumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -105,6 +119,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="ex-more">
             {others.map((o) => <Link key={o.slug} href={`/resume-examples/${o.slug}`}>{o.role} <Arrow /></Link>)}
             <Link href="/resume-examples">All examples <Arrow /></Link>
+          </div>
+          <div className="head" style={{ marginTop: 48 }}><h2>Guides for this step</h2></div>
+          <div className="ex-more">
+            {guides.map((g) => <Link key={g.href} href={g.href}>{g.label} <Arrow /></Link>)}
+            <Link href="/blog">All guides <Arrow /></Link>
           </div>
         </div>
       </section>
