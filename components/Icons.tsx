@@ -2,11 +2,14 @@ type P = { className?: string };
 const s = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
 /** CV Tweak mark: two stacked resume sheets, the front one ticked. */
+/* CV Tweak mark: "cv" where the v is also a tick (your CV, approved). */
 export const Logo = (p: P) => (
   <svg viewBox="0 0 32 32" aria-hidden="true" {...p}>
-    <rect x="11" y="2.5" width="17" height="22" rx="4.2" fill="#0b1220" />
-    <rect x="4" y="7.5" width="17" height="22" rx="4.2" fill="#2348e0" />
-    <path d="M8.6 18.9l3.1 3.1 5.4-6.3" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <rect width="32" height="32" rx="8.5" fill="#2348e0" />
+    <g transform="translate(-0.2 0.9)" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15.1 12.2A5.9 5.9 0 1 0 15.1 21.8" />
+      <path d="M17.4 15.6 20.4 22.6 26.6 7.8" />
+    </g>
   </svg>
 );
 export const Arrow = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
