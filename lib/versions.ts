@@ -105,6 +105,18 @@ export function createVersion(from: Working, job: Omit<Job, "status" | "appliedO
   return v;
 }
 
+/** A new version that isn't tied to a job, e.g. a resume example to edit. Returns null when the limit is reached. */
+export function createBase(from: Working, label: string): Version | null {
+  const s = loadStore() || ensureStore(from);
+  if (s.list.length >= MAX_VERSIONS) return null;
+  const now = Date.now();
+  const v: Version = { id: vid(), label, resume: JSON.parse(JSON.stringify(from.resume)), template: from.template, style: { ...from.style }, jd: "", createdAt: now, updatedAt: now };
+  s.list.unshift(v);
+  s.active = v.id;
+  write(s);
+  return v;
+}
+
 export function updateVersion(id: string, patch: Partial<Pick<Version, "label" | "score">> & { job?: Partial<Job> }) {
   const s = loadStore();
   const v = s?.list.find((x) => x.id === id);

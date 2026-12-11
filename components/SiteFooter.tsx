@@ -19,6 +19,7 @@ export default function SiteFooter() {
               <li><Link href="/resume-builder">Free resume builder</Link></li>
               <li><Link href="/ats-score-checker">ATS score checker</Link></li>
               <li><Link href="/resume-templates">Resume templates</Link></li>
+              <li><Link href="/resume-examples">Resume examples</Link></li>
               <li><Link href="/job-tracker">Job application tracker</Link></li>
               <li><Link href="/linkedin-profile-optimizer">LinkedIn &amp; Naukri profile</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
