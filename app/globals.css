@@ -153,9 +153,13 @@ section.block { padding-block: 112px; position: relative; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 48px; align-items: center; }
 .hero h1 { font-size: clamp(44px, 5.2vw, 74px); line-height: .98; letter-spacing: -0.035em; }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
-.word { display: inline-block; transform: translate3d(0, 108%, 0); transition: transform 1s var(--ease); }
-.word.in { transform: none; }
-@media (prefers-reduced-motion: reduce) { .word { transform: none; transition: none; } }
+.word { display: inline-block; animation: word-in 1s var(--ease) backwards; }
+@keyframes word-in { from { transform: translate3d(0, 108%, 0); } }
+/* Above-the-fold entrance without JavaScript (opacity starts above 0 so it counts as painted) */
+.rise { animation: rise-in .9s var(--ease) backwards; }
+.rise[data-d="2"] { animation-delay: .14s } .rise[data-d="3"] { animation-delay: .21s } .rise[data-d="4"] { animation-delay: .28s }
+@keyframes rise-in { from { opacity: .01; transform: translate3d(0, 24px, 0); } }
+@media (prefers-reduced-motion: reduce) { .word, .rise { animation: none; } }
 .hero .sub { margin-top: 26px; font-size: clamp(17.5px, 1.6vw, 20px); color: var(--muted); max-width: 42ch; }
 .hero .cta { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
 .facts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14.5px; color: var(--muted); }

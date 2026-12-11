@@ -9,8 +9,7 @@ const TARGET = 86;
 
 /** Headline words that rise into place on load. */
 export function HeroWords({ lines }: { lines: { text: string; em?: boolean }[][] }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setOn(true), 60); return () => clearTimeout(t); }, []);
+  // Pure CSS entrance: the headline animates from first paint instead of waiting for JavaScript.
   let i = 0;
   return (
     <>
@@ -20,7 +19,7 @@ export function HeroWords({ lines }: { lines: { text: string; em?: boolean }[][]
             const d = 60 + i++ * 70;
             return (
               <span key={wi}>
-                <span className={`word${w.em ? " em-accent" : ""}${on ? " in" : ""}`} style={{ transitionDelay: `${d}ms` }}>{w.text}</span>
+                <span className={`word${w.em ? " em-accent" : ""}`} style={{ animationDelay: `${d}ms` }}>{w.text}</span>
                 {wi < line.length - 1 ? " " : ""}
               </span>
             );
