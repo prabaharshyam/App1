@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T10:21:39+00:00",
+  "title": "Design System: CV Tweak",
+  "extensions": {
+    "colorMeta": {
+      "cloth": {
+        "role": "primary",
+        "displayName": "Bottle-Green Worsted",
+        "canonical": "#12352b",
+        "oklch": "oklch(30.0% 0.045 171.7)",
+        "tonalRamp": [
+          "#050d0a",
+          "#162a23",
+          "#2b493f",
+          "#476a5e",
+          "#678b7f",
+          "#8daea2",
+          "#b8cfc7",
+          "#e5f2ed"
+        ]
+      },
+      "cloth-2": {
+        "role": "primary",
+        "displayName": "Cloth Weave Highlight",
+        "canonical": "#1a4336",
+        "oklch": "oklch(34.9% 0.052 169.8)",
+        "tonalRamp": [
+          "#040e0a",
+          "#142a23",
+          "#274a3e",
+          "#426b5d",
+          "#638d7d",
+          "#89afa0",
+          "#b5d0c6",
+          "#e3f3ec"
+        ]
+      },
+      "cloth-deep": {
+        "role": "primary",
+        "displayName": "Deep Cloth",
+        "canonical": "#0b241d",
+        "oklch": "oklch(23.8% 0.034 172.4)",
+        "tonalRamp": [
+          "#060d0b",
+          "#1a2924",
+          "#314740",
+          "#4e685f",
+          "#6e8980",
+          "#93aca3",
+          "#bccec8",
+          "#e7f1ed"
+        ]
+      },
+      "cloth-soft": {
+        "role": "primary",
+        "displayName": "Faded Cloth",
+        "canonical": "#3d6b5a",
+        "oklch": "oklch(48.9% 0.058 168.2)",
+        "tonalRamp": [
+          "#030e09",
+          "#112b22",
+          "#234b3d",
+          "#3e6c5b",
+          "#5f8e7c",
+          "#86b09f",
+          "#b3d1c5",
+          "#e2f3ec"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#f3f2ea",
+        "oklch": "oklch(96.0% 0.011 100.8)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#262522",
+          "#43423c",
+          "#62615b",
+          "#83837b",
+          "#a6a59f",
+          "#cac9c4",
+          "#efeeec"
+        ]
+      },
+      "chalk-muted": {
+        "role": "neutral",
+        "displayName": "Chalk Muted",
+        "canonical": "#b3c3ba",
+        "oklch": "oklch(80.2% 0.022 161.3)",
+        "tonalRamp": [
+          "#080c0a",
+          "#1f2723",
+          "#39453f",
+          "#57655d",
+          "#78877e",
+          "#9ba9a1",
+          "#c2ccc6",
+          "#eaf0ed"
+        ]
+      },
+      "tape": {
+        "role": "secondary",
+        "displayName": "Measuring-Tape Yellow",
+        "canonical": "#f2c94c",
+        "oklch": "oklch(85.0% 0.146 90.5)",
+        "tonalRamp": [
+          "#130900",
+          "#362100",
+          "#5c3b00",
+          "#815a00",
+          "#a47c00",
+          "#c4a131",
+          "#e0c783",
+          "#fceec8"
+        ]
+      },
+      "tape-bright": {
+        "role": "secondary",
+        "displayName": "Tape Highlight",
+        "canonical": "#f6d464",
+        "oklch": "oklch(87.7% 0.136 92.5)",
+        "tonalRamp": [
+          "#120a00",
+          "#342200",
+          "#593d00",
+          "#7c5d00",
+          "#9f7e00",
+          "#c0a23f",
+          "#dcc889",
+          "#faeecb"
+        ]
+      },
+      "tape-deep": {
+        "role": "secondary",
+        "displayName": "Tape Edge",
+        "canonical": "#e0b22a",
+        "oklch": "oklch(78.4% 0.150 88.3)",
+        "tonalRamp": [
+          "#140900",
+          "#372000",
+          "#5f3a00",
+          "#845900",
+          "#a77b00",
+          "#c89f2c",
+          "#e2c681",
+          "#fdedc7"
+        ]
+      },
+      "tape-wash": {
+        "role": "secondary",
+        "displayName": "Tape Wash",
+        "canonical": "#fbefc4",
+        "oklch": "oklch(95.1% 0.057 94.3)",
+        "tonalRamp": [
+          "#0e0b03",
+          "#2b2510",
+          "#4b4221",
+          "#6c613b",
+          "#8d825b",
+          "#afa581",
+          "#d0c9b0",
+          "#f3efe0"
+        ]
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Brass Ink",
+        "canonical": "#5c4500",
+        "oklch": "oklch(40.4% 0.083 86.9)",
+        "tonalRamp": [
+          "#100a00",
+          "#302302",
+          "#533f06",
+          "#765e22",
+          "#987f45",
+          "#b9a26f",
+          "#d8c8a3",
+          "#f7eed9"
+        ]
+      },
+      "baste": {
+        "role": "tertiary",
+        "displayName": "Basting-Thread Red",
+        "canonical": "#b8322a",
+        "oklch": "oklch(52.2% 0.172 28.1)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0002",
+          "#800105",
+          "#ae2721",
+          "#d64f43",
+          "#f67b6d",
+          "#ffaea2",
+          "#ffe0d8"
+        ]
+      },
+      "baste-wash": {
+        "role": "tertiary",
+        "displayName": "Baste Wash",
+        "canonical": "#fbecea",
+        "oklch": "oklch(95.4% 0.017 26.6)",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2a2322",
+          "#4a3f3e",
+          "#6a5e5c",
+          "#8c7f7d",
+          "#aea2a0",
+          "#d0c7c5",
+          "#f2edec"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Pattern Paper",
+        "canonical": "#fcfcfa",
+        "oklch": "oklch(99.1% 0.003 106.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a3",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Marked Paper",
+        "canonical": "#f2f4f0",
+        "oklch": "oklch(96.5% 0.006 128.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242524",
+          "#414240",
+          "#60625e",
+          "#81837f",
+          "#a4a6a2",
+          "#c8c9c7",
+          "#eeefed"
+        ]
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Chalked Paper",
+        "canonical": "#e6eae4",
+        "oklch": "oklch(93.2% 0.009 134.9)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242623",
+          "#40433f",
+          "#5f625d",
+          "#80847e",
+          "#a3a6a1",
+          "#c7cac6",
+          "#edefed"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tailor's Ink",
+        "canonical": "#14221d",
+        "oklch": "oklch(23.7% 0.022 170.1)",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2724",
+          "#384540",
+          "#55655f",
+          "#768780",
+          "#9aa9a3",
+          "#c1ccc8",
+          "#eaf0ee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Second",
+        "canonical": "#2b3a34",
+        "oklch": "oklch(33.3% 0.022 168.5)",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2724",
+          "#384640",
+          "#55665f",
+          "#768780",
+          "#9aa9a3",
+          "#c1ccc7",
+          "#eaf0ed"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Thread",
+        "canonical": "#56645e",
+        "oklch": "oklch(48.9% 0.020 167.8)",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2724",
+          "#394540",
+          "#57655f",
+          "#788680",
+          "#9ba9a3",
+          "#c2ccc7",
+          "#eaf0ed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e0e5df",
+        "oklch": "oklch(91.6% 0.010 140.5)",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#232623",
+          "#40433f",
+          "#5e635d",
+          "#7f847e",
+          "#a2a6a1",
+          "#c7cac6",
+          "#edefed"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Seam Line",
+        "canonical": "#c8d1ca",
+        "oklch": "oklch(85.2% 0.014 152.6)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222623",
+          "#3d443f",
+          "#5c645d",
+          "#7d857e",
+          "#a0a7a1",
+          "#c5cbc6",
+          "#ecefed"
+        ]
+      },
+      "good": {
+        "role": "status",
+        "displayName": "Good Green",
+        "canonical": "#17764a",
+        "oklch": "oklch(50.2% 0.110 157.4)",
+        "tonalRamp": [
+          "#001005",
+          "#002f17",
+          "#00512c",
+          "#127348",
+          "#3f9668",
+          "#6db88d",
+          "#a4d7b8",
+          "#daf7e4"
+        ]
+      },
+      "bad": {
+        "role": "status",
+        "displayName": "Bad Red",
+        "canonical": "#b3261e",
+        "oklch": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4e0000",
+          "#820000",
+          "#b0221b",
+          "#d84c3f",
+          "#f97969",
+          "#ffada0",
+          "#ffdfd7"
+        ]
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Warn Amber",
+        "canonical": "#9a5a00",
+        "oklch": "oklch(52.9% 0.119 64.3)",
+        "tonalRamp": [
+          "#170700",
+          "#3d1b00",
+          "#673200",
+          "#8f4f00",
+          "#b37128",
+          "#d4965a",
+          "#ecc096",
+          "#ffe9d2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, chalk on cloth, accent words in tape yellow."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads and the closing band; inner page heads at clamp(40px, 5.4vw, 66px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Feature-row heads and the blog feature card."
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "Plan, template, step and post titles."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "ATS scores and the tape reading; prices at Recia 500 64px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; prose at 18px/1.72, max 70ch."
+      },
+      "body-lede": {
+        "displayName": "Lede",
+        "purpose": "Section and page ledes in muted."
+      },
+      "label": {
+        "displayName": "Woven Label",
+        "purpose": "Uppercase tracked captions on pills, badges, tags, tack labels and footer heads; never a kicker above a headline."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button text; 16.5px large, 14.5px small, 13px extra small."
+      }
+    },
+    "materials": [
+      {
+        "name": "worsted",
+        "value": "repeating-linear-gradient(90deg, rgba(243,242,234,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(135deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px), repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px)",
+        "purpose": "Weave drawn over the cloth colour on every cloth surface."
+      },
+      {
+        "name": "pattern-paper",
+        "value": "radial-gradient(circle at 1px 1px, rgba(18,53,43,.16) 1px, transparent 1.4px) 0 0 / 24px 24px, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M1 -4v10M-4 1h10' stroke='%2312352b' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E\") 0 0 / 120px 120px",
+        "purpose": "Dot-and-cross marking grid on alternating paper bands and inner page heads."
+      },
+      {
+        "name": "stitch",
+        "value": "border: 1px dashed rgba(20,34,29,.38); inset: 4px; border-radius: 2px",
+        "purpose": "Stitched inner edge on tape buttons."
+      },
+      {
+        "name": "basting",
+        "value": "text-decoration: underline dashed #b8322a; text-decoration-thickness: 1.5px; text-underline-offset: 4px",
+        "purpose": "Marks AI changes awaiting review."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "seam-ring",
+        "value": "0 0 0 1px #c8d1ca",
+        "purpose": "Cards and plans at rest on paper."
+      },
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(20,34,29,.07), 0 1px 1px rgba(20,34,29,.03)",
+        "purpose": "Ink buttons, template thumbnails."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 1px 2px rgba(20,34,29,.06), 0 10px 24px -10px rgba(20,34,29,.16)",
+        "purpose": "Resting sheets on paper."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 2px 4px rgba(20,34,29,.05), 0 26px 50px -22px rgba(20,34,29,.28)",
+        "purpose": "Card hover lift."
+      },
+      {
+        "name": "shadow-xl",
+        "value": "0 2px 6px rgba(11,36,29,.08), 0 44px 80px -32px rgba(11,36,29,.45)",
+        "purpose": "After-comparison card, template hover."
+      },
+      {
+        "name": "sheet-on-cloth",
+        "value": "0 2px 4px rgba(0,0,0,.2), 0 40px 70px -30px rgba(0,0,0,.7)",
+        "purpose": "Hero A4 sheet on cloth."
+      },
+      {
+        "name": "object-on-cloth",
+        "value": "0 2px 4px rgba(0,0,0,.18), 0 30px 60px -30px rgba(0,0,0,.6)",
+        "purpose": "Product panels and tack cards on cloth."
+      },
+      {
+        "name": "tape-button-paper",
+        "value": "inset 0 0 0 1px rgba(20,34,29,.85), 0 8px 18px -12px rgba(20,34,29,.5)",
+        "purpose": "Tape button edge and drop on paper."
+      },
+      {
+        "name": "tape-button-cloth",
+        "value": "0 1px 0 rgba(0,0,0,.18), 0 14px 26px -14px rgba(0,0,0,.6)",
+        "purpose": "Tape button on cloth."
+      },
+      {
+        "name": "focus-halo",
+        "value": "inset 0 0 0 1.5px #12352b, 0 0 0 4px rgba(18,53,43,.07)",
+        "purpose": "Input focus."
+      }
+    ],
+    "focus": {
+      "outline": "2px solid #12352b",
+      "outlineOffset": "3px",
+      "onCloth": "2px solid #f2c94c"
+    },
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Default easing for hovers, reveals, the tape and lifts."
+      },
+      {
+        "name": "ease-io",
+        "value": "cubic-bezier(.65, 0, .35, 1)",
+        "purpose": "Symmetric in-out moves."
+      },
+      {
+        "name": "tape-unroll",
+        "value": "clip-path inset(100% 0 0 0) to inset(0), 1.3s ease, .25s delay; score counts 0 to 86 over 1.5s (cubic ease-out) after .9s",
+        "purpose": "Signature hero moment, once on load."
+      },
+      {
+        "name": "word-rise",
+        "value": "translateY(108%) to 0, 1s ease, 70ms stagger",
+        "purpose": "Hero headline words."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0 and 16px rise, .8s ease, 60ms stagger steps",
+        "purpose": "Scroll reveals below the fold."
+      },
+      {
+        "name": "hover-lift",
+        "value": "translateY(-1px) buttons; translateY(-4px) cards, .35s to .5s ease",
+        "purpose": "Hover response."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animations and hover transforms off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "stack-tools",
+        "value": "760px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "980px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "1060px"
+      },
+      {
+        "name": "measure",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tape Button (primary, on paper)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action: measuring-tape yellow, ink text, inset ink edge and a dashed stitched edge.",
+      "html": "<button class=\"ds-btn ds-btn-tape\">Build my resume <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 4px; border: 0; cursor: pointer; font: 600 15.5px/1 'Switzer', ui-sans-serif, system-ui, sans-serif; letter-spacing: .003em; white-space: nowrap; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1), background .25s; } .ds-btn svg { transition: transform .35s cubic-bezier(.22,1,.36,1); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:active { transform: scale(.985); } .ds-btn:focus-visible { outline: 2px solid #12352b; outline-offset: 3px; } .ds-btn-tape { background: #f2c94c; color: #14221d; box-shadow: inset 0 0 0 1px rgba(20,34,29,.85), 0 8px 18px -12px rgba(20,34,29,.5); } .ds-btn-tape:hover { background: #f6d464; transform: translateY(-1px); box-shadow: inset 0 0 0 1px #14221d, 0 14px 24px -14px rgba(20,34,29,.55); } .ds-btn-tape::after { content: ''; position: absolute; inset: 4px; border: 1px dashed rgba(20,34,29,.38); border-radius: 2px; pointer-events: none; }"
+    },
+    {
+      "name": "Tape Button and Chalk Outline (on cloth)",
+      "kind": "button",
+      "refersTo": "button-chalk-outline",
+      "description": "The hero pair on worsted cloth: tape button with stitched edge plus a chalk-outline secondary.",
+      "html": "<div class=\"ds-cloth-row\"><button class=\"ds-btn ds-btn-tape ds-lg\">Build my resume <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button><button class=\"ds-btn ds-btn-chalk ds-lg\">Check my ATS score</button></div>",
+      "css": ".ds-cloth-row { display: flex; gap: 12px; flex-wrap: wrap; padding: 32px; background-color: #12352b; background-image: repeating-linear-gradient(90deg, rgba(243,242,234,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(135deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px), repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); border-radius: 6px; } .ds-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 4px; border: 0; cursor: pointer; font: 600 15.5px/1 'Switzer', ui-sans-serif, system-ui, sans-serif; letter-spacing: .003em; white-space: nowrap; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1), background .25s; } .ds-lg { height: 56px; padding: 0 28px; font-size: 16.5px; } .ds-btn:focus-visible { outline: 2px solid #f2c94c; outline-offset: 3px; } .ds-btn:active { transform: scale(.985); } .ds-btn-tape { background: #f2c94c; color: #14221d; box-shadow: 0 1px 0 rgba(0,0,0,.18), 0 14px 26px -14px rgba(0,0,0,.6); } .ds-btn-tape:hover { background: #f6d464; transform: translateY(-1px); } .ds-btn-tape::after { content: ''; position: absolute; inset: 4px; border: 1px dashed rgba(20,34,29,.38); border-radius: 2px; pointer-events: none; } .ds-btn-chalk { background: transparent; color: #f3f2ea; box-shadow: inset 0 0 0 1px rgba(243,242,234,.4); } .ds-btn-chalk:hover { box-shadow: inset 0 0 0 1px #f3f2ea; background: rgba(243,242,234,.06); }"
+    },
+    {
+      "name": "Ghost and Ink Buttons",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions on paper: white with a seam ring, or solid ink that turns cloth green.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn-ghost\">Check ATS score</button><button class=\"ds-btn ds-btn-ink\">Download PDF</button></div>",
+      "css": ".ds-row { display: flex; gap: 12px; flex-wrap: wrap; } .ds-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 4px; border: 0; cursor: pointer; font: 600 15.5px/1 'Switzer', ui-sans-serif, system-ui, sans-serif; letter-spacing: .003em; white-space: nowrap; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1), background .25s; } .ds-btn:focus-visible { outline: 2px solid #12352b; outline-offset: 3px; } .ds-btn:active { transform: scale(.985); } .ds-btn-ghost { background: #fff; color: #14221d; box-shadow: inset 0 0 0 1px #c8d1ca; } .ds-btn-ghost:hover { box-shadow: inset 0 0 0 1px #14221d; } .ds-btn-ink { background: #14221d; color: #f3f2ea; box-shadow: 0 1px 2px rgba(20,34,29,.07), 0 1px 1px rgba(20,34,29,.03); } .ds-btn-ink:hover { background: #12352b; transform: translateY(-1px); box-shadow: 0 1px 2px rgba(20,34,29,.06), 0 10px 24px -10px rgba(20,34,29,.16); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper-white field with a seam ring that thickens to cloth green on focus.",
+      "html": "<label class=\"ds-field\"><span>Job title</span><input class=\"ds-input\" placeholder=\"Data Analyst\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; max-width: 320px; font-family: 'Switzer', ui-sans-serif, system-ui, sans-serif; } .ds-field span { font-size: 13.5px; font-weight: 600; color: #2b3a34; } .ds-input { width: 100%; border: 0; box-shadow: inset 0 0 0 1px #c8d1ca; background: #fff; border-radius: 4px; padding: 11px 13px; font: 400 15px/1.45 'Switzer', ui-sans-serif, system-ui, sans-serif; color: #14221d; transition: box-shadow .2s; } .ds-input::placeholder { color: #7d8983; } .ds-input:hover { box-shadow: inset 0 0 0 1px #56645e; } .ds-input:focus { outline: none; box-shadow: inset 0 0 0 1.5px #12352b, 0 0 0 4px rgba(18,53,43,.07); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Slim fixed paper bar: Recia wordmark, muted links with a dashed cloth underline on hover and current page, tape action.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mk\"></span>CV Tweak</a><nav class=\"ds-links\"><a href=\"#\" aria-current=\"page\">Resume builder</a><a href=\"#\">Templates</a><a href=\"#\">Pricing</a></nav><button class=\"ds-cta\">Build my resume</button></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 28px; padding: 14px 24px; background: #fcfcfa; border-bottom: 1px solid #e0e5df; font-family: 'Switzer', ui-sans-serif, system-ui, sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; font: 600 22px/1 'Recia', ui-serif, Georgia, serif; letter-spacing: -.01em; color: #14221d; text-decoration: none; } .ds-mk { width: 28px; height: 28px; border-radius: 5px; background: #12352b; box-shadow: inset 0 -6px 0 -3px #f2c94c; } .ds-links { display: flex; gap: 2px; } .ds-links a { position: relative; padding: 8px 12px; font-size: 15px; font-weight: 500; color: #56645e; text-decoration: none; transition: color .2s; } .ds-links a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; border-bottom: 1.5px dashed #12352b; opacity: 0; transform: scaleX(.6); transition: opacity .25s, transform .35s cubic-bezier(.22,1,.36,1); } .ds-links a:hover, .ds-links a[aria-current] { color: #14221d; } .ds-links a:hover::after, .ds-links a[aria-current]::after { opacity: 1; transform: none; } .ds-links a:focus-visible { outline: 2px solid #12352b; outline-offset: 3px; border-radius: 4px; } .ds-cta { position: relative; margin-left: auto; height: 40px; padding: 0 16px; border: 0; border-radius: 4px; background: #f2c94c; color: #14221d; font: 600 14.5px/1 'Switzer', ui-sans-serif, system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(20,34,29,.85); } .ds-cta::after { content: ''; position: absolute; inset: 3px; border: 1px dashed rgba(20,34,29,.38); border-radius: 2px; } .ds-cta:hover { background: #f6d464; }"
+    },
+    {
+      "name": "Keyword Chips and Woven Labels",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square-cut keyword chips (found, added, missing) and uppercase woven labels.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">SQL</span><span class=\"ds-chip ds-add\">Power BI</span><span class=\"ds-chip ds-miss\">Tableau</span><span class=\"ds-pill\">Free</span><span class=\"ds-pill ds-gold\">Premium</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: 'Switzer', ui-sans-serif, system-ui, sans-serif; } .ds-chip { font-size: 12.5px; font-weight: 500; padding: 4px 9px; border-radius: 3px; background: #f2f4f0; color: #12352b; box-shadow: inset 0 0 0 1px rgba(18,53,43,.14); } .ds-add { background: #e6f1ea; color: #0f5c38; box-shadow: inset 0 0 0 1px rgba(23,118,74,.25); } .ds-miss { background: #fbecea; color: #8a1f18; box-shadow: inset 0 0 0 1px rgba(184,50,42,.28); } .ds-pill { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; border: 1px solid #c8d1ca; color: #2b3a34; background: #fff; } .ds-gold { border-color: #e0b22a; color: #14221d; background: #f2c94c; }"
+    },
+    {
+      "name": "Plan Cards (paper and cloth)",
+      "kind": "card",
+      "refersTo": "card-cloth",
+      "description": "Paper plan with seam ring, and the featured plan cut from worsted cloth; Recia price numerals.",
+      "html": "<div class=\"ds-plans\"><div class=\"ds-plan\"><h3>Free</h3><div class=\"ds-amt\">&#8377;0</div><ul><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Full resume builder</li></ul><button class=\"ds-pbtn ds-ghost\">Start building</button></div><div class=\"ds-plan ds-feat\"><h3>Starter pack</h3><div class=\"ds-amt\">&#8377;99</div><ul><li><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>3 AI rewrites</li></ul><button class=\"ds-pbtn ds-tape\">Buy pack</button></div></div>",
+      "css": ".ds-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-family: 'Switzer', ui-sans-serif, system-ui, sans-serif; } .ds-plan { border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px #c8d1ca; padding: 32px 28px; display: flex; flex-direction: column; color: #14221d; transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1); } .ds-plan:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #c8d1ca, 0 2px 4px rgba(20,34,29,.05), 0 26px 50px -22px rgba(20,34,29,.28); } .ds-plan h3 { margin: 0; font: 600 24px/1.15 'Recia', ui-serif, Georgia, serif; } .ds-amt { font: 500 64px/1 'Recia', ui-serif, Georgia, serif; letter-spacing: -.025em; margin-top: 22px; font-variant-numeric: tabular-nums; } .ds-plan ul { list-style: none; padding: 0; margin: 24px 0 28px; font-size: 15.5px; } .ds-plan li { display: flex; gap: 10px; } .ds-plan li svg { color: #12352b; flex: none; margin-top: 3px; } .ds-feat { background-color: #12352b; background-image: repeating-linear-gradient(90deg, rgba(243,242,234,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(135deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px), repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); color: #f3f2ea; box-shadow: 0 30px 70px -30px rgba(11,36,29,.7); } .ds-feat li svg { color: #f2c94c; } .ds-pbtn { position: relative; margin-top: auto; height: 48px; border: 0; border-radius: 4px; font: 600 15.5px/1 'Switzer', ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-ghost { background: #fff; color: #14221d; box-shadow: inset 0 0 0 1px #c8d1ca; } .ds-ghost:hover { box-shadow: inset 0 0 0 1px #14221d; } .ds-tape { background: #f2c94c; color: #14221d; } .ds-tape::after { content: ''; position: absolute; inset: 4px; border: 1px dashed rgba(20,34,29,.38); border-radius: 2px; } .ds-tape:hover { background: #f6d464; } .ds-pbtn:focus-visible { outline: 2px solid #f2c94c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Measuring Tape",
+      "kind": "custom",
+      "refersTo": "tape",
+      "description": "Signature score instrument: a 0 to 100 tailor's tape drawn in CSS, chalk-marked at the reading.",
+      "html": "<div class=\"ds-tape-wrap\"><div class=\"ds-tapeh\" style=\"--s:74\"><div class=\"ds-tb\"><span class=\"ds-ticks\"></span></div><span class=\"ds-mark\"></span></div><div class=\"ds-read\"><b>74</b><span>ATS fit for this job</span></div></div>",
+      "css": ".ds-tape-wrap { padding: 28px; background-color: #12352b; background-image: repeating-linear-gradient(90deg, rgba(243,242,234,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(135deg, rgba(0,0,0,.07) 0 1px, transparent 1px 4px), repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); border-radius: 6px; font-family: 'Switzer', ui-sans-serif, system-ui, sans-serif; } .ds-tapeh { position: relative; height: 40px; color: #14221d; } .ds-tb { position: absolute; inset: 0; background: #f2c94c; border-radius: 2px; box-shadow: inset 0 -1px 0 rgba(0,0,0,.12); } .ds-ticks { position: absolute; inset: 0 10px; background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 10%) left top / 100% 20px no-repeat, repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 5%) left top / 100% 13px no-repeat, repeating-linear-gradient(to right, rgba(20,34,29,.75) 0 1px, transparent 1px 1%) left top / 100% 7px no-repeat; } .ds-mark { position: absolute; top: -6px; bottom: -6px; border-left: 2px solid #14221d; left: calc(10px + (100% - 20px) * var(--s) / 100); } .ds-read { margin-top: 18px; display: flex; align-items: baseline; gap: 12px; color: #f3f2ea; } .ds-read b { font: 600 56px/.9 'Recia', ui-serif, Georgia, serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .ds-read span { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #b3c3ba; }"
+    },
+    {
+      "name": "Tack Card",
+      "kind": "custom",
+      "refersTo": "tack-card",
+      "description": "Signature AI-change card: old line struck, new line under basting-red stitches, [X] placeholder, Keep and Undo.",
+      "html": "<div class=\"ds-tack\"><div class=\"ds-tk\">AI rewrite, tacked for your review</div><p class=\"ds-old\">Responsible for making weekly sales reports.</p><p class=\"ds-new\"><span class=\"ds-basted\">Built a weekly Power BI sales dashboard used by <span class=\"ds-ph\">[X]</span> regional managers</span></p><div class=\"ds-act\"><button class=\"ds-keep\">Keep</button><button class=\"ds-undo\">Undo</button></div></div>",
+      "css": ".ds-tack { width: 320px; background: #fff; color: #14221d; border-radius: 3px; padding: 16px 18px 14px; box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 30px 50px -24px rgba(0,0,0,.65); font-family: 'Switzer', ui-sans-serif, system-ui, sans-serif; } .ds-tk { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #b8322a; } .ds-tk::before { content: ''; width: 18px; border-top: 2px dashed #b8322a; } .ds-old { margin: 10px 0 0; font-size: 13.5px; color: #56645e; text-decoration: line-through; text-decoration-color: rgba(86,100,94,.6); } .ds-new { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; font-weight: 500; } .ds-basted { text-decoration: underline dashed #b8322a; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } .ds-ph { background: #fbefc4; color: #5c4500; padding: 0 3px; border-radius: 2px; font-weight: 600; } .ds-act { display: flex; gap: 8px; margin-top: 12px; } .ds-act button { font: 600 12.5px/1 'Switzer', ui-sans-serif, system-ui, sans-serif; padding: 6px 10px; border: 0; border-radius: 3px; cursor: pointer; } .ds-keep { background: #12352b; color: #f3f2ea; } .ds-keep:hover { background: #0b241d; } .ds-undo { background: #fff; color: #14221d; box-shadow: inset 0 0 0 1px #c8d1ca; } .ds-undo:hover { box-shadow: inset 0 0 0 1px #14221d; } .ds-act button:focus-visible { outline: 2px solid #12352b; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cutting Room",
+    "overview": "CV Tweak is a tailor's cutting room, not a template shop: the resume is cut to the job's measurements. The site is built from two materials. Bottle-green worsted cloth (a fine pinstripe and twill weave drawn in CSS over the cloth colour) carries the moments that sell: the hero, the featured plan, the product stills, the closing band and the footer. White pattern paper carries everything else, with a faint dot-and-cross marking grid on alternating bands and on inner page heads. The product itself, real A4 resume sheets, sits on top of both like work laid on the cutting table.\n\nColour is disciplined by trade meaning. Measuring-tape yellow is the single action colour and the score instrument: the primary button, the measuring tape that reads the ATS fit, the chalk-marked score. Basting-thread red is reserved for AI changes that are pinned but not yet accepted. Everything else is ink on paper or chalk on cloth. Headlines are set in Recia, a crisp calligraphic serif with the gravity of a fitting-room ledger; text and the small tracked woven-label captions are set in Switzer. Corners are square-cut, rules are hairline, and stitching (dashed lines) is the house ornament.\n\nThe density is editorial and calm: generous section breathing room (112px), one idea per band, product shown working rather than results claimed. The visual rejection is explicit and confirmed: no white SaaS page with a blue accent, no split hero with floating stat cards, no glass, no gradients.",
+    "keyCharacteristics": [
+      "Two materials only: worsted cloth for persuasion moments, pattern paper for the ground.",
+      "One action colour (tape yellow), one review colour (basting red).",
+      "Recia serif headlines at weight 500; Switzer text; tracked uppercase woven labels at 11px.",
+      "Square-cut corners (2px to 6px), hairline rules, dashed stitch lines as ornament.",
+      "Real A4 resume sheets as the hero imagery; never stock photography or illustrations.",
+      "Motion is a single authored moment: the tape unrolls to the score once on load."
+    ],
+    "rules": [
+      {
+        "name": "The One Tape Rule",
+        "body": "Measuring-tape yellow means \"act\" or \"measure\", nothing else. If it is yellow, it is the primary action, the score instrument, or a highlight on the cloth headline. Never a background band, never a decorative fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pinned-Not-Sewn Rule",
+        "body": "Basting red appears only on AI changes that the user has not yet accepted, and on missing items the user must supply. Once accepted, a line is plain ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Materials Rule",
+        "body": "A surface is either cloth (cloth with the worsted weave, chalk type) or paper (paper, optionally with the marking grid, ink type). Cloth without its weave, or a third surface colour, does not exist.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Speaks First Rule",
+        "body": "Every headline, numeral and question is Recia; every sentence, control and caption is Switzer. Recia never sets body copy or buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Woven Label Rule",
+        "body": "Small caps-style captions are Switzer 600, 11px, tracked 0.08em, uppercase, and label something real (a plan, a status, a category). They never sit above a section headline as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Object-On-Cloth Rule",
+        "body": "Only things laid on cloth (sheets, panels, tack cards) get a deep drop shadow. On paper, depth is a hairline ring until hover.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Stitch Rule",
+        "body": "Dashes are thread. Use them for stitched edges, seams and pinned changes; never as a generic \"empty state\" or decorative pattern.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use measuring-tape yellow (#f2c94c) for the one primary action per view, always with ink text and the dashed stitched edge inset 4px.",
+      "**Do** put persuasion moments (hero, featured plan, closing band, product stills, footer) on cloth with its worsted weave, and everything else on paper.",
+      "**Do** mark every unaccepted AI change with basting red: dashed underline (1.5px, offset 4px) or dashed border.",
+      "**Do** set headlines and numerals in Recia 500/600 and keep all controls and text in Switzer.",
+      "**Do** show real A4 resume sheets (pure white, 2px corners, 210/297) as imagery.",
+      "**Do** keep corners between 2px and 6px and dividers as 1px hairlines.",
+      "**Do** honour prefers-reduced-motion: the tape, headline words, reveals and hovers all fall back to static."
+    ],
+    "donts": [
+      "**Don't** use blue accents, a plain white SaaS page, or a split hero with floating stat cards.",
+      "**Don't** use glass (backdrop blur) or gradients on brand surfaces.",
+      "**Don't** use tape yellow as a background band, decoration or for anything that is not an action or a measurement.",
+      "**Don't** use basting red for errors in marketing copy or for decoration; it means \"pinned, awaiting your review\".",
+      "**Don't** put a kicker or eyebrow label above section headlines.",
+      "**Don't** apply brand fonts, colours or ornaments inside resume documents; resume templates stay ATS-safe and outside this system.",
+      "**Don't** show testimonials, user counts, success rates or company logos until real ones are supplied."
+    ]
+  }
+}
