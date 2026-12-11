@@ -20,7 +20,7 @@ One page per intent. Never make two pages compete for the same phrase.
 | Interview | tell me about yourself, strengths and weaknesses, why should we hire you, interview questions for freshers | H | `/blog/*` |
 | Resume advice | resume tips, what not to put on a resume, resume best practices, resume mistakes | M | `/blog/*` |
 
-## 2. Published posts (live at launch)
+## 2. Published posts
 
 | Post | Primary keyword |
 |---|---|
@@ -28,20 +28,22 @@ One page per intent. Never make two pages compete for the same phrase.
 | `/blog/how-to-answer-tell-me-about-yourself` | tell me about yourself answer |
 | `/blog/strengths-and-weaknesses-interview-answers` | strengths and weaknesses for interview |
 | `/blog/things-not-to-put-on-resume-2026` | what not to put on a resume |
+| `/blog/resume-format-for-freshers` | resume format for freshers |
+| `/blog/resume-summary-examples` | resume summary examples |
+| `/blog/career-objective-for-freshers` | career objective for freshers |
+| `/blog/why-should-we-hire-you-answers` | why should we hire you |
+| `/blog/skills-to-put-on-resume` | skills to put on resume |
+| `/blog/resume-headline-examples` | resume headline examples |
+| `/blog/naukri-profile-tips` | naukri profile tips |
 
-## 3. Next 8 posts (publish 1–2 per week)
+## 3. Next posts
 
-Ordered by expected search demand among Indian freshers and the strength of the
-link to a CV Tweak tool:
+Seven of the planned eight are published (December 2026). **Cover letter format**
+was skipped on purpose: the founder has ruled cover letters out of scope.
 
-1. **Resume format for freshers (with free templates)** → links to `/resume-templates`
-2. **Resume summary examples** (50+ by role) → links to the builder
-3. **Career objective for freshers** (examples by branch: CSE, ECE, MBA, B.Com)
-4. **Why should we hire you? Sample answers**
-5. **Skills to put on a resume** (technical and soft, by role)
-6. **Resume headline examples** (Naukri profile headlines too)
-7. **Cover letter format** (with copy-paste examples)
-8. **Naukri profile tips** to get more recruiter views
+Ideas for the next batch, pending Search Console data on what actually ranks:
+resume for experienced professionals, resume objective vs summary, ATS resume
+format, internship resume, and "how to write a resume" for first-time job seekers.
 
 ## 4. On-page rules for every page
 

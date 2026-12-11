@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-11 (PR #23: brand colour and logo)_
+_Last updated: 2026-12-11 (PR #24: 7 SEO blog posts)_
 
 ---
 
@@ -135,6 +135,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #24 | Blog: 7 SEO posts from docs/SEO_KEYWORDS.md (resume format for freshers, summary examples, career objective, why should we hire you, skills, headline examples, Naukri profile tips). 11 posts total. Cover letter post skipped (out of scope) |
 | #23 | Brand colour blue → aubergine + gold; new logo (resume page with faders + gold ribbon) and Zodiak serif name, everywhere the logo appears. Layout unchanged. Adds this handover doc |
 | #22 | Resume examples: 18 new roles (30 total), grouped by field |
 | #21 | Jobs: 27 more companies (61 total) |
@@ -168,7 +169,11 @@ Never paste secrets into chat or commit them.
 - **Payments:** not live. The pricing card says "Most popular" on the ₹99 pack
   though nobody can buy yet. Suggest rewording until payments open (founder's call:
   it touches pricing).
-- **AI spend:** set a monthly spend limit in the Anthropic Console (founder action).
+- **AI spend:** done. The founder set a **US$100/month cap** in the Anthropic Console
+  (December 2026). All AI runs on Claude Opus 5.5, roughly $0.08 per action, so about
+  1,000-1,500 AI actions a month. When the cap is hit, AI features error until the month
+  resets; the builder and PDF keep working. If usage nears the cap, move simple routes
+  (import, job match) to a cheaper model.
 - **Chrome extension:** publish it to the Chrome Web Store (founder action, US$5
   fee; steps in `extension/README.md`).
 - **Housekeeping:** delete leftover test branches in App1.
