@@ -29,11 +29,11 @@ export function TemplateGallery() {
 }
 
 export type QA = { q: string; a: string };
-export function Faq({ items }: { items: QA[] }) {
+export function Faq({ items, compact }: { items: QA[]; compact?: boolean }) {
   return (
-    <div className="faq">
+    <div className={`faq${compact ? " compact" : ""}`}>
       {items.map((f, i) => (
-        <details key={i} open={i === 0}>
+        <details key={i} open={!compact && i === 0}>
           <summary>{f.q}<Plus /></summary>
           <p className="ans">{f.a}</p>
         </details>

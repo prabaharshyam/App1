@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BlogCover from "@/components/BlogCover";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/lib/blog";
 import { Faq, FinalCta, faqJsonLd } from "@/components/Sections";
@@ -64,6 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <h1 style={{ maxWidth: "22ch" }}>{p.title}</h1>
           <p className="lede">{p.description}</p>
           <p className="hint mono" style={{ marginTop: 18 }}>{fmt(p.date)} · {p.readingTime} min read · By the {SITE_NAME} team</p>
+          <BlogCover slug={p.slug} className="post-hero-cover" />
         </div>
       </section>
       <section style={{ paddingBottom: 80 }}>
@@ -101,6 +103,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="post-grid">
               {related.map((r) => (
                 <Link key={r.slug} href={`/blog/${r.slug}`} className="post-card">
+                  <BlogCover slug={r.slug} className="post-cover" />
                   <span className="tag">{r.category}</span>
                   <h3>{r.title}</h3>
                   <span className="meta"><span>{r.readingTime} min read</span></span>

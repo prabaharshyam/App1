@@ -1,5 +1,6 @@
 import { TEMPLATES } from "@/lib/templates";
 import Link from "next/link";
+import BlogCover from "@/components/BlogCover";
 import HeroVisual, { HeroWords } from "@/components/HeroVisual";
 import Compare from "@/components/Compare";
 import { MiniAts, MiniBuilder, MiniCoach } from "@/components/Features";
@@ -150,6 +151,7 @@ export default function Home() {
             <div className="post-grid">
               {posts.map((p, i) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className={`post-card reveal${i === 0 ? " feature" : ""}`} data-d={String(i + 1)}>
+                  <BlogCover slug={p.slug} className="post-cover" />
                   <span className="tag">{p.category}</span>
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
@@ -161,10 +163,10 @@ export default function Home() {
         </section>
       )}
 
-      <section className="block bg-2 ruled" id="faq">
+      <section className="block bg-2 ruled tight" id="faq">
         <div className="wrap">
           <div className="head center reveal"><h2>Good to know.</h2></div>
-          <div className="reveal"><Faq items={FAQS} /></div>
+          <div className="reveal"><Faq items={FAQS} compact /></div>
         </div>
       </section>
 
