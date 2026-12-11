@@ -8,13 +8,7 @@ import { resumeToText, type Resume } from "@/lib/resume";
 import { FREE_ATS_PER_DAY } from "@/lib/site";
 import type { AtsResult } from "@/app/api/ats-score/route";
 
-const toBase64 = (f: File) =>
-  new Promise<string>((ok, bad) => {
-    const rd = new FileReader();
-    rd.onload = () => ok(String(rd.result).split(",")[1] || "");
-    rd.onerror = () => bad(new Error("Couldn't read that file."));
-    rd.readAsDataURL(f);
-  });
+import { MAX_UPLOAD_BYTES, fileKind, resumeFilePayload } from "@/lib/fileText";
 
 export default function AtsChecker() {
   const [mode, setMode] = useState<"upload" | "paste">("upload");
@@ -43,8 +37,10 @@ export default function AtsChecker() {
   const onFile = (f: File | undefined) => {
     setErr("");
     if (!f) return;
-    if (f.type !== "application/pdf") { setErr("Please upload a PDF. For Word files, open it and paste the text instead."); return; }
-    if (f.size > 3 * 1024 * 1024) { setErr("Please upload a PDF under 3 MB."); return; }
+    const kind = fileKind(f);
+    if (kind === "doc") { setErr("That's an old Word (.doc) file. Open it and use “Save as” .docx or PDF, then upload again."); return; }
+    if (kind === "other") { setErr("Please upload a PDF or Word (.docx) file."); return; }
+    if (f.size > MAX_UPLOAD_BYTES) { setErr("Please upload a file under 3 MB."); return; }
     setFile(f);
   };
 
@@ -52,11 +48,15 @@ export default function AtsChecker() {
     e.preventDefault();
     setErr("");
     if (atsLeftToday() <= 0) { setErr(`You've used today's ${FREE_ATS_PER_DAY} free checks. They reset tomorrow, or get unlimited checks with any pack.`); return; }
-    if (mode === "upload" && !file) { setErr("Upload your resume PDF first."); return; }
+    if (mode === "upload" && !file) { setErr("Upload your resume first."); return; }
     if (mode === "paste" && text.trim().length < 150) { setErr("Paste your full resume text (it looks too short)."); return; }
     setBusy(true); setRes(null);
     try {
-      const body = mode === "upload" && file ? { resumePdfBase64: await toBase64(file), jobDescription: jd } : { resumeText: text, jobDescription: jd };
+      let body: Record<string, string> = { resumeText: text, jobDescription: jd };
+      if (mode === "upload" && file) {
+        const p = await resumeFilePayload(file);
+        body = "pdfBase64" in p ? { resumePdfBase64: p.pdfBase64, jobDescription: jd } : { resumeText: p.text, jobDescription: jd };
+      }
       const r = await fetch("/api/ats-score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || "Something went wrong.");
@@ -73,14 +73,14 @@ export default function AtsChecker() {
         <div className="ats-col">
           <div className="ats-step"><span className="mono">01</span> Your resume</div>
           <div className="seg" role="tablist">
-            <button type="button" role="tab" aria-selected={mode === "upload"} className={mode === "upload" ? "on" : ""} onClick={() => setMode("upload")}><Upload /> Upload PDF</button>
+            <button type="button" role="tab" aria-selected={mode === "upload"} className={mode === "upload" ? "on" : ""} onClick={() => setMode("upload")}><Upload /> Upload file</button>
             <button type="button" role="tab" aria-selected={mode === "paste"} className={mode === "paste" ? "on" : ""} onClick={() => setMode("paste")}><Doc /> Paste text</button>
           </div>
           {mode === "upload" ? (
             <label className={`drop${file ? " has" : ""}`} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); onFile(e.dataTransfer.files?.[0]); }}>
-              <input type="file" accept="application/pdf" className="sr" onChange={(e) => onFile(e.target.files?.[0])} />
+              <input type="file" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" className="sr" onChange={(e) => onFile(e.target.files?.[0])} />
               <Upload />
-              {file ? <><strong>{file.name}</strong><span className="hint">{(file.size / 1024).toFixed(0)} KB · click to change</span></> : <><strong>Drop your resume PDF here</strong><span className="hint">or click to browse · max 3 MB</span></>}
+              {file ? <><strong>{file.name}</strong><span className="hint">{(file.size / 1024).toFixed(0)} KB · click to change</span></> : <><strong>Drop your resume here</strong><span className="hint">PDF or Word (.docx) · click to browse · max 3 MB</span></>}
             </label>
           ) : (
             <textarea className="textarea" rows={11} value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your complete resume text here…" />

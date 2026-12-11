@@ -9,13 +9,15 @@ import TemplateBrowser from "./TemplateBrowser";
 import SpotlightCoach from "./SpotlightCoach";
 import {
   type Education, type Experience, type Project, type Resume,
-  DECLARATION, blankEducation, blankExperience, blankProject, emptyResume, resumeToText, sampleResume, splitLines, splitSkills,
+  DECLARATION, blankEducation, blankExperience, blankProject, emptyResume, fromImported, resumeToText, sampleResume, splitLines, splitSkills,
 } from "@/lib/resume";
+import { fileKind, resumeFilePayload } from "@/lib/fileText";
 import { TEMPLATES, type FontSet, type TemplateId, getTemplate } from "@/lib/templates";
 import { track } from "@/lib/track";
 import { atsLeftToday, hasPremium, rewritesLeft, recordAts, recordRewrite } from "@/lib/usage";
 import type { AtsResult } from "@/app/api/ats-score/route";
 import type { RewriteResult } from "@/app/api/rewrite/route";
+import type { ImportedResume } from "@/app/api/import/route";
 
 const KEY = "cvt_resume_v1";
 const KEY_T = "cvt_template_v1";
@@ -30,7 +32,7 @@ const FONTS: { id: FontSet; label: string }[] = [
   { id: "spectral", label: "Spectral" }, { id: "plexserif", label: "IBM Plex Serif" },
 ];
 
-type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "limit-coach" | "templates" | "headshot" | "coach";
+type Modal = null | "ats" | "rewrite" | "premium" | "limit-ats" | "limit-rw" | "limit-coach" | "templates" | "headshot" | "coach" | "import";
 
 export default function Builder({ initialTemplate }: { initialTemplate?: string }) {
   const [r, setR] = useState<Resume>(() => sampleResume());
@@ -56,6 +58,10 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
   const [rwErr, setRwErr] = useState("");
   const [rwPick, setRwPick] = useState<Record<string, boolean>>({});
   const coachActive = useRef(false);
+  const importInput = useRef<HTMLInputElement>(null);
+  const [impBusy, setImpBusy] = useState(false);
+  const [impErr, setImpErr] = useState("");
+  const [impDone, setImpDone] = useState<Resume | null>(null);
 
   /* ---- load / save ---- */
   useEffect(() => {
@@ -149,6 +155,33 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
     setTimeout(() => { document.title = prev; }, 500);
   };
 
+  /* ---- import an existing resume (PDF or Word) ---- */
+  const startImport = (from: string) => {
+    const hasOwn = !!r.name.trim() && r.name !== sampleResume().name;
+    if (hasOwn && !confirm("Importing replaces what's in the builder now. Continue?")) return;
+    track("import_open", { from });
+    importInput.current?.click();
+  };
+  const onImportFile = async (f: File | undefined) => {
+    if (!f) return;
+    setModal("import"); setImpErr(""); setImpDone(null); setImpBusy(true);
+    const kind = fileKind(f);
+    try {
+      const payload = await resumeFilePayload(f);
+      const res = await fetch("/api/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      const next = fromImported(data as ImportedResume, r.photo);
+      setR(next);
+      setImpDone(next);
+      setOpen("basics");
+      track("import_done", { kind, jobs: next.experience.filter((e) => e.role || e.company).length });
+    } catch (e) {
+      setImpErr((e as Error).message);
+      track("import_fail", { kind });
+    } finally { setImpBusy(false); }
+  };
+
   const openCoach = (from: string) => { setModal("coach"); track("coach_open", { from }); };
   const closeModal = () => {
     if (modal === "coach" && coachActive.current && !confirm("Leave coaching? Lines you've added stay on your resume.")) return;
@@ -238,6 +271,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
             <h1>Free resume builder</h1>
             <p>Your resume saves automatically in this browser. Nothing to sign up for.</p>
             <div className="b-intro-actions">
+              <button className="btn btn-xs btn-accent" onClick={() => startImport("intro")}><Upload /> Import my resume</button>
               <button className="btn btn-xs btn-ghost" onClick={() => { if (confirm("Clear everything and start blank?")) setR(emptyResume()); }}>Start blank</button>
               <button className="btn btn-xs btn-ghost" onClick={() => { if (confirm("Replace your resume with the example?")) setR(sampleResume()); }}>Load example</button>
             </div>
@@ -409,6 +443,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
         <button className={view === "preview" ? "on" : ""} onClick={() => setView("preview")}><Eye /> Preview</button>
       </div>
 
+      <input ref={importInput} type="file" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" hidden onChange={(e) => { onImportFile(e.target.files?.[0]); e.target.value = ""; }} />
       <input ref={photoInput} type="file" accept="image/*" hidden onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ""; }} />
 
       {/* print-only full-size resume */}
@@ -416,7 +451,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
       {/* ---- modals ---- */}
       {modal && (
-        <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && modal !== "coach" && setModal(null)}>
+        <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && !impBusy && modal !== "coach" && setModal(null)}>
           <div className={`modal${modal === "templates" ? " modal-wide" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <button className="modal-x icon-btn" aria-label="Close" onClick={closeModal}><Close /></button>
 
@@ -429,6 +464,54 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
                 onCheckScore={() => { coachActive.current = false; runAts(); }}
                 onClose={() => { coachActive.current = false; setModal(null); }}
               />
+            )}
+
+            {modal === "import" && (
+              <>
+                {impBusy && (
+                  <>
+                    <h2 className="modal-t">Importing your resume</h2>
+                    <Loading text="Reading your file and filling in each section. This takes about 15–30 seconds…" />
+                  </>
+                )}
+                {impErr && (
+                  <>
+                    <h2 className="modal-t">We couldn&apos;t import that file</h2>
+                    <p className="notice err" style={{ marginTop: 18 }}>{impErr}</p>
+                    <div className="modal-foot">
+                      <button className="btn btn-accent" onClick={() => importInput.current?.click()}><Upload /> Try another file</button>
+                      <button className="btn btn-ghost" onClick={() => setModal(null)}>Close</button>
+                    </div>
+                  </>
+                )}
+                {impDone && (
+                  <>
+                    <p className="tag">Imported</p>
+                    <h2 className="modal-t">Your resume is <em className="em-accent">in</em></h2>
+                    <ul className="imp-sum">
+                      {(() => {
+                        const n = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`;
+                        const jobs = impDone.experience.filter((e) => e.role || e.company).length;
+                        const edu = impDone.education.filter((e) => e.degree || e.school).length;
+                        const skills = splitSkills(impDone.skills).length;
+                        return [
+                          impDone.name && <li key="n"><Check /> {impDone.name}{impDone.title ? `, ${impDone.title}` : ""}</li>,
+                          jobs > 0 && <li key="j"><Check /> {n(jobs, "job or internship", "jobs and internships")}</li>,
+                          edu > 0 && <li key="e"><Check /> {n(edu, "education entry", "education entries")}</li>,
+                          impDone.projects.length > 0 && <li key="p"><Check /> {n(impDone.projects.length, "project", "projects")}</li>,
+                          skills > 0 && <li key="s"><Check /> {n(skills, "skill", "skills")}</li>,
+                        ];
+                      })()}
+                    </ul>
+                    <p className="hint" style={{ marginTop: 12 }}>We copied your words exactly. Give it a quick look: files sometimes mix up dates or split a line in two.</p>
+                    <div className="modal-foot">
+                      <button className="btn btn-accent" onClick={() => openCoach("import_done")}><Chat /> Improve it with Spotlight Coach</button>
+                      <button className="btn btn-ghost" onClick={runAts}><Gauge /> Check ATS score</button>
+                      <button className="btn btn-ghost" onClick={() => setModal(null)}>Review it myself</button>
+                    </div>
+                  </>
+                )}
+              </>
             )}
 
             {modal === "templates" && (

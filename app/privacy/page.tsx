@@ -21,7 +21,7 @@ export default function Page() {
           <div className="prose">
             <p><strong>Your resume stays with you.</strong> What you type in the resume builder is saved only in your own browser (local storage). We don&apos;t have an account system and we don&apos;t store your resume on our servers.</p>
             <h2>When you use AI features</h2>
-            <p>When you ask for an ATS score or an AI rewrite, the resume text (or PDF) and any job description you add are sent over an encrypted connection to our AI provider, Anthropic, only to produce your result. We don&apos;t keep a copy, and we don&apos;t use your resume to build profiles, train models or for advertising.</p>
+            <p>When you ask for an ATS score, an AI rewrite, a coaching session or a resume import, the resume text (or file) and any job description you add are sent over an encrypted connection to our AI provider, Anthropic, only to produce your result. We don&apos;t keep a copy, and we don&apos;t use your resume to build profiles, train models or for advertising.</p>
             <h2>Your photo</h2>
             <p>If you add a photo, it is resized in your browser and saved there with your resume. It is never uploaded to our servers.</p>
             <h2>Anonymous usage counts</h2>
