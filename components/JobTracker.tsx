@@ -160,6 +160,7 @@ export default function JobTracker() {
                       )}
                       <div className="jt-card-f">
                         <Link className="btn btn-xs btn-ghost" href={`/resume-builder?v=${v.id}`} onClick={() => track("tracker_open_resume")}>Open resume <Arrow /></Link>
+                        {(j.status === "applied" || j.status === "interview") && <Link className="btn btn-xs btn-ghost" href={`/interview-prep?v=${v.id}`} onClick={() => track("tracker_interview_prep")}>Interview prep</Link>}
                         <button className="icon-btn" aria-label={`Delete ${versionName(v)}`} onClick={() => del(v)}><Trash /></button>
                       </div>
                     </article>
