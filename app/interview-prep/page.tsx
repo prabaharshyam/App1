@@ -5,9 +5,9 @@ import { Faq, FinalCta, faqJsonLd, type QA } from "@/components/Sections";
 import "../builder.css";
 
 export const metadata: Metadata = {
-  title: "Free Interview Preparation: Likely Questions & Answers for Your Job",
+  title: "Free Interview Prep: Likely Questions & Sample Answers",
   description:
-    "Paste the job description and get the interview questions you're most likely to be asked, why they ask them, and sample answers built from your own resume. Free, no sign-up.",
+    "Paste the job description and get the interview questions you're likely to be asked, why they ask them, and sample answers from your own resume. Free.",
   alternates: { canonical: "/interview-prep" },
   keywords: ["interview preparation", "interview questions and answers", "how to prepare for interview", "hr interview questions", "tell me about yourself answer"],
 };

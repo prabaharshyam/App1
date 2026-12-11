@@ -5,7 +5,7 @@ import { Faq, FinalCta, faqJsonLd, type QA } from "@/components/Sections";
 import "../builder.css";
 
 export const metadata: Metadata = {
-  title: "Free Job Application Tracker with a Resume for Every Job",
+  title: "Free Job Application Tracker with a Resume per Job",
   description:
     "Track every job you apply to, from applied to interview to offer, with a tailored resume version and ATS match score for each one. Free, no sign-up.",
   alternates: { canonical: "/job-tracker" },

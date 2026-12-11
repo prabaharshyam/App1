@@ -55,7 +55,8 @@ const Ico = ({ k }: { k: IconKind }) => (
 /** Side-column layouts: where the header and contact details go. */
 const FULL_HEAD: Layout[] = ["duo", "strip"];
 
-export default function ResumePreview({ resume: r, template, watermark = false, style: custom }: { resume: Resume; template: TemplateId; watermark?: boolean; style?: ResumeStyle }) {
+/** `nameAs="h1"` only for the real document (PDF export); previews use a div so pages keep one h1. */
+export default function ResumePreview({ resume: r, template, watermark = false, style: custom, nameAs: NameTag = "div" }: { resume: Resume; template: TemplateId; watermark?: boolean; style?: ResumeStyle; nameAs?: "h1" | "div" }) {
   const def = getTemplate(template);
   const font = custom?.font ?? def.font;
   const accent = custom?.accent ?? def.accent;
@@ -151,7 +152,7 @@ export default function ResumePreview({ resume: r, template, watermark = false, 
   const photo = def.photo && r.photo ? <img className="r-photo" src={r.photo} alt="" /> : null;
   const noPhoto = def.photo && !r.photo ? " no-photo" : "";
 
-  const name = <h1 className="r-name">{r.name || <span className="r-empty">Your Name</span>}</h1>;
+  const name = <NameTag className="r-name">{r.name || <span className="r-empty">Your Name</span>}</NameTag>;
   const title = r.title && <p className="r-title">{r.title}</p>;
   const contactLine = contact.length > 0 && (
     <p className="r-contact">{contact.map((c, i) => <span key={i}><Ico k={kindOf(c)} />{c}</span>)}</p>

@@ -73,7 +73,7 @@
 
 /* Base elements */
 .resume .r-head { margin-bottom: 18px; }
-.resume .r-name { font-family: var(--r-head); font-size: 30px; font-weight: var(--r-dw); letter-spacing: -0.015em; line-height: 1.08; }
+.resume .r-name { margin: 0; text-wrap: balance; font-family: var(--r-head); font-size: 30px; font-weight: var(--r-dw); letter-spacing: -0.015em; line-height: 1.08; }
 .resume .r-title { font-size: 14.5px; color: var(--r-accent); font-weight: 600; margin-top: 5px; }
 .resume .r-contact { margin-top: 8px; color: var(--r-muted); font-size: 11.8px; display: flex; flex-wrap: wrap; gap: 3px 14px; }
 .resume .r-sec { margin-top: 17px; }
