@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import AtsReport from "./AtsReport";
+import ScorePanel, { type Check, type ScoreTab } from "./ScorePanel";
 import { Arrow, Doc, Gauge, Spark, Upload } from "./Icons";
 import { atsLeftToday, recordAts } from "@/lib/usage";
 import { resumeToText, type Resume } from "@/lib/resume";
 import { FREE_ATS_PER_DAY } from "@/lib/site";
 import type { AtsResult } from "@/app/api/ats-score/route";
+import type { RecruiterRead } from "@/app/api/recruiter-read/route";
+import { track } from "@/lib/track";
 
 import { MAX_UPLOAD_BYTES, fileKind, resumeFilePayload } from "@/lib/fileText";
 
@@ -17,7 +19,11 @@ export default function AtsChecker() {
   const [jd, setJd] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [res, setRes] = useState<AtsResult | null>(null);
+  const idle = { data: null, busy: false, err: "" };
+  const [ats, setAts] = useState<Check<AtsResult>>(idle);
+  const [rr, setRr] = useState<Check<RecruiterRead>>(idle);
+  const [tab, setTab] = useState<ScoreTab>("ats");
+  const [started, setStarted] = useState(false);
   const [left, setLeft] = useState<number>(FREE_ATS_PER_DAY);
   const [hasBuilt, setHasBuilt] = useState(false);
   const out = useRef<HTMLDivElement>(null);
@@ -50,21 +56,33 @@ export default function AtsChecker() {
     if (atsLeftToday() <= 0) { setErr(`You've used today's ${FREE_ATS_PER_DAY} free checks. They reset tomorrow, or get unlimited checks with any pack.`); return; }
     if (mode === "upload" && !file) { setErr("Upload your resume first."); return; }
     if (mode === "paste" && text.trim().length < 150) { setErr("Paste your full resume text (it looks too short)."); return; }
-    setBusy(true); setRes(null);
+    setBusy(true);
+    let body: Record<string, string>;
     try {
-      let body: Record<string, string> = { resumeText: text, jobDescription: jd };
+      body = { resumeText: text, jobDescription: jd };
       if (mode === "upload" && file) {
         const p = await resumeFilePayload(file);
         body = "pdfBase64" in p ? { resumePdfBase64: p.pdfBase64, jobDescription: jd } : { resumeText: p.text, jobDescription: jd };
       }
-      const r = await fetch("/api/ats-score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      const data = await r.json();
-      if (!r.ok) throw new Error(data.error || "Something went wrong.");
-      recordAts();
-      setLeft(atsLeftToday());
-      setRes(data);
-      setTimeout(() => out.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-    } catch (e2) { setErr((e2 as Error).message); } finally { setBusy(false); }
+    } catch (e2) { setErr((e2 as Error).message); setBusy(false); return; }
+
+    // Both scores at once: software (ATS) and a human recruiter's 6-second skim.
+    setStarted(true); setTab("ats");
+    setAts({ data: null, busy: true, err: "" });
+    setRr({ data: null, busy: true, err: "" });
+    setTimeout(() => out.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    const call = async <T,>(url: string, set: (c: Check<T>) => void) => {
+      try {
+        const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || "Something went wrong.");
+        set({ data, busy: false, err: "" });
+        return true;
+      } catch (e2) { set({ data: null, busy: false, err: (e2 as Error).message }); return false; }
+    };
+    const [okA, okB] = await Promise.all([call<AtsResult>("/api/ats-score", setAts), call<RecruiterRead>("/api/recruiter-read", setRr)]);
+    if (okA || okB) { recordAts(); setLeft(atsLeftToday()); track("score_check", { ats: okA, recruiter: okB, has_jd: !!jd, page: "checker" }); }
+    setBusy(false);
   };
 
   return (
@@ -93,7 +111,7 @@ export default function AtsChecker() {
         </div>
         <div className="ats-submit">
           <button className="btn btn-accent btn-lg" disabled={busy}>
-            {busy ? <><span className="spinner" /> Scoring your resume…</> : <><Gauge /> Check my ATS score</>}
+            {busy ? <><span className="spinner" /> Checking your resume…</> : <><Gauge /> Check my ATS score</>}
           </button>
           <span className="hint">{Number.isFinite(left) ? `${left} of ${FREE_ATS_PER_DAY} free checks left today` : "Unlimited checks"} · Free, no sign-up</span>
         </div>
@@ -101,15 +119,14 @@ export default function AtsChecker() {
       </form>
 
       <div ref={out}>
-        {busy && <div className="loading"><span className="spinner" /> <span>Reading your resume like an ATS would…</span><span className="hint">This usually takes 15–30 seconds.</span></div>}
-        {res && (
+        {started && (
           <div className="ats-result">
-            <AtsReport r={res} />
-            <div className="ats-next">
+            <ScorePanel ats={ats} rr={rr} tab={tab} setTab={(t) => { setTab(t); track("score_tab", { tab: t, page: "checker" }); }} />
+            {!busy && (ats.data || rr.data) && <div className="ats-next">
               <Spark />
-              <div><strong>Fix these in minutes.</strong><p>Open the free builder, then let AI rewrite your resume for this exact job. Your first rewrite is free.</p></div>
+              <div><strong>Fix these in minutes.</strong><p>Import this resume into the free builder. Spotlight Coach brings your best work forward, and AI tailors it to this exact job.</p></div>
               <Link href="/resume-builder" className="btn btn-glow">Improve my resume <Arrow /></Link>
-            </div>
+            </div>}
           </div>
         )}
       </div>

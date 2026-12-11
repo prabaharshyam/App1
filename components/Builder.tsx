@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import ResumePreview, { type ResumeStyle } from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
-import AtsReport from "./AtsReport";
 import { Arrow, Camera, Chat, Check, Close, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
 import TemplateBrowser from "./TemplateBrowser";
 import SpotlightCoach from "./SpotlightCoach";
@@ -19,6 +18,8 @@ import { atsLeftToday, hasPremium, rewritesLeft, recordAts, recordRewrite } from
 import type { AtsResult } from "@/app/api/ats-score/route";
 import type { RewriteResult } from "@/app/api/rewrite/route";
 import type { ImportedResume } from "@/app/api/import/route";
+import type { RecruiterRead } from "@/app/api/recruiter-read/route";
+import ScorePanel, { type ScoreTab } from "./ScorePanel";
 
 const KEY = "cvt_resume_v1";
 const KEY_T = "cvt_template_v1";
@@ -53,6 +54,10 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
   const [ats, setAts] = useState<AtsResult | null>(null);
   const [atsBusy, setAtsBusy] = useState(false);
   const [atsErr, setAtsErr] = useState("");
+  const [rr, setRr] = useState<RecruiterRead | null>(null);
+  const [rrBusy, setRrBusy] = useState(false);
+  const [rrErr, setRrErr] = useState("");
+  const [scoreTab, setScoreTab] = useState<ScoreTab>("ats");
 
   const [rw, setRw] = useState<RewriteResult | null>(null);
   const [rwBusy, setRwBusy] = useState(false);
@@ -240,17 +245,29 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
     setModal(null);
   };
 
-  const runAts = useCallback(async () => {
+  /** One check = both scores, run side by side: ATS (software) and recruiter read (human skim). */
+  const runAts = useCallback(async (tab: ScoreTab = "ats") => {
     if (atsLeftToday() <= 0) { setModal("limit-ats"); return; }
-    setModal("ats"); setAts(null); setAtsErr(""); setAtsBusy(true);
-    try {
-      const res = await fetch("/api/ats-score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resumeText: resumeToText(r), jobDescription: jd }) });
+    setModal("ats"); setScoreTab(tab);
+    setAts(null); setAtsErr(""); setAtsBusy(true);
+    setRr(null); setRrErr(""); setRrBusy(true);
+    const body = JSON.stringify({ resumeText: resumeToText(r), jobDescription: jd });
+    const call = async (url: string) => {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      recordAts();
-      setAts(data);
-      updateVersion(activeId(), { score: data.score });
-    } catch (e) { setAtsErr((e as Error).message); } finally { setAtsBusy(false); }
+      return data;
+    };
+    const a = call("/api/ats-score")
+      .then((d: AtsResult) => { setAts(d); updateVersion(activeId(), { score: d.score }); return true; })
+      .catch((e) => { setAtsErr((e as Error).message); return false; })
+      .finally(() => setAtsBusy(false));
+    const b = call("/api/recruiter-read")
+      .then((d: RecruiterRead) => { setRr(d); return true; })
+      .catch((e) => { setRrErr((e as Error).message); return false; })
+      .finally(() => setRrBusy(false));
+    const [okA, okB] = await Promise.all([a, b]);
+    if (okA || okB) { recordAts(); track("score_check", { ats: okA, recruiter: okB, has_jd: !!jd }); }
   }, [r, jd]);
 
   const runRewrite = useCallback(async () => {
@@ -310,7 +327,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
         </div>
         <div className="b-actions">
           <button className="btn btn-accent btn-sm" onClick={() => openCoach("app_bar")}><Chat /> <span className="hide-sm">Spotlight Coach</span></button>
-          <button className="btn btn-ghost btn-sm" onClick={runAts}><Gauge /> <span className="hide-sm">ATS score</span></button>
+          <button className="btn btn-ghost btn-sm" onClick={() => runAts()}><Gauge /> <span className="hide-sm">ATS score</span></button>
           <button className="btn btn-ghost btn-sm ai-btn" onClick={runRewrite}><Spark /> <span className="hide-sm">AI rewrite</span></button>
           <button className="btn btn-ink btn-sm" onClick={download}>{locked ? <Lock /> : <Download />} <span className="hide-xs">Download PDF</span></button>
         </div>
@@ -516,7 +533,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
       {/* ---- modals ---- */}
       {modal && (
-        <div className="modal-bg" onClick={() => !atsBusy && !rwBusy && !impBusy && modal !== "coach" && setModal(null)}>
+        <div className="modal-bg" onClick={() => !atsBusy && !rrBusy && !rwBusy && !impBusy && modal !== "coach" && setModal(null)}>
           <div className={`modal${modal === "templates" ? " modal-wide" : ""}`} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <button className="modal-x icon-btn" aria-label="Close" onClick={closeModal}><Close /></button>
 
@@ -571,7 +588,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
                     <p className="hint" style={{ marginTop: 12 }}>We copied your words exactly. Give it a quick look: files sometimes mix up dates or split a line in two.</p>
                     <div className="modal-foot">
                       <button className="btn btn-accent" onClick={() => openCoach("import_done")}><Chat /> Improve it with Spotlight Coach</button>
-                      <button className="btn btn-ghost" onClick={runAts}><Gauge /> Check ATS score</button>
+                      <button className="btn btn-ghost" onClick={() => runAts()}><Gauge /> Check ATS score</button>
                       <button className="btn btn-ghost" onClick={() => setModal(null)}>Review it myself</button>
                     </div>
                   </>
@@ -603,7 +620,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
                 <h2 className="modal-t">Now tailor it for <em className="em-accent">{vForm.company}</em></h2>
                 <p className="modal-sub">You&apos;re editing the new version. Your other versions stay as they were.{vForm.jd.trim() ? " Check how well you match this job, then close the gaps." : " Add the job description in “Tailor to a job” for a sharper match."}</p>
                 <div className="modal-foot">
-                  {vForm.jd.trim() && <button className="btn btn-accent" onClick={runAts}><Gauge /> Check my match score</button>}
+                  {vForm.jd.trim() && <button className="btn btn-accent" onClick={() => runAts()}><Gauge /> Check my match score</button>}
                   <button className={`btn ${vForm.jd.trim() ? "btn-ghost" : "btn-accent"}`} onClick={() => openCoach("version_created")}><Chat /> Tailor with Spotlight Coach</button>
                   <button className="btn btn-ghost" onClick={() => setModal(null)}>Edit it myself</button>
                 </div>
@@ -635,12 +652,10 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
 
             {modal === "ats" && (
               <>
-                <h2 className="modal-t">{jd ? "Your match for this job" : "Your resume's ATS readiness"}</h2>
+                <h2 className="modal-t">{jd ? "Your match for this job" : "How your resume reads"}</h2>
                 {!jd && <p className="hint" style={{ marginTop: 6 }}>Tip: paste a job description in &ldquo;Tailor to a job&rdquo; for a sharper, job-specific score.</p>}
-                {atsBusy && <Loading text="Reading your resume like an ATS would…" />}
-                {atsErr && <p className="notice err" style={{ marginTop: 18 }}>{atsErr}</p>}
-                {ats && <AtsReport r={ats} />}
-                {ats && <div className="modal-foot"><button className="btn btn-accent" onClick={() => openCoach("ats_report")}><Chat /> Improve it with Spotlight Coach</button><button className="btn btn-ghost" onClick={runRewrite}><Spark /> Quick AI rewrite</button><button className="btn btn-ghost" onClick={() => setModal(null)}>Back to editing</button></div>}
+                <ScorePanel ats={{ data: ats, busy: atsBusy, err: atsErr }} rr={{ data: rr, busy: rrBusy, err: rrErr }} tab={scoreTab} setTab={(t) => { setScoreTab(t); track("score_tab", { tab: t }); }} />
+                {(ats || rr) && !atsBusy && !rrBusy && <div className="modal-foot"><button className="btn btn-accent" onClick={() => openCoach("ats_report")}><Chat /> Improve it with Spotlight Coach</button><button className="btn btn-ghost" onClick={runRewrite}><Spark /> Quick AI rewrite</button><button className="btn btn-ghost" onClick={() => setModal(null)}>Back to editing</button></div>}
               </>
             )}
 
