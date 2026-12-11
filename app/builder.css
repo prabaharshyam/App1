@@ -363,3 +363,29 @@
 .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .pf-chips span { padding: 6px 12px; border-radius: 99px; background: var(--accent-wash); color: var(--accent-deep); font-size: 13.5px; font-weight: 600; }
 @media (max-width: 520px) { .pf-field { padding: 14px; } }
+
+/* ---------- Resume examples ---------- */
+.ex-thumb { aspect-ratio: 794 / 1000; }
+.ex-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.ex-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.ex-doc { position: sticky; top: 96px; display: grid; gap: 10px; }
+.ex-doc .resume-scaler { aspect-ratio: 794 / 1123; height: auto; }
+.ex-doc > div:first-child { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md), 0 0 0 1px rgba(11,18,32,.07); background: #fff; }
+.ex-guide { display: grid; gap: 18px; }
+.ex-block { display: grid; gap: 12px; padding: 22px 24px; border-radius: 20px; background: var(--card); border: 1px solid var(--rule); }
+.ex-block h2 { font-size: 22px; letter-spacing: -.02em; }
+.ex-block > p { color: var(--muted); font-size: 15px; }
+.ex-block blockquote { margin: 0; padding: 14px 16px; border-left: 3px solid var(--accent); background: var(--paper-2); border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.6; }
+.ex-ba { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); }
+.ex-ba p { display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; }
+.ex-ba svg { width: 16px; height: 16px; flex: none; margin-top: 3px; }
+.ex-ba .weak { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(180,35,24,.45); }
+.ex-ba .weak svg { color: #b42318; }
+.ex-ba .strong svg { color: var(--accent); }
+.ex-next { display: grid; gap: 6px; justify-items: start; padding: 22px 24px; border-radius: 20px; background: var(--night); color: var(--night-type); }
+.ex-next p { color: var(--night-muted); font-size: 14.5px; margin-bottom: 8px; }
+.ex-more { display: flex; flex-wrap: wrap; gap: 10px; }
+.ex-more a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; border: 1px solid var(--rule); background: var(--card); font-weight: 600; font-size: 14.5px; }
+.ex-more a svg { width: 15px; height: 15px; }
+.ex-more a:hover { border-color: var(--accent); color: var(--accent-deep); }
+@media (max-width: 900px) { .ex-layout { grid-template-columns: minmax(0, 1fr); } .ex-doc { position: static; } }
