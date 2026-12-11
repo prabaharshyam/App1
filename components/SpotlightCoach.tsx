@@ -238,7 +238,7 @@ export default function SpotlightCoach({ resume, jd, setJd, apply, onLimit, onCh
         ) : (
           <p className="coach-lead">Nothing was added this time, and that&apos;s fine. Your resume only says what you&apos;ve really done. Try again with a different job description, or come back when you think of a story.</p>
         )}
-        {added.length > 0 && <p className="hint" style={{ marginTop: 12 }}>Saved to your Career Vault in this browser, so next time I can suggest them for other jobs.</p>}
+        {added.length > 0 && <p className="hint" style={{ marginTop: 12 }}>Saved to your Career Vault in this browser, so next time I can suggest {added.length === 1 ? "it" : "them"} for other jobs.</p>}
         <div className="modal-foot">
           {added.length > 0 && <button className="btn btn-accent" onClick={onCheckScore}>Check my new match score <Arrow /></button>}
           <button className="btn btn-ghost" onClick={onClose}>Back to my resume</button>
