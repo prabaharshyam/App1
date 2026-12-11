@@ -27,6 +27,9 @@ const body = localFont({
   display: "swap",
 });
 
+// Brand wordmark only (the "CV Tweak" name next to the logo).
+const brand = localFont({ src: [{ path: "./fonts/zodiak-700.woff2", weight: "700" }], variable: "--font-brand", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Free Resume Builder & ATS Score Checker | CV Tweak", template: "%s | CV Tweak" },
@@ -50,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     logo: `${SITE_URL}/icon.svg`,
   };
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable} ${brand.variable}`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </head>

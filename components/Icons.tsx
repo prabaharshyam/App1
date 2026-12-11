@@ -1,15 +1,17 @@
 type P = { className?: string };
 const s = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
-/** CV Tweak mark: two stacked resume sheets, the front one ticked. */
-/* CV Tweak mark: "cv" where the v is also a tick (your CV, approved). */
+/** CV Tweak mark: a resume page with three faders being tuned, the top one rising into a gold shortlist ribbon. */
 export const Logo = (p: P) => (
-  <svg viewBox="0 0 32 32" aria-hidden="true" {...p}>
-    <rect width="32" height="32" rx="8.5" fill="#2348e0" />
-    <g transform="translate(-0.2 0.9)" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15.1 12.2A5.9 5.9 0 1 0 15.1 21.8" />
-      <path d="M17.4 15.6 20.4 22.6 26.6 7.8" />
-    </g>
+  <svg viewBox="11 5 42 54" aria-hidden="true" {...p}>
+    <defs>
+      <mask id="cvt-faders" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+        <rect width="64" height="64" fill="#fff" />
+        <rect x="20.3" y="22" width="3.4" height="29" rx="1.7" fill="#000" /><rect x="17" y="40.5" width="10" height="7" rx="3.5" fill="#000" /><rect x="30.3" y="22" width="3.4" height="29" rx="1.7" fill="#000" /><rect x="27" y="33.5" width="10" height="7" rx="3.5" fill="#000" /><rect x="40.3" y="22" width="3.4" height="29" rx="1.7" fill="#000" /><rect x="37" y="26.5" width="10" height="7" rx="3.5" fill="#000" />
+      </mask>
+    </defs>
+    <rect x="12" y="6" width="40" height="52" rx="4" fill="#2B1A3F" mask="url(#cvt-faders)" />
+    <path d="M37.5 6h9v14l-4.5-3.6-4.5 3.6z" fill="#D4AE5E"/>
   </svg>
 );
 export const Arrow = (p: P) => (<svg viewBox="0 0 24 24" {...s} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);

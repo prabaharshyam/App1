@@ -37,3 +37,10 @@ On every **significant** update or change:
 
 Routine work (reading, searching, analysis, trivial fixes) does not trigger
 these steps. When unsure whether a change is significant, ask.
+
+## Handover document
+
+- **Read `HANDOVER.md` first** in every new chat or account. It holds where the
+  product stands, how to ship, and the founder's decisions.
+- **Update `HANDOVER.md` in every PR** (Shipped, In progress, Next up, Open items),
+  so the work can always be picked up where it was left.
