@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CV Tweak — Your CV deserves to be seen</title>
+<script src="cuts.js"></script>
+<style>
+@font-face{font-family:Cabinet;src:url(assets/fonts/cabinet-grotesk-800.woff2);font-weight:800}
+@font-face{font-family:Cabinet;src:url(assets/fonts/cabinet-grotesk-700.woff2);font-weight:700}
+@font-face{font-family:Cabinet;src:url(assets/fonts/cabinet-grotesk-500.woff2);font-weight:500}
+@font-face{font-family:General;src:url(assets/fonts/general-sans-400.woff2);font-weight:400}
+@font-face{font-family:General;src:url(assets/fonts/general-sans-500.woff2);font-weight:500}
+@font-face{font-family:General;src:url(assets/fonts/general-sans-600.woff2);font-weight:600}
+@font-face{font-family:General;src:url(assets/fonts/general-sans-700.woff2);font-weight:700}
+@font-face{font-family:Zodiak;src:url(assets/fonts/zodiak-700.woff2);font-weight:700}
+:root{--night0:#08050c;--night:#120b1a;--aub:#2b1a3f;--aub2:#3b2656;--gold:#d4ae5e;--gold2:#f0d595;--ivory:#f5efe4;--muted:#b8adc4;--bad:#e0675c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:var(--night0);font-family:General,sans-serif;color:var(--ivory);-webkit-font-smoothing:antialiased}
+.L{position:absolute;inset:0;overflow:hidden;display:none}
+.abs{position:absolute}
+.cen{position:absolute;left:50%;top:50%}
+img{display:block}
+.super{position:absolute;font-family:Cabinet;font-weight:800;letter-spacing:-.01em;line-height:1.0;text-transform:uppercase;color:var(--ivory)}
+.super .w{display:inline-block;will-change:transform,opacity,filter;white-space:pre}
+.super .g{color:var(--gold)}
+.cap{position:absolute;font-family:General;font-weight:500;color:rgba(245,239,228,.55);letter-spacing:.02em}
+.label{font-family:General;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.win{position:absolute;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 60px 140px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07)}
+.win .bar{height:44px;background:#f3f1f5;display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid #e6e2ea}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#d9d4de;display:block}
+.win .url{margin-left:22px;flex:1;max-width:520px;height:26px;border-radius:8px;background:#fff;border:1px solid #e6e2ea;font:500 14px General;color:#59506a;display:flex;align-items:center;padding:0 12px;gap:8px}
+.card{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 70px 160px -40px rgba(0,0,0,.9),0 0 0 1px rgba(212,174,94,.22)}
+.phone{position:absolute;border-radius:64px;background:#0d0a12;padding:16px;box-shadow:0 80px 160px -40px rgba(0,0,0,.95),0 0 0 2px #2a2233,inset 0 0 0 2px #000}
+.phone .scr{border-radius:50px;overflow:hidden;position:relative;background:#fff;width:100%;height:100%}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font:600 22px General;padding:10px 20px;white-space:nowrap}
+.portal{position:absolute;background:#fbfafc;color:#16121c;font-family:General;overflow:hidden}
+.portal .hd{display:flex;align-items:center;justify-content:space-between;padding:34px 44px 26px;border-bottom:1px solid #ebe7ef}
+.portal h4{font:700 34px Cabinet;letter-spacing:-.02em}
+.portal .av{width:46px;height:46px;border-radius:50%;background:#e9e4f0;display:flex;align-items:center;justify-content:center;font:600 17px General;color:#3b2656}
+.portal .row{display:grid;grid-template-columns:1.35fr 1.2fr .7fr .95fr;align-items:center;padding:0 44px;height:92px;border-bottom:1px solid #f0edf3;font-size:21px}
+.portal .row .r{font-weight:600}
+.portal .row .c,.portal .row .d{color:#6b6378}
+.pill{justify-self:start;border-radius:999px;padding:7px 16px;font:600 17px General;white-space:nowrap}
+.p-rev{background:#eef0fb;color:#3a4aa8}.p-no{background:#fdeceb;color:#b3362b}.p-wait{background:#f1eff4;color:#6b6378}.p-ok{background:#e7f6ee;color:#11875a}
+.toast{position:absolute;width:560px;background:rgba(255,255,255,.97);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05);padding:20px 24px;color:#16121c;display:flex;gap:16px}
+.toast .ic{width:44px;height:44px;border-radius:12px;background:#2b1a3f;flex:none;display:flex;align-items:center;justify-content:center}
+.toast b{font:600 19px General;display:block}.toast span{font:400 17px General;color:#5b5368;display:block;margin-top:4px;line-height:1.35}
+.listing{position:absolute;width:100%;height:150px;border-radius:18px;background:#fff;color:#16121c;padding:26px 30px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.listing b{font:700 28px Cabinet;letter-spacing:-.01em;display:block}.listing span{font:500 19px General;color:#6b6378;display:block;margin-top:8px}
+.listing em{position:absolute;right:30px;top:28px;font:600 16px General;font-style:normal;color:#6b6378;background:#f1eff4;border-radius:999px;padding:6px 14px}
+.ghost{position:absolute;font:500 13px General;color:#11875a;white-space:nowrap}
+.cursor{position:absolute;width:34px;height:34px;pointer-events:none}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.16;pointer-events:none}
+#vig{position:absolute;inset:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+#fadeblack{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.legal{position:absolute;font:500 15px General;color:rgba(245,239,228,.42);letter-spacing:.02em;white-space:nowrap}
+.btnS{display:inline-flex;align-items:center;gap:14px;border-radius:999px;background:linear-gradient(180deg,#e2c27a,#c99d45);color:#1c1029;font:700 30px General;letter-spacing:.06em;padding:24px 46px;box-shadow:0 20px 50px -14px rgba(212,174,94,.55),inset 0 1px 0 rgba(255,255,255,.5);position:relative;overflow:hidden;white-space:nowrap}
+</style></head>
+<body><div id="stage"></div>
+<script>
+/* ================= core ================= */
+const Q = new URLSearchParams(location.search);
+const V = Q.get('o') === 'v';
+const CUT = CUTS[Q.get('cut') || 'hero60'];
+const W = V ? 1080 : 1920, H = V ? 1920 : 1080;
+const stage = document.getElementById('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eo = t => 1 - Math.pow(1 - clamp(t), 3);
+const eo5 = t => 1 - Math.pow(1 - clamp(t), 5);
+const eio = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const eexp = t => { t = clamp(t); return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); };
+const eback = t => { t = clamp(t); const s = 1.4; return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2); };
+const prog = (t, a, b, e = eio) => b <= a ? (t >= b ? 1 : 0) : e((t - a) / (b - a));
+const env = (t, a, b, fi = .3, fo = .3) => (t < a || t > b) ? 0 : Math.min(fi > 0 ? clamp((t - a) / fi) : 1, fo > 0 ? clamp((b - t) / fo) : 1);
+const L = (l, v) => V ? v : l;
+function el(tag, cls, parent, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; (parent || stage).appendChild(e); return e; }
+function S(e, o) { for (const k in o) e.style[k] = o[k]; return e; }
+function img(src, parent, cls) { const i = el('img', cls || 'abs', parent); i.src = src; return i; }
+const R = (name) => RECTS[name];
+const ui = (n) => 'ui/' + n + '.png';
+const LOGO = (page = '#F5EFE4', cut = '#120b1a', id = 'm' + Math.random().toString(36).slice(2)) => `<svg viewBox="11 5 42 54" width="100%" height="100%"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/><rect x="20.3" y="22" width="3.4" height="29" rx="1.7" fill="#000"/><rect x="17" y="40.5" width="10" height="7" rx="3.5" fill="#000"/><rect x="30.3" y="22" width="3.4" height="29" rx="1.7" fill="#000"/><rect x="27" y="33.5" width="10" height="7" rx="3.5" fill="#000"/><rect x="40.3" y="22" width="3.4" height="29" rx="1.7" fill="#000"/><rect x="37" y="26.5" width="10" height="7" rx="3.5" fill="#000"/></mask></defs><rect x="12" y="6" width="40" height="52" rx="4" fill="${page}" mask="url(#${id})"/><path d="M37.5 6h9v14l-4.5-3.6-4.5 3.6z" fill="#D4AE5E"/></svg>`;
+/* An animatable logo: page, three faders (each = track + knob), ribbon. Built from the official mark's geometry. */
+function animLogo(parent, size) {
+  const box = el('div', 'abs', parent); S(box, { width: size + 'px', height: size * 54 / 42 + 'px' });
+  const k = size / 42;
+  const page = el('div', 'abs', box); S(page, { left: '1px', top: '1px', width: 40 * k + 'px', height: 52 * k + 'px', borderRadius: 4 * k + 'px', background: '#F5EFE4' });
+  const faders = [[9.3, 35.5], [19.3, 28.5], [29.3, 21.5]].map(([x, ky]) => {
+    const tr = el('div', 'abs', box); S(tr, { left: x * k + 'px', top: 17 * k + 'px', width: 3.4 * k + 'px', height: 29 * k + 'px', borderRadius: 1.7 * k + 'px', background: '#120b1a' });
+    const kn = el('div', 'abs', box); S(kn, { left: (x - 3.3) * k + 'px', width: 10 * k + 'px', height: 7 * k + 'px', borderRadius: 3.5 * k + 'px', background: '#120b1a' });
+    return { tr, kn, ky };
+  });
+  const rib = el('div', 'abs', box, `<svg viewBox="37.5 6 9 14" width="100%" height="100%"><path d="M37.5 6h9v14l-4.5-3.6-4.5 3.6z" fill="#D4AE5E"/></svg>`);
+  S(rib, { left: 26.5 * k + 'px', top: 1 * k + 'px', width: 9 * k + 'px', height: 14 * k + 'px', transformOrigin: '50% 0' });
+  return { box, page, faders, rib, k,
+    set(p) { // p: 0..1 build progress
+      S(page, { opacity: clamp(p / .2), transform: `scale(${lerp(.86, 1, eo(p / .25))})` });
+      faders.forEach((f, i) => { const q = prog(p, .18 + i * .12, .5 + i * .12, eback); S(f.tr, { opacity: clamp((p - .12 - i * .1) / .1), transform: `scaleY(${lerp(.2, 1, eo((p - .12 - i * .1) / .2))})` }); S(f.kn, { top: lerp(44, f.ky, q) * k + 'px', opacity: clamp((p - .16 - i * .12) / .08) }); });
+      const rq = prog(p, .7, .92, eback); S(rib, { opacity: clamp((p - .68) / .06), transform: `scaleY(${lerp(.1, 1, rq)})` });
+    } };
+}
+/* Headline super: words rise out of a blur. lines = ["QUALIFIED.", "BUT *OVERLOOKED?*"] (*gold*) */
+function makeSuper(parent, lines, o) {
+  const d = el('div', 'super', parent); S(d, { fontSize: o.size + 'px', left: (o.x ?? 0) + 'px', top: (o.y ?? 0) + 'px', width: (o.w || W) + 'px', textAlign: o.align || 'left', lineHeight: o.lh || 1.0 });
+  const words = [];
+  lines.forEach((ln, li) => {
+    const row = el('div', '', d); if (o.lineDelay) row.dataset.ld = li;
+    ln.split(' ').forEach((w, wi) => { const g = /^\*.*\*$/.test(w) || o.gold?.includes(li); const s = el('span', 'w' + (g ? ' g' : ''), row, w.replace(/\*/g, '')); words.push({ s, li }); if (wi < ln.split(' ').length - 1) row.appendChild(document.createTextNode(' ')); });
+  });
+  return { d, words, o };
+}
+function updSuper(sp, t, tIn, tOut, opt = {}) {
+  const st = opt.stagger ?? .07, ld = opt.lineGap ?? 0, dur = opt.dur ?? .55;
+  let i = 0, any = false;
+  sp.words.forEach((w) => {
+    const a = tIn + i * st + w.li * ld; i++;
+    const p = clamp((t - a) / dur); const pe = eo5(p);
+    const out = tOut != null ? clamp((t - tOut) / .35) : 0;
+    const op = pe * (1 - out); if (op > 0) any = true;
+    S(w.s, { opacity: op, transform: `translateY(${(1 - pe) * 0.42 + out * -0.12}em)`, filter: `blur(${(1 - pe) * 14 + out * 8}px)` });
+  });
+  sp.d.style.display = any ? 'block' : 'none';
+}
+function cap(parent, text, x, y, size, align) { const c = el('div', 'cap', parent, text); S(c, { left: x + 'px', top: y + 'px', fontSize: size + 'px', width: (align ? W - 2 * x : 'auto') + (align ? 'px' : ''), textAlign: align || 'left', whiteSpace: 'nowrap' }); return c; }
+function bgGrad(parent, css) { const b = el('div', 'abs', parent); S(b, { inset: '0', background: css }); return b; }
+function bokeh(parent, n, seed, colors) { // soft out-of-focus practical lights
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const wrap = el('div', 'abs', parent); S(wrap, { inset: '-10%' });
+  const dots = [];
+  for (let i = 0; i < n; i++) { const d = el('div', 'abs', wrap); const r = 30 + rnd() * 140; const c = colors[Math.floor(rnd() * colors.length)];
+    S(d, { width: r + 'px', height: r + 'px', borderRadius: '50%', left: rnd() * 100 + '%', top: rnd() * 100 + '%', background: `radial-gradient(circle, ${c} 0%, ${c.replace(/[\d.]+\)$/, '0)')} 70%)`, filter: 'blur(6px)' }); dots.push({ d, ph: rnd() * 6.28, sp: .2 + rnd() * .4 }); }
+  return { wrap, dots, upd(t, drift = 12) { dots.forEach(o => S(o.d, { transform: `translate(${Math.sin(t * o.sp + o.ph) * drift}px, ${Math.cos(t * o.sp * .7 + o.ph) * drift}px)`, opacity: .55 + .45 * Math.sin(t * o.sp * 2 + o.ph) })); } };
+}
+function browserWin(parent, src, url, w, imgW, imgH) { // window with real screenshot
+  const win = el('div', 'win', parent); const bar = el('div', 'bar', win, `<i></i><i></i><i></i><div class="url"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#59506a" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>${url}</div>`);
+  const h = w * imgH / imgW; S(win, { width: w + 'px', height: (h + 44) + 'px' });
+  const body = el('div', 'abs', win); S(body, { left: '0', top: '44px', width: w + 'px', height: h + 'px', overflow: 'hidden' });
+  const ims = (Array.isArray(src) ? src : [src]).map(s => { const i = img(s, body); S(i, { left: 0, top: 0, width: w + 'px', height: h + 'px' }); return i; });
+  return { win, body, ims, h: h + 44 };
+}
+const CURSOR = `<svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+/* typing helper */
+const front = (root, ...els) => els.forEach(e => e && root.appendChild(e));
+const typed = (s, p) => s.slice(0, Math.round(s.length * clamp(p)));
+
+/* ================= post layers ================= */
+const scenesRoot = el('div', 'abs', stage); S(scenesRoot, { inset: '0' });
+const grain = el('canvas', '', stage); grain.id = 'grain'; grain.width = W / 2; grain.height = H / 2;
+const gctx = grain.getContext('2d'); const GR = [];
+for (let k = 0; k < 8; k++) { const id = gctx.createImageData(W / 2, H / 2); let s = 1234 + k * 999; for (let i = 0; i < id.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 128 + ((s / 2147483647) - .5) * 190; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } GR.push(id); }
+grain.style.width = W + 'px'; grain.style.height = H + 'px';
+const vig = el('div', '', stage); vig.id = 'vig';
+const flash = el('div', '', stage); flash.id = 'flash';
+const fadeb = el('div', '', stage); fadeb.id = 'fadeblack';
+const legal = el('div', 'legal', stage, ''); S(legal, V ? { left: '0', width: W + 'px', textAlign: 'center', bottom: '150px' } : { left: '64px', bottom: '34px' });
+
+/* ================= scenes =================
+   each: build(root) once -> returns upd(t, d, ctx) where t is scene-local seconds and d the scene duration */
+const SC = {};
+
+/* ---------- PORTAL (shared by hooks + transform) ---------- */
+const ROWS = [['Data Analyst', 'Kestrel Fintech', '12 Nov'], ['Business Analyst', 'Orbitly Retail', '08 Nov'], ['Data Analyst', 'Vantora Health', '02 Nov'], ['MIS Analyst', 'Northline Logistics', '28 Oct'], ['Junior Data Analyst', 'Tamarind Bank', '21 Oct'], ['Reporting Analyst', 'Sarangi Media', '17 Oct'], ['Data Associate', 'Pinecrest Labs', '11 Oct']];
+const STAT = ['p-no', 'p-no', 'p-wait', 'p-no', 'p-wait', 'p-no', 'p-wait'];
+const STXT = { 'p-no': 'Not selected', 'p-wait': 'No response', 'p-rev': 'In review', 'p-ok': 'Application sent' };
+function portal(parent, w, h, rows, title) {
+  const p = el('div', 'portal', parent); S(p, { width: w + 'px', height: h + 'px' });
+  el('div', 'hd', p, `<h4>${title || 'My applications'}</h4><div style="display:flex;gap:18px;align-items:center"><span style="font:500 19px General;color:#6b6378" class="clk">11:48 PM</span><div class="av">PS</div></div>`);
+  const head = el('div', 'row', p, V ? `<span>Role</span><span>Status</span>` : `<span>Role</span><span>Company</span><span>Applied</span><span>Status</span>`); S(head, { height: '58px', fontSize: '15px', color: '#8a8297', fontWeight: 600, letterSpacing: '.08em', textTransform: 'uppercase' });
+  if (V) head.style.gridTemplateColumns = '1.5fr 1fr';
+  const pills = rows.map((r, i) => {
+    const row = el('div', 'row', p, V ? `<span><span class="r">${r[0]}</span><br><span class="c" style="font-size:18px">${r[1]} · ${r[2]}</span></span>` : `<span class="r">${r[0]}</span><span class="c">${r[1]}</span><span class="d">${r[2]}</span>`);
+    if (V) S(row, { gridTemplateColumns: '1.5fr 1fr', height: '112px' });
+    const pill = el('span', 'pill ' + STAT[i % STAT.length], row, STXT[STAT[i % STAT.length]]); return { row, pill };
+  });
+  return { p, pills, clk: p.querySelector('.clk') };
+}
+function setPill(pl, cls) { pl.className = 'pill ' + cls; pl.textContent = STXT[cls]; }
+
+/* ---------- HOOK H: qualified but overlooked ---------- */
+SC.hookH = (root) => {
+  const bg = bgGrad(root, 'radial-gradient(120% 90% at 50% 45%, #1a1426 0%, #08050c 62%)');
+  const bk = bokeh(root, 14, 7, ['rgba(255,190,120,.35)', 'rgba(120,140,255,.22)', 'rgba(212,174,94,.3)']); S(bk.wrap, { filter: 'blur(18px)' });
+  const cam = el('div', 'abs', root); S(cam, { left: 0, top: 0, width: W + 'px', height: H + 'px', perspective: '2200px' });
+  const sw = L(1480, 980), sh = L(900, 1240);
+  const scr = el('div', 'abs', cam); S(scr, { left: (W - sw) / 2 + 'px', top: (H - sh) / 2 + 'px', width: sw + 'px', height: sh + 'px', borderRadius: '18px', overflow: 'hidden', boxShadow: '0 0 0 14px #0c0a10, 0 0 0 15px #2a2433, 0 80px 200px -20px rgba(110,130,255,.25)' });
+  const po = portal(scr, sw, sh, ROWS.slice(0, V ? 8 : 7));
+  setPill(po.pills[0].pill, 'p-rev');
+  const glare = el('div', 'abs', scr); S(glare, { inset: 0, background: 'linear-gradient(115deg, rgba(255,255,255,.0) 30%, rgba(255,255,255,.10) 45%, rgba(255,255,255,0) 60%)' });
+  const t1 = el('div', 'toast', scr, `<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5EFE4" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><b>Kestrel Fintech · Your application</b><span>Thank you for applying. We won't be moving forward at this time.</span></div>`);
+  const t2 = el('div', 'toast', scr, `<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5EFE4" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><b>Orbitly Retail · Application update</b><span>After careful review, we've decided not to proceed.</span></div>`);
+  [t1, t2].forEach(x => S(x, { right: '28px', width: L(560, 600) + 'px' }));
+  // file macro
+  const file = el('div', 'abs', root); S(file, { left: 0, top: 0, width: W + 'px', height: H + 'px', background: 'radial-gradient(80% 70% at 50% 50%, #1b1626 0%, #07050a 70%)' });
+  const fi = el('div', 'cen', file, `<svg width="220" height="270" viewBox="0 0 44 54"><path d="M4 1h26l13 13v35a4 4 0 01-4 4H4a4 4 0 01-4-4V5a4 4 0 014-4z" fill="#f4f2f6"/><path d="M30 1v10a3 3 0 003 3h10" fill="#d9d4df"/><rect x="6" y="36" width="20" height="9" rx="2" fill="#c4352b"/><text x="16" y="42.7" font-family="General" font-weight="700" font-size="5.6" text-anchor="middle" fill="#fff">PDF</text><rect x="8" y="12" width="16" height="2" rx="1" fill="#c9c3d1"/><rect x="8" y="17" width="26" height="1.6" rx=".8" fill="#dcd7e2"/><rect x="8" y="21" width="24" height="1.6" rx=".8" fill="#dcd7e2"/><rect x="8" y="25" width="26" height="1.6" rx=".8" fill="#dcd7e2"/><rect x="8" y="29" width="18" height="1.6" rx=".8" fill="#dcd7e2"/></svg><div style="margin-top:26px;font:500 30px General;color:#e9e4ef;text-align:center;white-space:nowrap">Priya_CV_final_v3.pdf</div>`);
+  S(fi, { width: '520px', marginLeft: '-260px', marginTop: '-210px', display: 'flex', flexDirection: 'column', alignItems: 'center' });
+  const cur = el('div', 'cursor', file, CURSOR);
+  const sup = makeSuper(root, ['Qualified.', 'But *overlooked?*'], V ? { size: 112, x: 0, y: 1450, w: W, align: 'center' } : { size: 128, x: 120, y: 690, w: 1500 });
+  const falloff = el('div', 'abs', root); S(falloff, { inset: 0, background: 'radial-gradient(70% 60% at 50% 45%, rgba(8,5,12,0) 30%, rgba(8,5,12,.75) 100%)' });
+  const shade = el('div', 'abs', root); S(shade, { inset: 0, background: V ? 'linear-gradient(0deg, rgba(8,5,12,.92) 0%, rgba(8,5,12,.0) 42%)' : 'linear-gradient(0deg, rgba(8,5,12,.9) 0%, rgba(8,5,12,0) 50%)' });
+  root.appendChild(sup.d);
+  return (t, d, cx) => {
+    const k = d / 5; // time scale for shorter cuts
+    const T = t / k;
+    bk.upd(t);
+    const flip = T >= .45;
+    setPill(po.pills[0].pill, flip ? 'p-no' : 'p-rev');
+    cx.flash(env(T, .45, .75, .02, .3) * .25);
+    // camera: tight macro on the pill -> slow pull back
+    const pb = prog(T, .9, 3.4, eio);
+    const pillX = L(sw * .78, sw * .68), pillY = L(58 + 34 + 92 * .5 + 92, 58 + 30 + 120);
+    const sc = lerp(L(2.6, 2.3), L(1.0, 1.0), pb);
+    const fx = lerp(pillX, sw / 2, pb), fy = lerp(pillY + 34, sh / 2, pb);
+    S(scr, { transform: `translate(${(sw / 2 - fx) * sc}px, ${(sh / 2 - fy) * sc}px) scale(${sc}) rotateY(${lerp(0, L(-9, -5), pb)}deg) rotateX(${lerp(0, 4, pb)}deg)`, filter: `brightness(${lerp(.82, .7, pb)}) contrast(1.05)` });
+    S(glare, { transform: `translateX(${lerp(-20, 20, T / 5)}%)` });
+    S(t1, { top: '24px', opacity: env(T, 1.55, 9, .25, 0), transform: `translateY(${(1 - eo5((T - 1.55) / .45)) * -140}px)` });
+    S(t2, { top: '24px', opacity: env(T, 2.35, 9, .25, 0), transform: `translateY(${(1 - eo5((T - 2.35) / .45)) * -140 + 150 * 0}px)` });
+    if (T > 2.35) S(t1, { transform: `translateY(${eo5((T - 2.35) / .45) * 132}px) scale(${1 - eo5((T - 2.35) / .45) * .04})` });
+    const showFile = T >= 3.45;
+    file.style.display = showFile ? 'block' : 'none';
+    cam.style.display = showFile ? 'none' : 'block'; bk.wrap.style.display = showFile ? 'none' : 'block';
+    if (showFile) {
+      const u = T - 3.45; S(fi, { transform: `scale(${1.05 + u * .05})` });
+      S(cur, { left: W / 2 + 140 - eo(u / .9) * 70 + 'px', top: H / 2 + 120 - eo(u / .9) * 50 + 'px' });
+    }
+    updSuper(sup, T, .85, null, { lineGap: .55 });
+    S(shade, { opacity: clamp((T - .7) / .4) });
+    po.clk.textContent = '11:48 PM';
+  };
+};
+
+/* ---------- HOOK A: applied to 50 jobs ---------- */
+SC.hookA = (root) => {
+  bgGrad(root, 'radial-gradient(120% 90% at 50% 40%, #1a1426 0%, #08050c 65%)');
+  const cam = el('div', 'abs', root); S(cam, { left: 0, top: 0, width: W + 'px', height: H + 'px', perspective: '2000px' });
+  const sw = L(1200, 940), sh = 2600;
+  const scr = el('div', 'abs', cam); S(scr, { left: (W - sw) / 2 + 'px', top: '0px', width: sw + 'px', height: sh + 'px', borderRadius: '18px', overflow: 'hidden' });
+  const many = []; for (let i = 0; i < 26; i++) many.push(ROWS[i % ROWS.length]);
+  const po = portal(scr, sw, sh, many, 'My applications');
+  const cnt = el('div', 'abs', root, ''); S(cnt, V ? { left: 0, width: W + 'px', textAlign: 'center', top: '230px' } : { right: '110px', top: '120px', textAlign: 'right' });
+  cnt.innerHTML = `<div class="label" style="font-size:20px">Applications sent</div><div class="n" style="font:800 ${L(190, 170)}px Cabinet;letter-spacing:-.03em;color:#f5efe4;line-height:1">0</div>`;
+  const n = cnt.querySelector('.n');
+  const sh2 = el('div', 'abs', root); S(sh2, { inset: 0, background: V ? 'linear-gradient(0deg, rgba(8,5,12,.95) 0%, rgba(8,5,12,0) 45%), linear-gradient(180deg, rgba(8,5,12,.9) 0%, rgba(8,5,12,0) 30%)' : 'linear-gradient(90deg, rgba(8,5,12,.0) 40%, rgba(8,5,12,.85) 100%), linear-gradient(0deg, rgba(8,5,12,.92) 0%, rgba(8,5,12,0) 50%)' });
+  root.appendChild(cnt);
+  const sup = makeSuper(root, ['Applied to 50 jobs.', 'Still waiting for', 'that one *callback?*'], V ? { size: 96, y: 1300, w: W, align: 'center' } : { size: 104, x: 120, y: 640, w: 1400 });
+  return (t, d, cx) => {
+    const T = t * 4.2 / d;
+    S(scr, { transform: `translateY(${-T * 210 + L(80, 300)}px) rotateX(${L(14, 10)}deg) rotateZ(${L(-4, -2)}deg) scale(${L(1.05, 1.0)})`, filter: 'brightness(.8)' });
+    n.textContent = Math.round(lerp(1, 50, eo((T - .1) / 1.6)));
+    cx.flash(env(T, 1.7, 2.0, .02, .25) * .12);
+    updSuper(sup, T, .55, null, { lineGap: .45 });
+  };
+};
+
+/* ---------- HOOK B: hiding your best achievements ---------- */
+SC.hookB = (root) => {
+  bgGrad(root, 'radial-gradient(110% 90% at 50% 40%, #191324 0%, #07050a 65%)');
+  const r = R('paper_weak');
+  const pw = L(1500, 1500); const s = pw / 640;
+  const paper = el('div', 'abs', root); S(paper, { width: pw + 'px', height: 1218 * s + 'px', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 60px 140px -30px rgba(0,0,0,.9)', transformOrigin: '0 0' });
+  img(ui('paper_weak'), paper).style.cssText = `left:0;top:0;width:${pw}px;height:${1218 * s}px`;
+  const lines = ['Responsible for preparing weekly reports', 'Worked on dashboards', 'Handled SQL queries'];
+  const beams = lines.map((k) => { const b = el('div', 'abs', paper); const q = r.items[k]; S(b, { left: (q[0] - 8) * s + 'px', top: (q[1] - 3) * s + 'px', width: 0 + 'px', height: (q[3] + 6) * s + 'px', borderRadius: '6px', background: 'linear-gradient(90deg, rgba(212,174,94,.55), rgba(212,174,94,.15))', mixBlendMode: 'multiply' }); return { b, q }; });
+  const dark = el('div', 'abs', root); S(dark, { inset: 0, background: 'radial-gradient(60% 45% at 50% 50%, rgba(7,5,10,0) 0%, rgba(7,5,10,.85) 100%)' });
+  const sup = makeSuper(root, ['Your resume might', 'be hiding your', 'best *achievements.*'], V ? { size: 100, y: 1260, w: W, align: 'center' } : { size: 108, x: 120, y: 600, w: 1500 });
+  const shade = el('div', 'abs', root); S(shade, { inset: 0, background: 'linear-gradient(0deg, rgba(7,5,10,.95) 0%, rgba(7,5,10,0) 55%)' }); root.appendChild(sup.d);
+  return (t, d, cx) => {
+    const T = t * 4.2 / d;
+    const q = r.items['Responsible for preparing weekly reports'];
+    const fx = lerp(q[0] + 60, q[0] + 200, T / 4.2), fy = q[1] + 40;
+    const sc = s * lerp(1.0, 1.12, T / 4.2);
+    S(paper, { left: W / 2 - fx * sc / s * s + 'px', top: H * L(.36, .3) - fy * sc + 'px', transform: `scale(${sc / s})` });
+    beams.forEach((b, i) => { const p = prog(T, .5 + i * .35, 1.2 + i * .35, eo); S(b.b, { width: (b.q[2] + 16) * s * p + 'px' }); });
+    updSuper(sup, T, .7, null, { lineGap: .35 });
+  };
+};
+
+/* ---------- HOOK C: would your resume match the job? ---------- */
+SC.hookC = (root) => {
+  bgGrad(root, 'radial-gradient(110% 90% at 50% 40%, #191324 0%, #07050a 65%)');
+  const r = R('paper_weak');
+  const s = L(1.15, 1.05);
+  const paper = el('div', 'abs', root); S(paper, { width: 640 * s + 'px', height: 640 * s + 'px', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 60px 140px -30px rgba(0,0,0,.9)' });
+  img(ui('paper_weak'), paper).style.cssText = `left:0;top:0;width:${640 * s}px`;
+  const jd = el('div', 'abs', root); S(jd, { width: 640 * s + 'px', height: 640 * s + 'px', borderRadius: '10px', background: '#fff', color: '#16121c', padding: 40 * s + 'px', boxShadow: '0 60px 140px -30px rgba(0,0,0,.9)' });
+  const KW = [['SQL', 1], ['Python', 1], ['Power BI', 0], ['A/B testing', 0], ['Stakeholder management', 0], ['KPI reporting', 0]];
+  jd.innerHTML = `<div style="font:600 ${13 * s}px General;letter-spacing:.14em;color:#8a8297;text-transform:uppercase">Job description</div><div style="font:700 ${30 * s}px Cabinet;margin-top:${10 * s}px">Data Analyst</div><div style="font:500 ${16 * s}px General;color:#6b6378;margin-top:${4 * s}px">Kestrel Fintech · Bengaluru · 1–3 years</div><div style="font:600 ${14 * s}px General;margin-top:${28 * s}px;color:#3b3347">Must have</div><div class="kws" style="display:flex;flex-wrap:wrap;gap:${10 * s}px;margin-top:${12 * s}px"></div><div style="margin-top:${26 * s}px">${[1, .92, .97, .7].map(w => `<div style="height:${9 * s}px;border-radius:5px;background:#ece9f0;width:${w * 100}%;margin-top:${12 * s}px"></div>`).join('')}</div>`;
+  const kws = KW.map(([k, m]) => { const c = el('span', 'chip', jd.querySelector('.kws'), k); S(c, { fontSize: 17 * s + 'px', padding: `${7 * s}px ${14 * s}px`, background: '#f1eff4', color: '#3b3347' }); return { c, m }; });
+  const pw = 640 * s, gap = L(120, 0);
+  if (V) { S(jd, { left: (W - pw) / 2 + 'px', top: '250px', transform: 'scale(.92)' }); S(paper, { left: (W - pw) / 2 + 'px', top: '960px', transform: 'scale(.92)' }); }
+  else { S(jd, { left: W / 2 + gap / 2 + 'px', top: '120px' }); S(paper, { left: W / 2 - gap / 2 - pw + 'px', top: '120px' }); }
+  const q = el('div', 'abs', root, '?'); S(q, { font: `800 ${L(220, 200)}px Cabinet`, color: '#d4ae5e', width: L(120, W) + 'px', textAlign: 'center', left: L(W / 2 - 60, 0) + 'px', top: L(300, 720) + 'px', textShadow: '0 0 60px rgba(212,174,94,.6)' });
+  const shade = el('div', 'abs', root); S(shade, { inset: 0, background: V ? 'linear-gradient(0deg, rgba(7,5,10,.96) 0%, rgba(7,5,10,.2) 28%, rgba(7,5,10,0) 40%)' : 'linear-gradient(0deg, rgba(7,5,10,.96) 0%, rgba(7,5,10,.0) 48%)' });
+  const sup = makeSuper(root, ['Would your resume', 'match the job you\'re', 'applying *for?*'], V ? { size: 92, y: 1440, w: W, align: 'center' } : { size: 100, x: 120, y: 640, w: 1600 });
+  return (t, d, cx) => {
+    const T = t * 4.2 / d;
+    kws.forEach((k, i) => { const p = T > .5 + i * .2; S(k.c, { background: p ? (k.m ? 'rgba(17,135,90,.14)' : 'rgba(196,53,43,.1)') : '#f1eff4', color: p ? (k.m ? '#11875a' : '#b3362b') : '#3b3347', boxShadow: p && !k.m ? 'inset 0 0 0 2px rgba(196,53,43,.35)' : 'none' }); });
+    S(q, { opacity: env(T, 1.6, 9, .3, 0), transform: `scale(${lerp(.6, 1, eback((T - 1.6) / .5))})` });
+    const z = lerp(1, 1.05, T / 4.2); S(root.firstChild, { transform: `scale(${z})` });
+    updSuper(sup, T, 1.0, null, { lineGap: .3 });
+  };
+};
+
+/* ---------- PROBLEM ---------- */
+SC.problem = (root) => {
+  const bg = bgGrad(root, 'radial-gradient(110% 90% at 50% 45%, #171222 0%, #07050a 65%)');
+  // a) listings
+  const A = el('div', 'abs', root); S(A, { inset: 0 });
+  const col = el('div', 'abs', A); const cw = L(980, 900); S(col, { left: (W - cw) / 2 + 'px', width: cw + 'px', top: 0, height: '100%' });
+  const LST = [['Data Analyst', 'Kestrel Fintech · Bengaluru · 1–3 yrs'], ['Business Analyst', 'Orbitly Retail · Mumbai · 0–2 yrs'], ['Data Analyst', 'Vantora Health · Pune · 1–4 yrs'], ['Reporting Analyst', 'Sarangi Media · Hyderabad · 1–3 yrs'], ['MIS Executive', 'Northline Logistics · Chennai · 0–2 yrs'], ['Analytics Associate', 'Pinecrest Labs · Gurugram · 1–3 yrs'], ['Junior Data Analyst', 'Tamarind Bank · Bengaluru · 0–1 yrs']];
+  const cards = []; for (let i = 0; i < 22; i++) { const c = el('div', 'listing', col, `<b>${LST[i % 7][0]}</b><span>${LST[i % 7][1]}</span><em>Easy apply</em>`); S(c, { top: i * 172 + 'px' }); cards.push(c); }
+  // b) recruiter skim + c) ATS scan share the paper
+  const B = el('div', 'abs', root); S(B, { inset: 0 });
+  const r = R('paper_weak');
+  const ps = L(1.25, 1.45); const pw = 640 * ps;
+  const paper = el('div', 'abs', B); S(paper, { width: pw + 'px', height: 480 * ps + 'px', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 60px 140px -30px rgba(0,0,0,.9)', background: '#fff' });
+  img(ui('paper_weak'), paper).style.cssText = `left:0;top:0;width:${pw}px`;
+  const gaze = el('div', 'abs', paper); S(gaze, { width: 120 * ps + 'px', height: 120 * ps + 'px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(212,174,94,.38) 0%, rgba(212,174,94,0) 70%)', mixBlendMode: 'multiply' });
+  const gazeLbl = el('div', 'label', B, 'A recruiter\'s first skim'); S(gazeLbl, { position: 'absolute', fontSize: '20px' });
+  const scan = el('div', 'abs', paper); S(scan, { left: 0, width: '100%', height: '4px', background: 'linear-gradient(90deg, rgba(212,174,94,0), #d4ae5e, rgba(212,174,94,0))', boxShadow: '0 0 30px 8px rgba(212,174,94,.45)' });
+  const scanWash = el('div', 'abs', paper); S(scanWash, { left: 0, width: '100%', top: 0, background: 'linear-gradient(180deg, rgba(212,174,94,0), rgba(212,174,94,.10))' });
+  const found = ['Data Analyst', 'Python', 'SQL', 'dashboards'].map(k => { const q = r.items[k]; const b = el('div', 'abs', paper); S(b, { left: (q[0] - 3) * ps + 'px', top: (q[1] - 2) * ps + 'px', width: (q[2] + 6) * ps + 'px', height: (q[3] + 4) * ps + 'px', borderRadius: '5px', boxShadow: 'inset 0 0 0 2.5px #d4ae5e', background: 'rgba(212,174,94,.16)' }); return { b, q }; });
+  const miss = el('div', 'abs', B); const MK = ['Power BI', 'A/B testing', 'Stakeholder management', 'KPI reporting'];
+  miss.innerHTML = `<div class="label" style="font-size:19px;margin-bottom:22px">Missing from this resume</div>` + MK.map(k => `<div class="mk" style="display:flex;align-items:center;gap:16px;margin-bottom:16px"><span class="chip" style="background:rgba(224,103,92,.12);color:#f2a49b;box-shadow:inset 0 0 0 2px rgba(224,103,92,.45);font-size:${L(26, 28)}px">${k}</span><span style="font:600 16px General;letter-spacing:.14em;color:rgba(242,164,155,.8)">NOT FOUND</span></div>`).join('');
+  const mks = [...miss.querySelectorAll('.mk')];
+  const scanLbl = el('div', 'label', B, 'Illustrative ATS scan'); S(scanLbl, { position: 'absolute', fontSize: '19px', color: 'rgba(245,239,228,.6)' });
+  // d) dashboard of outcomes
+  const D = el('div', 'abs', root); S(D, { inset: 0 });
+  const grid = el('div', 'abs', D); const gw = L(1700, 1000); S(grid, { left: (W - gw) / 2 + 'px', width: gw + 'px', top: L(90, 260) + 'px', display: 'grid', gridTemplateColumns: L('repeat(4, 1fr)', 'repeat(2, 1fr)'), gap: '20px' });
+  const tiles = []; for (let i = 0; i < L(16, 12); i++) { const st = ['p-no', 'p-wait', 'p-no', 'p-no', 'p-wait'][i % 5]; const tl = el('div', '', grid, `<div style="font:700 24px Cabinet;color:#f5efe4">${ROWS[i % 7][0]}</div><div style="font:500 17px General;color:#a79cb6;margin:6px 0 18px">${ROWS[i % 7][1]}</div><span class="pill ${st}">${STXT[st]}</span>`); S(tl, { borderRadius: '18px', padding: '24px 26px', background: 'rgba(255,255,255,.05)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.08)' }); tiles.push(tl); }
+  const dShade = el('div', 'abs', D); S(dShade, { inset: 0, background: V ? 'linear-gradient(0deg, rgba(7,5,10,.97) 0%, rgba(7,5,10,.6) 40%, rgba(7,5,10,0) 62%)' : 'linear-gradient(0deg, rgba(7,5,10,.97) 0%, rgba(7,5,10,.55) 45%, rgba(7,5,10,.2) 100%)' });
+  const sup = makeSuper(root, ['Your experience', 'deserves *better.*'], V ? { size: 108, y: 1330, w: W, align: 'center' } : { size: 124, x: 120, y: 700, w: 1600 });
+  front(root, sup.d);
+  return (t, d, cx) => {
+    const k = d / 8, T = t / k;
+    const seg = T < 1.6 ? 0 : T < 3.4 ? 1 : T < 6.0 ? 2 : 3;
+    A.style.display = seg === 0 ? 'block' : 'none'; B.style.display = (seg === 1 || seg === 2) ? 'block' : 'none'; D.style.display = seg === 3 ? 'block' : 'none';
+    if (seg === 0) { const y = -eio(T / 1.6) * 1500 - T * 300 + L(-40, 120); S(col, { transform: `translateY(${y}px) perspective(1600px) rotateX(${L(18, 12)}deg) rotateZ(-3deg)`, filter: `blur(${Math.sin(clamp(T / 1.6) * Math.PI) * 3}px)` }); }
+    if (seg === 1) { // macro skim, shallow DOF feel
+      const u = (T - 1.6) / 1.8; const sc = V ? lerp(1.12, 1.04, u) : lerp(1.9, 1.7, u);
+      const pts = [[r.items['Data Analyst'][0] + 30, 70], [160, 150], [140, 245], [280, 262], [80, 280], [120, 440]];
+      const seg2 = clamp(u) * (pts.length - 1); const i0 = Math.min(pts.length - 2, Math.floor(seg2)); const f = eio(seg2 - i0);
+      const gx = lerp(pts[i0][0], pts[i0 + 1][0], f), gy = lerp(pts[i0][1], pts[i0 + 1][1], f);
+      S(gaze, { left: gx * ps - 60 * ps + 'px', top: gy * ps - 60 * ps + 'px', opacity: 1 });
+      S(paper, { left: V ? (W - pw * sc) / 2 + 'px' : W / 2 + 120 - lerp(250, 300, u) * ps * sc + 'px', top: H / 2 - lerp(170, 230, u) * ps * sc + 'px', transform: `scale(${sc})`, transformOrigin: '0 0', filter: 'none' });
+      S(gazeLbl, { left: L(80, 0) + 'px', top: L(60, 230) + 'px', width: L(500, W) + 'px', textAlign: L('left', 'center'), display: 'block' }); miss.style.display = 'none'; scan.style.display = scanWash.style.display = 'none'; found.forEach(f => f.b.style.display = 'none'); scanLbl.style.display = 'none';
+    }
+    if (seg === 2) {
+      const u = T - 3.4; gaze.style.opacity = 0; gazeLbl.style.display = 'none'; scanLbl.style.display = 'block';
+      const sc = 1;
+      if (V) { S(paper, { left: (W - pw) / 2 + 'px', top: '230px', transform: 'none' }); S(miss, { left: '90px', top: 230 + 480 * ps + 60 + 'px', display: 'block' }); S(scanLbl, { left: (W - pw) / 2 + 'px', top: '180px' }); }
+      else { S(paper, { left: '170px', top: (H - 480 * ps) / 2 - 20 + 'px', transform: 'none' }); S(miss, { left: 170 + pw + 110 + 'px', top: '280px', display: 'block' }); S(scanLbl, { left: '170px', top: (H - 480 * ps) / 2 - 70 + 'px' }); }
+      const sy = eio(u / 1.7) * 470; scan.style.display = scanWash.style.display = 'block';
+      S(scan, { top: sy * ps + 'px', opacity: env(u, 0, 2.0, .1, .3) }); S(scanWash, { height: sy * ps + 'px', opacity: env(u, 0, 2.2, .1, .4) });
+      found.forEach(f => { const on = sy > f.q[1] + 6; S(f.b, { display: 'block', opacity: on ? 1 : 0, transform: `scale(${on ? lerp(1.25, 1, eo((sy - f.q[1]) / 60)) : 1})` }); });
+      mks.forEach((m, i) => { const p = prog(u, .5 + i * .3, .9 + i * .3, eo5); S(m, { opacity: p, transform: `translateX(${(1 - p) * 40}px)` }); });
+      if (u > .45 && u < .5 + 1.2) cx.tick = true;
+    }
+    if (seg === 3) { const u = T - 6; S(grid, { transform: `translateY(${-u * 40}px) scale(${lerp(1.04, 1, u / 2)})` }); tiles.forEach((tl, i) => S(tl, { opacity: clamp((u * 14 - i * .5)) })); }
+    updSuper(sup, T, 5.2, null, { lineGap: .3 });
+    sup.d.style.display = (seg >= 2 && T > 5.2) ? 'block' : 'none';
+    if (seg === 2 && T > 5.2) { /* darken behind super */ }
+  };
+};
+
+/* ---------- INTRO: darkness -> light -> logo -> homepage ---------- */
+SC.intro = (root) => {
+  const bg = bgGrad(root, '#050307');
+  const glow = el('div', 'abs', root); S(glow, { inset: 0, background: 'radial-gradient(60% 55% at 50% 50%, rgba(59,38,86,.95) 0%, rgba(29,18,41,.9) 40%, rgba(5,3,7,1) 85%)' });
+  const streak = el('div', 'abs', root); S(streak, { width: '160%', height: '3px', left: '-30%', top: '50%', background: 'linear-gradient(90deg, rgba(212,174,94,0), rgba(255,231,170,1) 50%, rgba(212,174,94,0))', boxShadow: '0 0 60px 20px rgba(212,174,94,.35)' });
+  const lg = el('div', 'abs', root); const LS = L(150, 170); const lw = LS, lh = LS * 54 / 42;
+  const logo = animLogo(lg, LS);
+  const word = el('div', 'abs', root, 'CV Tweak'); S(word, { font: `700 ${L(150, 150)}px Zodiak`, color: '#f5efe4', letterSpacing: '-.01em', whiteSpace: 'nowrap' });
+  const meet = el('div', 'label', root, 'Meet CV Tweak'); S(meet, { position: 'absolute', fontSize: L(30, 34) + 'px', letterSpacing: '.32em', width: W + 'px', textAlign: 'center', left: 0 });
+  const url = el('div', 'abs', root, 'cvtweak.in'); S(url, { font: '600 30px General', color: 'rgba(245,239,228,.7)', letterSpacing: '.08em', width: W + 'px', textAlign: 'center', left: 0 });
+  // homepage reveal
+  const hp = el('div', 'abs', root); S(hp, { left: 0, top: 0, width: W + 'px', height: H + 'px', perspective: '2400px' });
+  let homeWin;
+  if (V) { homeWin = el('div', 'phone', hp); S(homeWin, { width: '720px', height: 720 * 844 / 390 + 32 + 'px' }); const sc = el('div', 'scr', homeWin); img(ui('home_m'), sc).style.cssText = 'left:0;top:0;width:100%'; }
+  else { homeWin = browserWin(hp, ui('home'), 'cvtweak.in', 1560, 1440, 900).win; }
+  return (t, d, cx) => {
+    const k = d / 6, T = t / k;
+    // light sweep
+    S(streak, { opacity: env(T, 0, 1.2, .15, .6), transform: `scaleX(${lerp(.2, 1.2, eo(T / .9))})` });
+    S(glow, { opacity: prog(T, .15, 1.1, eo) });
+    cx.flash(env(T, .35, .9, .05, .45) * .18);
+    const P = prog(T, .45, 2.1, x => clamp(x));
+    logo.set(P);
+    const lockup = prog(T, 2.15, 2.75, eio); // logo slides left, wordmark appears
+    const ww = word.getBoundingClientRect().width || L(640, 640);
+    const totalW = lw + 40 + ww;
+    const out = prog(T, 3.0, 3.6, eio);
+    if (V) {
+      const lx = W / 2 - lw / 2, ly = H / 2 - lh / 2 - lerp(0, 120, lockup);
+      S(lg, { left: lx + 'px', top: ly - out * 620 + 'px', transform: `scale(${1 - out * .45})`, opacity: 1 - out * .0 });
+      S(word, { left: (W - ww) / 2 + 'px', top: H / 2 + lh / 2 - 40 + 'px', opacity: lockup * (1 - out), transform: `translateY(${(1 - lockup) * 30}px)` });
+    } else {
+      const lx = lerp(W / 2 - lw / 2, W / 2 - totalW / 2, lockup);
+      S(lg, { left: lx + 'px', top: H / 2 - lh / 2 - out * 380 + 'px', transform: `scale(${1 - out * .5})` });
+      S(word, { left: lx + lw + 40 + 'px', top: H / 2 - L(92, 0) - out * 380 + 'px', opacity: lockup * (1 - out), transform: `translateX(${(1 - lockup) * -30}px)` });
+    }
+    S(meet, { top: L(H / 2 - 230, H / 2 - 420) + 'px', opacity: env(T, 2.3, 3.2, .3, .3) });
+    S(url, { top: L(H / 2 + 150, H / 2 + 320) + 'px', opacity: env(T, 2.5, 3.2, .3, .3) });
+    // homepage rises with push-in
+    const hpP = prog(T, 3.0, 4.4, eexp);
+    if (V) S(homeWin, { left: (W - 752) / 2 + 'px', top: lerp(H, 330, hpP) + 'px', transform: `rotateX(${lerp(24, 4, hpP)}deg) scale(${lerp(.9, 1.0, hpP) + (T - 3) * .012})`, transformOrigin: '50% 0' });
+    else S(homeWin, { left: (W - 1560) / 2 + 'px', top: lerp(H, 230, hpP) + 'px', transform: `rotateX(${lerp(26, 6, hpP)}deg) scale(${lerp(.86, 1.0, hpP) + (T - 3) * .015})`, transformOrigin: '50% 0' });
+    hp.style.display = T > 2.9 ? 'block' : 'none';
+    cx.legal('');
+  };
+};
+
+/* ---------- PRODUCT MOMENTS ---------- */
+function productLayout(root, lines, opts = {}) { // text column + stage for UI
+  const bg = bgGrad(root, 'radial-gradient(90% 80% at 70% 50%, #2a1a3d 0%, #160e20 45%, #08050c 100%)');
+  const beam = el('div', 'abs', root); S(beam, { inset: 0, background: 'radial-gradient(40% 50% at 68% 46%, rgba(212,174,94,.10), rgba(212,174,94,0) 70%)' });
+  const num = el('div', 'label', root, opts.num || ''); S(num, { position: 'absolute', fontSize: '20px', left: L(120, 0) + 'px', top: L(330, 196) + 'px', width: L(600, W) + 'px', textAlign: L('left', 'center') });
+  const sup = makeSuper(root, lines, V ? { size: 84, y: 262, w: W, align: 'center', lh: 1.02 } : { size: 82, x: 120, y: 380, w: 640, lh: 1.02 });
+  return { sup, num, bg, beam };
+}
+SC.build = (root) => {
+  const lay = productLayout(root, ['Build a', 'resume that', '*stands out*'], { num: '01 · Resume builder' });
+  if (V) { lay.sup.d.innerHTML = ''; const s2 = makeSuper(root, ['Build a resume', 'that *stands out*'], { size: 84, y: 262, w: W, align: 'center', lh: 1.02 }); lay.sup = s2; }
+  const st = el('div', 'abs', root); S(st, { left: 0, top: 0, width: W + 'px', height: H + 'px', perspective: '2400px' });
+  let win, ims;
+  if (V) { win = el('div', 'phone', st); S(win, { width: '760px', height: 760 * 844 / 390 * .82 + 'px' }); const sc = el('div', 'scr', win); ims = [0, 1, 2, 3, 4].map(i => { const im = img(ui('builder_' + i + '_m'), sc); im.style.cssText = 'left:0;top:0;width:100%'; return im; }); }
+  else { const b = browserWin(st, [0, 1, 2, 3, 4].map(i => ui('builder_' + i)), 'cvtweak.in/resume-builder', 1100, 1440, 900); win = b.win; ims = b.ims; }
+  const cap1 = el('div', 'cap', root, 'Sample resume · Free templates · Free PDF download'); S(cap1, { fontSize: '19px', left: L(120, 0) + 'px', top: L(760, 1700) + 'px', width: L(600, W) + 'px', textAlign: L('left', 'center') });
+  return (t, d, cx) => {
+    const p = prog(t, 0, .7, eexp);
+    if (V) S(win, { left: (W - 760) / 2 + 'px', top: lerp(H, 560, p) + 'px', transform: `rotateX(${lerp(16, 0, p)}deg) scale(${1 + t * .01})`, transformOrigin: '50% 0' });
+    else S(win, { left: lerp(W, 730, p) + 'px', top: 190 + 'px', transform: `rotateY(${lerp(-20, -7, p) + t * .6}deg) scale(${1 + t * .015})`, transformOrigin: '0 50%' });
+    const step = (d - .9) / 4;
+    ims.forEach((im, i) => { im.style.opacity = i === 0 ? 1 : prog(t, .5 + (i - 1) * step, .5 + (i - 1) * step + .28, eio); });
+    if (Math.abs(((t - .5) % step)) < .04 && t > .5 && t < d - .4) cx.tick = true;
+    lay.num.style.opacity = env(t, .2, d, .3, .2);
+    cap1.style.opacity = env(t, .8, d, .4, .2);
+    updSuper(lay.sup, t, .25, d - .25, { lineGap: .15, stagger: .05 });
+    cx.legal('All names, companies and data are fictional samples.');
+  };
+};
+function cardScene(root, key, lines, num, extra) {
+  const lay = productLayout(root, lines, { num });
+  const r = R(V ? key + '_m' : key); const cw = V ? 720 : 760; const s = cw / r.w;
+  const st = el('div', 'abs', root); S(st, { left: 0, top: 0, width: W + 'px', height: H + 'px', perspective: '2200px', clipPath: V ? 'inset(470px 0 0 0)' : 'none' });
+  const card = el('div', 'card', st); S(card, { width: cw + 'px', height: r.h * s + 'px', background: '#fff' });
+  const im = img(ui(V ? key + '_m' : key), card); S(im, { left: 0, top: 0, width: cw + 'px' });
+  return { lay, r, s, cw, card, st, im };
+}
+SC.ats = (root) => {
+  const c = cardScene(root, 'm_ats', ['Know what', 'your resume', 'is *missing*'], '02 · ATS score checker');
+  if (V) { c.lay.sup.d.innerHTML = ''; c.lay.sup = makeSuper(root, ['Know what your', 'resume is *missing*'], { size: 84, y: 262, w: W, align: 'center', lh: 1.02 }); }
+  const rr = c.r.items; const s = c.s;
+  const box = el('div', 'abs', c.card); const pb = rr['Power BI'], st = rr['Statistics'];
+  S(box, { left: (pb[0] - 18) * s + 'px', top: (pb[1] - 14) * s + 'px', width: ((st[0] + st[2]) - pb[0] + 140) * s + 'px', height: ((st[1] + st[3]) - pb[1] + 30) * s + 'px', borderRadius: '16px', boxShadow: '0 0 0 3px #d4ae5e, 0 0 40px 6px rgba(212,174,94,.45)' });
+  if (V) S(box, { width: (c.cw / s - pb[0] - 8) * s + 'px' });
+  const cap1 = el('div', 'cap', root, 'Sample resume vs a sample job · 3 free checks a day'); S(cap1, { fontSize: '19px', left: L(120, 0) + 'px', top: L(760, 1700) + 'px', width: L(600, W) + 'px', textAlign: L('left', 'center') });
+  return (t, d, cx) => {
+    const p = prog(t, 0, .7, eexp);
+    const viewH = L(860, 1020); // visible window height on screen
+    const focusY = lerp(rr['58'][1] + 60, pb[1] + 60, prog(t, d * .35, d * .7, eio)); // camera pans from score to missing keywords
+    const zoom = lerp(1.0, L(1.18, 1.12), prog(t, d * .35, d * .75, eio));
+    const top0 = L(110, 520);
+    const ty = top0 + viewH * .42 - focusY * s * zoom;
+    if (V) S(c.card, { left: (W - c.cw * zoom) / 2 + 'px', top: lerp(H, ty, p) + 'px', transform: `scale(${zoom})`, transformOrigin: '0 0' });
+    else S(c.card, { left: lerp(W, 960, p) - (zoom - 1) * 200 + 'px', top: ty + 'px', transform: `rotateY(${lerp(-18, -5, p)}deg) scale(${zoom})`, transformOrigin: '0 0' });
+    S(box, { opacity: env(t, d * .62, d, .25, .2), transform: `scale(${lerp(1.06, 1, eo((t - d * .62) / .4))})` });
+    if (Math.abs(t - d * .62) < 1 / 60) cx.hit = .5;
+    c.lay.num.style.opacity = env(t, .2, d, .3, .2); cap1.style.opacity = env(t, .8, d, .4, .2);
+    updSuper(c.lay.sup, t, .25, d - .25, { lineGap: .15, stagger: .05 });
+    cx.legal('All names, companies and data are fictional samples.');
+  };
+};
+SC.rewrite = (root) => {
+  const lay = productLayout(root, V ? ['Turn your experience', 'into *impact*'] : ['Turn your', 'experience', 'into *impact*'], { num: '03 · AI rewrite' });
+  const r = R(V ? 'm_rewrite_m' : 'm_rewrite'); const cw = V ? 720 : 760; const s = cw / r.w;
+  const st = el('div', 'abs', root); S(st, { left: 0, top: 0, width: W + 'px', height: H + 'px', perspective: '2200px' });
+  const card = el('div', 'card', st); S(card, { width: cw + 'px', height: r.h * s + 'px', background: '#fff' });
+  img(ui(V ? 'm_rewrite_m' : 'm_rewrite'), card).style.cssText = `left:0;top:0;width:${cw}px`;
+  // big typographic before/after
+  const BEFORE = 'Responsible for preparing weekly reports.';
+  const AFTER = 'Automated weekly KPI reporting with Python, giving the team clearer visibility into key metrics.';
+  const big = el('div', 'abs', root); S(big, V ? { left: '70px', width: W - 140 + 'px', top: '980px' } : { left: '900px', width: '900px', top: '330px' });
+  big.innerHTML = `<div class="label" style="font-size:18px;color:rgba(245,239,228,.5)">Before</div><div class="bf" style="font:500 ${L(40, 42)}px General;color:rgba(245,239,228,.62);margin-top:14px;position:relative;display:inline-block">${BEFORE}<i style="position:absolute;left:0;top:52%;height:3px;background:#e0675c;width:0;display:block"></i></div><div class="label af-l" style="font-size:18px;margin-top:${L(56, 60)}px">After</div><div class="af" style="font:600 ${L(50, 50)}px Cabinet;line-height:1.12;color:#f5efe4;margin-top:14px;letter-spacing:-.01em"></div>`;
+  const bf = big.querySelector('.bf'), strike = bf.querySelector('i'), af = big.querySelector('.af'), afl = big.querySelector('.af-l');
+  const words = AFTER.split(' ').map(w => { const s = el('span', '', af, w + ' '); S(s, { display: 'inline-block', whiteSpace: 'pre' }); if (/Automated|Python|visibility|metrics/.test(w)) s.style.color = '#d4ae5e'; return s; });
+  const dim = el('div', 'abs', root); S(dim, { inset: 0, background: 'rgba(8,5,12,.72)' }); front(root, big, lay.sup.d, lay.num);
+  const cap1 = el('div', 'cap', root, 'Illustrative. CV Tweak rewrites what you wrote. It never invents facts.'); S(cap1, V ? { fontSize: '22px', left: '0', width: W + 'px', textAlign: 'center', top: '1700px', whiteSpace: 'normal' } : { fontSize: '19px', left: '900px', top: '860px' });
+  return (t, d, cx) => {
+    const p = prog(t, 0, .7, eexp);
+    const q = r.items['Responsible for preparing weekly reports'];
+    if (V) S(card, { left: (W - cw) / 2 + 'px', top: lerp(H, 520 - q[1] * s + 60, p) + 'px', transform: `scale(${1 + t * .01})`, filter: `blur(${prog(t, .9, 1.4) * 10}px)` });
+    else S(card, { left: lerp(W, 980, p) + 'px', top: 230 - q[1] * s * .6 + 'px', transform: `rotateY(${lerp(-18, -6, p)}deg) scale(${1 + t * .01})`, filter: `blur(${prog(t, .9, 1.5) * 8}px)`, transformOrigin: '0 0' });
+    dim.style.opacity = prog(t, .9, 1.4) * .86;
+    big.style.opacity = prog(t, 1.0, 1.4);
+    S(strike, { width: prog(t, 1.5, 1.9, eio) * 100 + '%' });
+    bf.style.opacity = lerp(1, .45, prog(t, 1.9, 2.3));
+    afl.style.opacity = prog(t, 1.9, 2.2);
+    const n = words.length; words.forEach((w, i) => { const a = 2.0 + i * (Math.min(1.2, d - 2.6) / n); const pp = eo5((t - a) / .4); S(w, { opacity: pp, transform: `translateY(${(1 - pp) * 18}px)`, filter: `blur(${(1 - pp) * 8}px)` }); });
+    if (V) { lay.sup.d.style.top = '262px'; }
+    lay.num.style.opacity = env(t, .2, d, .3, .2); cap1.style.opacity = env(t, 1.6, d, .4, .2);
+    updSuper(lay.sup, t, .25, d - .25, { lineGap: .15, stagger: .05 });
+    if (V) { lay.sup.d.style.display = lay.sup.d.style.display; }
+    cx.legal('All names, companies and data are fictional samples.');
+  };
+};
+SC.coach = (root) => {
+  const lay = productLayout(root, V ? ['Bring your achievements', 'to *light*'] : ['Bring your', 'achievements', 'to *light*'], { num: '04 · Spotlight Coach' });
+  if (V) lay.sup.d.style.fontSize = '76px';
+  const keys = ['m_coach_q', 'm_coach_typed', 'm_coach_ready'].map(k => V ? k + '_m' : k);
+  const cw = V ? 720 : 800;
+  const st = el('div', 'abs', root); S(st, { left: 0, top: 0, width: W + 'px', height: H + 'px', perspective: '2200px' });
+  if (V) st.style.clipPath = 'inset(470px 0 0 0)';
+  const card = el('div', 'card', st); S(card, { width: cw + 'px', background: '#fff' });
+  const ims = keys.map(k => { const r = R(k) || { w: V ? 358 : 760, h: 600 }; const s = cw / r.w; const im = img(ui(k), card); S(im, { left: 0, top: 0, width: cw + 'px' }); return { im, r, s }; });
+  const rReady = ims[2].r, sR = ims[2].s;
+  const glowLine = el('div', 'abs', card); const yl = rReady.items['Your new line'];
+  S(glowLine, { left: (yl[0] - 20) * sR + 'px', top: (yl[1] - 22) * sR + 'px', width: (rReady.w - 2 * (yl[0] - 20)) * sR + 'px', height: 190 * sR + 'px', borderRadius: '18px', boxShadow: '0 0 0 3px #d4ae5e, 0 0 60px 10px rgba(212,174,94,.5)' });
+  const cap1 = el('div', 'cap', root, 'The numbers come from your answers, not from AI.'); S(cap1, { fontSize: '19px', left: L(120, 0) + 'px', top: L(760, 1700) + 'px', width: L(640, W) + 'px', textAlign: L('left', 'center') });
+  return (t, d, cx) => {
+    const p = prog(t, 0, .7, eexp);
+    const t2 = d * .36, t3 = d * .62;
+    const which = t < t2 ? 0 : t < t3 ? 1 : 2;
+    ims.forEach((o, i) => o.im.style.opacity = i === which ? 1 : 0);
+    const h = ims[which].r.h * ims[which].s; S(card, { height: h + 'px' });
+    if (which === 1 && t - t2 < 1 / 30) cx.tick = true;
+    if (which === 2 && t - t3 < 1 / 30) cx.hit = .6;
+    const z = 1 + (which === 2 ? prog(t, t3, d, eo) * .08 : 0);
+    if (V) S(card, { left: (W - cw * z) / 2 + 'px', top: lerp(H, 1180 - h / 2, p) + 'px', transform: `scale(${z})`, transformOrigin: '0 0' });
+    else S(card, { left: lerp(W, 900, p) + 'px', top: H / 2 - h / 2 + 20 + 'px', transform: `rotateY(${lerp(-18, -6, p)}deg) scale(${z})`, transformOrigin: '0 50%' });
+    S(glowLine, { opacity: which === 2 ? env(t, t3 + .15, d, .3, .1) : 0 });
+    lay.num.style.opacity = env(t, .2, d, .3, .2); cap1.style.opacity = env(t, .8, d, .4, .2);
+    updSuper(lay.sup, t, .25, d - .25, { lineGap: .15, stagger: .05 });
+    cx.legal('All names, companies and data are fictional samples.');
+  };
+};
+
+/* ---------- TRANSFORMATION ---------- */
+SC.transform = (root) => {
+  const night = bgGrad(root, 'radial-gradient(100% 90% at 50% 50%, #1d1229 0%, #07050a 75%)');
+  const dawn = bgGrad(root, 'radial-gradient(90% 90% at 85% 20%, rgba(255,214,150,.55) 0%, rgba(212,174,94,.22) 30%, rgba(59,38,86,.5) 60%, rgba(18,11,26,1) 100%)');
+  const rays = el('div', 'abs', root); S(rays, { inset: '-20%', background: 'repeating-linear-gradient(115deg, rgba(255,226,170,.07) 0 60px, rgba(255,226,170,0) 60px 180px)', filter: 'blur(14px)' });
+  const motes = bokeh(root, 18, 3, ['rgba(255,226,170,.5)', 'rgba(255,240,210,.35)']); S(motes.wrap, { filter: 'blur(2px)' });
+  motes.dots.forEach(o => { const r = 6 + Math.random() * 10; S(o.d, { width: r + 'px', height: r + 'px' }); });
+  // A: the improved resume, light sweep
+  const A = el('div', 'abs', root); S(A, { inset: 0 });
+  const r = R('paper_strong'); const ps = L(1.5, 1.5);
+  const paper = el('div', 'abs', A); S(paper, { width: 640 * ps + 'px', height: 1000 * ps + 'px', borderRadius: '12px', overflow: 'hidden', background: '#fff', boxShadow: '0 80px 160px -40px rgba(0,0,0,.8), 0 0 120px -10px rgba(255,214,150,.25)', transformOrigin: '0 0' });
+  img(ui('paper_strong'), paper).style.cssText = `left:0;top:0;width:${640 * ps}px`;
+  const sweep = el('div', 'abs', paper); S(sweep, { top: 0, bottom: 0, width: '45%', background: 'linear-gradient(100deg, rgba(255,226,170,0), rgba(255,226,170,.38), rgba(255,226,170,0))', mixBlendMode: 'multiply' });
+  const hl = ['Built Power BI dashboards', 'Wrote SQL queries', 'Automated weekly KPI emails'].map(k => { const q = r.items[k]; const b = el('div', 'abs', paper); S(b, { left: (q[0] - 14) * ps + 'px', top: (q[1] - 3) * ps + 'px', width: 470 * ps + 'px', height: (q[3] + 6) * ps + 'px', borderRadius: '6px', background: 'rgba(212,174,94,.2)', boxShadow: 'inset 3px 0 0 #d4ae5e' }); return b; });
+  const supA = makeSuper(root, ['Your potential.', '*Better presented.*'], V ? { size: 92, y: 250, w: W, align: 'center' } : { size: 84, x: 120, y: 150, w: 780 });
+  // B: download + application sent
+  const B = el('div', 'abs', root); S(B, { inset: 0 });
+  const btn = img(ui('btn_download'), B); S(btn, { width: '420px', borderRadius: '14px', boxShadow: '0 30px 60px -20px rgba(0,0,0,.7)' });
+  const fileChip = el('div', 'abs', B, `<div style="display:flex;align-items:center;gap:20px;background:#fff;border-radius:20px;padding:22px 30px;color:#16121c;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)"><svg width="46" height="56" viewBox="0 0 44 54"><path d="M4 1h26l13 13v35a4 4 0 01-4 4H4a4 4 0 01-4-4V5a4 4 0 014-4z" fill="#f4f2f6" stroke="#ddd"/><rect x="6" y="36" width="20" height="9" rx="2" fill="#2b1a3f"/></svg><div><div style="font:600 26px General">Priya_Sharma_Data_Analyst.pdf</div><div style="font:500 19px General;color:#11875a;margin-top:4px">✓ Downloaded · ATS-friendly PDF</div></div></div>`);
+  const sw = L(1300, 960), sh = L(560, 760);
+  const scr = el('div', 'abs', B); S(scr, { width: sw + 'px', height: sh + 'px', borderRadius: '18px', overflow: 'hidden', boxShadow: '0 0 0 12px #0c0a10, 0 60px 140px -20px rgba(0,0,0,.8), 0 0 140px -10px rgba(255,214,150,.3)' });
+  const po = portal(scr, sw, sh, [['Data Analyst', 'Kestrel Fintech', 'Today'], ...ROWS.slice(1, 4)], 'My applications');
+  po.clk.textContent = '7:42 AM';
+  // C: central message
+  const C = el('div', 'abs', root); S(C, { inset: 0 });
+  const supC1 = makeSuper(C, ['You are more than', 'your *resume.*'], V ? { size: 100, y: 640, w: W, align: 'center' } : { size: 112, x: 0, y: 300, w: W, align: 'center' });
+  const supC2 = makeSuper(C, ['Make sure your resume', '*shows it.*'], V ? { size: 100, y: 1000, w: W, align: 'center' } : { size: 112, x: 0, y: 560, w: W, align: 'center' });
+  return (t, d, cx) => {
+    const k = d / 10.8; const T = t / k;
+    const short = d < 6;
+    // warmth rises
+    const warm = prog(t, 0, Math.min(3, d * .5), eio);
+    dawn.style.opacity = warm; rays.style.opacity = warm * .8; S(rays, { transform: `translateX(${t * 14}px)` }); motes.upd(t, 30); motes.wrap.style.opacity = warm;
+    const segA = short ? d * .5 : 3.4 * k, segB = short ? d : 7.0 * k;
+    A.style.display = t < segA ? 'block' : 'none'; B.style.display = (t >= segA && t < segB) ? 'block' : 'none'; C.style.display = t >= segB ? 'block' : 'none';
+    if (t < segA) {
+      const u = t / segA;
+      const sc = lerp(1.0, 1.08, u);
+      if (V) S(paper, { left: (W - 640 * ps * sc) / 2 + 'px', top: lerp(640, 580, u) - lerp(0, 60, eio(u)) + 'px', transform: `scale(${sc})` });
+      else S(paper, { left: lerp(980, 960, u) + 'px', top: 130 - lerp(0, 240, eio(u)) + 'px', transform: `scale(${sc}) rotate(${lerp(2, 0, u)}deg)` });
+      S(sweep, { left: lerp(-50, 120, eio(u)) + '%' });
+      hl.forEach((b, i) => b.style.opacity = prog(u, .3 + i * .12, .5 + i * .12));
+      updSuper(supA, t, .3, segA - .2, { lineGap: .3 });
+    } else updSuper(supA, 0, 1, null);
+    if (t >= segA && t < segB) {
+      const u = (t - segA) / (segB - segA);
+      const press = env(u, .12, .26, .04, .08);
+      if (V) { S(btn, { left: (W - 420) / 2 + 'px', top: '470px', transform: `scale(${1 - press * .06})`, opacity: env(u, 0, .45, .08, .1) }); S(fileChip, { left: (W - 700) / 2 + 'px', top: '640px', width: '700px', opacity: env(u, .25, .5, .08, .1), transform: `translateY(${(1 - eo5((u - .25) / .1)) * 40}px)` }); }
+      else { S(btn, { left: '250px', top: '380px', transform: `scale(${1 - press * .06})`, opacity: env(u, 0, .45, .08, .1) }); S(fileChip, { left: '760px', top: '380px', opacity: env(u, .25, .5, .08, .1), transform: `translateY(${(1 - eo5((u - .25) / .1)) * 40}px)` }); }
+      if (Math.abs(u - .2) < .01) cx.tick = true;
+      const pp = prog(u, .45, .62, eexp);
+      S(scr, { left: (W - sw) / 2 + 'px', top: (H - sh) / 2 + 'px', opacity: pp, transform: `perspective(2000px) rotateY(${lerp(-12, -4, pp)}deg) scale(${lerp(.92, 1, pp) + u * .02})` });
+      setPill(po.pills[0].pill, u > .66 ? 'p-ok' : 'p-rev');
+      if (Math.abs(u - .66) < .012) cx.hit = .5;
+    }
+    if (t >= segB) {
+      const u = t - segB;
+      updSuper(supC1, u, .15, null, { lineGap: .25 });
+      updSuper(supC2, u, short ? .9 : 1.55, null, { lineGap: .25 });
+    }
+    cx.legal(t < segB ? 'All names, companies and data are fictional samples.' : '');
+  };
+};
+
+/* ---------- END: page becomes the logo, end card ---------- */
+SC.end = (root) => {
+  bgGrad(root, 'radial-gradient(90% 80% at 50% 45%, #2b1a3f 0%, #160e20 50%, #07050a 100%)');
+  const light = el('div', 'abs', root); S(light, { width: '140%', height: '140%', left: '-20%', top: '-20%', background: 'conic-gradient(from 0deg at 50% 50%, rgba(212,174,94,0) 0deg, rgba(212,174,94,.14) 40deg, rgba(212,174,94,0) 90deg, rgba(212,174,94,0) 180deg, rgba(212,174,94,.10) 230deg, rgba(212,174,94,0) 280deg)', filter: 'blur(30px)' });
+  const r = R('paper_strong');
+  const pageW = 600, pageH = 600 * 52 / 40;
+  const page = el('div', 'abs', root); S(page, { width: pageW + 'px', height: pageH + 'px', overflow: 'hidden', background: '#f5efe4', transformOrigin: '50% 50%' });
+  const pim = img(ui('paper_strong'), page); S(pim, { left: 0, top: 0, width: pageW + 'px' });
+  const LS = L(150, 190); const lg = el('div', 'abs', root); const logo = animLogo(lg, LS);
+  const lw = LS, lh = LS * 54 / 42;
+  const word = el('div', 'abs', root, 'CV Tweak'); S(word, { font: `700 ${L(120, 130)}px Zodiak`, color: '#f5efe4', whiteSpace: 'nowrap' });
+  const head = makeSuper(root, V ? ['Your CV deserves', 'to be *seen.*'] : ['Your CV deserves to be *seen.*'], V ? { size: 96, y: 900, w: W, align: 'center' } : { size: 100, x: 0, y: 520, w: W, align: 'center' });
+  const sub = el('div', 'abs', root, 'Build your resume. Check your ATS score.'); S(sub, { font: `500 ${L(38, 42)}px General`, color: 'rgba(245,239,228,.82)', width: W + 'px', textAlign: 'center', left: 0, top: L(660, 1130) + 'px' });
+  const cta = el('div', 'abs', root); S(cta, { width: W + 'px', left: 0, top: L(760, 1270) + 'px', display: 'flex', justifyContent: 'center' });
+  const btn = el('div', 'btnS', cta, `Start for free <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1c1029" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><i style="position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));left:-50%"></i>`);
+  const shine = btn.querySelector('i');
+  const url = el('div', 'abs', root, 'cvtweak.in'); S(url, { font: `600 ${L(40, 46)}px General`, letterSpacing: '.06em', color: '#d4ae5e', width: W + 'px', textAlign: 'center', left: 0, top: L(900, 1440) + 'px' });
+  return (t, d, cx) => {
+    const k = d / 13, T = t / k; const short = d < 8;
+    S(light, { transform: `rotate(${t * 8}deg)`, opacity: .9 });
+    // 1) page morph: resume page shrinks into the logo page (only in the long version)
+    const mStart = 0, mEnd = short ? .9 : 2.0;
+    const mp = prog(t, mStart, mEnd, eio);
+    const lockY = V ? 420 : 150;
+    const lx = V ? W / 2 - lw / 2 : W / 2 - (lw + 30 + L(560, 0)) / 2; // centre logo + wordmark lockup
+    const targetScale = lw * 40 / 42 / pageW;
+    const pcx = lerp(W / 2, lx + lw / 2, mp), pcy = lerp(H / 2, lockY + lh / 2, mp);
+    S(page, { left: pcx - pageW / 2 + 'px', top: pcy - pageH / 2 + 'px', transform: `scale(${lerp(V ? 1.25 : 1.1, targetScale, mp)})`, borderRadius: lerp(10, 4 / targetScale * 1.0 / 42 * 40, mp) + 'px', opacity: 1 - prog(t, mEnd - .05, mEnd + .1) });
+    pim.style.opacity = 1 - prog(t, mEnd * .45, mEnd * .85);
+    const P = prog(t, mEnd - .1, mEnd + (short ? .7 : 1.2), x => clamp(x));
+    S(lg, { left: lx + 'px', top: lockY + 'px' }); logo.set(Math.max(P, .2 * (t > mEnd - .1)));
+    logo.page.style.opacity = t > mEnd - .05 ? 1 : 0;
+    const wp = prog(t, mEnd + (short ? .4 : .7), mEnd + (short ? .9 : 1.4), eio);
+    const ww = word.getBoundingClientRect().width || 560;
+    if (V) S(word, { left: (W - ww) / 2 + 'px', top: lockY + lh + 30 + 'px', opacity: wp, transform: `translateY(${(1 - wp) * 20}px)` });
+    else S(word, { left: lx + lw + 30 + 'px', top: lockY + lh / 2 - 82 + 'px', opacity: wp, transform: `translateX(${(1 - wp) * -20}px)` });
+    if (Math.abs(t - (mEnd + .55)) < 1 / 60) cx.hit = 1;
+    const c0 = d < 5 ? .6 : short ? 1.2 : 3.2;
+    updSuper(head, t, c0, null, { lineGap: .2 });
+    sub.style.opacity = prog(t, c0 + .5, c0 + 1.0); S(sub, { transform: `translateY(${(1 - eo(prog(t, c0 + .5, c0 + 1.1))) * 16}px)` });
+    const cp = prog(t, c0 + .8, c0 + 1.3, eback); S(cta, { opacity: clamp((t - c0 - .8) / .3), transform: `scale(${lerp(.85, 1, cp)})` });
+    S(shine, { left: lerp(-50, 140, ((t - c0 - 1.6) % 2.6) / .9) + '%' });
+    url.style.opacity = prog(t, c0 + 1.1, c0 + 1.6);
+    cx.legal('');
+    if (t > d - .45) cx.fade = prog(t, d - .45, d);
+  };
+};
+
+/* ================= timeline ================= */
+const built = {};
+const ctx = { flashV: 0, flash(v) { this.flashV = Math.max(this.flashV, v); }, legalT: '', legal(s) { this.legalT = s; }, tick: false, hit: 0, fade: 0 };
+function sceneAt(t) { for (const s of CUT.scenes) if (t >= s.t0 && t < s.t0 + s.d - 1e-9) return s; return CUT.scenes[CUT.scenes.length - 1]; }
+function ensure(name, idx) { const key = name + '#' + idx; if (!built[key]) { const root = el('div', 'L', scenesRoot); built[key] = { root, upd: SC[name](root) }; } return built[key]; }
+CUT.scenes.forEach((s, i) => ensure(s.scene, i));
+window.renderFrame = (t) => {
+  ctx.flashV = 0; ctx.legalT = ''; ctx.tick = false; ctx.hit = 0; ctx.fade = 0;
+  const cur = sceneAt(t); const idx = CUT.scenes.indexOf(cur);
+  for (const k in built) built[k].root.style.display = 'none';
+  const b = ensure(cur.scene, idx); b.root.style.display = 'block';
+  b.upd(t - cur.t0, cur.d, ctx);
+  flash.style.opacity = ctx.flashV; fadeb.style.opacity = ctx.fade;
+  legal.textContent = ctx.legalT;
+  vig.style.background = `radial-gradient(${V ? '120% 80%' : '95% 95%'} at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%)`;
+  gctx.putImageData(GR[Math.floor(t * 30) % GR.length], 0, 0);
+  return { scene: cur.scene, tick: ctx.tick, hit: ctx.hit };
+};
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  for (const f of ['800 20px Cabinet', '700 20px Zodiak', '500 20px General', '600 20px General', '700 20px General', '700 20px Cabinet']) await document.fonts.load(f);
+  renderFrame(0); return true;
+})();
+</script></body></html>

@@ -134,6 +134,12 @@ Never paste secrets into chat or commit them.
    - Verify live.
 7. Update this file in the same PR.
 
+## Marketing: brand film "Your CV deserves to be seen." (in progress, branch `claude/exciting-volta-glszhs`)
+
+- Source in `marketing/brand-film-seen/` (code + `PRODUCTION_BIBLE.md`; rendered videos are not in git, rebuild steps in its README).
+- 60 s hero + 30 s / 15 s cuts × 4 hooks, 16:9 and 9:16, native 4K, built from real product UI captures with sample data.
+- Guide voiceover is synthetic: record a human Indian-English VO (script in the bible, section 5) before paid media.
+
 ## 5. Shipped (newest first)
 
 | PR | What |
