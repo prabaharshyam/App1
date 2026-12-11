@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-11 (PR: brand colour and logo)_
+_Last updated: 2026-12-11 (PR #23: brand colour and logo)_
 
 ---
 
@@ -135,7 +135,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
-| (this PR) | Brand colour blue → aubergine + gold; new logo (resume page with faders + gold ribbon) and Zodiak serif name, everywhere the logo appears. Layout unchanged. Adds this handover doc |
+| #23 | Brand colour blue → aubergine + gold; new logo (resume page with faders + gold ribbon) and Zodiak serif name, everywhere the logo appears. Layout unchanged. Adds this handover doc |
 | #22 | Resume examples: 18 new roles (30 total), grouped by field |
 | #21 | Jobs: 27 more companies (61 total) |
 | #20 | Site health fixes: share images, search snippets, faster homepage |
@@ -160,9 +160,7 @@ Never paste secrets into chat or commit them.
 
 ## 6. In progress
 
-- Brand colour + logo PR (aubergine and gold, faders-and-ribbon logo): waiting for the
-  founder's "merge" approval. The founder picked this direction from the logo boards
-  in `prabaharshyam/Donna` `cvtweak-deliverables/`.
+- Nothing in flight. The brand refresh (#23) is live.
 
 ## 7. Next up / open items
 
