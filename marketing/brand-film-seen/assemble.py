@@ -34,9 +34,13 @@ for cut, c in CUTS.items():
         if not all(os.path.exists(p) for p in parts): print("missing", cut, o); continue
         lst = f"build/concat_{cut}_{o}.txt"; open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
         master = f"out/{name}_{tag}.mp4"
-        # master: join the segments losslessly (each is H.264 High, CRF 14, 4K30, BT.709) + AAC 320k stereo
+        # master: ONE continuous re-encode (stream-copy joins confused some players and lost audio midway), fresh AAC 256k stereo,
+        # bitrate capped at 35 Mb/s, keyframe every 2 s
         run("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", f"build/mix_{cut}.wav",
-            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", "-t", str(c["dur"]), master)
+            "-map", "0:v:0", "-map", "1:a:0", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "35M", "-bufsize", "70M",
+            "-profile:v", "high", "-level", "5.1", "-pix_fmt", "yuv420p", "-g", "60", "-keyint_min", "60", "-sc_threshold", "0", "-bf", "2",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+            "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", str(c["dur"]), master)
         pv = f"out/preview/{name}_{'16x9' if o == 'l' else '9x16'}_1080p.mp4"
         run("ffmpeg", "-y", "-loglevel", "error", "-i", master, "-vf", "scale=" + ("1920:1080" if o == "l" else "1080:1920") + ":flags=lanczos",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", pv)

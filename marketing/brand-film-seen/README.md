@@ -20,6 +20,7 @@ python3 cuts.py            # edit plan for every cut
 ./render_all.sh            # 4K frames -> build/seg (about 40 min on 4 cores)
 for c in hero60 cut30_H cut30_A cut30_B cut30_C cut15_H cut15_A cut15_B cut15_C; do python3 audio.py $c; done
 python3 assemble.py        # out/*.mp4 masters, out/preview/*_1080p.mp4, out/captions/*.srt
+python3 verify_audio.py out/*.mp4   # audio audible every second, A/V lengths match, clean decode
 ```
 
 Preview any moment without rendering video:

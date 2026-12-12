@@ -138,6 +138,7 @@ Never paste secrets into chat or commit them.
 
 - Source in `marketing/brand-film-seen/` (code + `PRODUCTION_BIBLE.md`; rendered videos are not in git, rebuild steps in its README).
 - 60 s hero + 30 s / 15 s cuts × 4 hooks (16:9 and 9:16) + a 25 s Instagram Reel, native 4K, built from real product UI captures with sample data. Narrator: clean neutral voice (founder approved over the first, accented one).
+- Masters must be ONE continuous encode (`assemble.py` does this now). Stream-copy joining of 4K segments made audio drop midway on some players (fixed Dec 2026); check with `verify_audio.py`.
 - Open item: the guide voiceover is synthetic. Record a human Indian-English VO (script in the bible, section 5) before paid media.
 - Next up: run the four 15 s hooks on Reels/Shorts with equal budget and UTM links (test plan in the bible, section 4), then scale the winner.
 
