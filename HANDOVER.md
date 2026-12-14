@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-14 (PR #34: favicon without the background square)_
+_Last updated: 2026-12-14 (PR #35: new "cvtweak" wordmark)_
 
 ---
 
@@ -96,8 +96,14 @@ _Last updated: 2026-12-14 (PR #34: favicon without the background square)_
     `extension/icons/*.png` (transparent) and `lib/og.tsx` (share images).
     Only `app/apple-icon.png` and `public/icon-maskable-512.png` keep a plain white
     backing, because iPhones and Android fill a transparent icon with black.
-- Name: "CV Tweak" in **Zodiak 700** serif (`app/fonts/zodiak-700.woff2`, CSS var
-  `--font-brand`, `.brand` class; `lib/og-fonts/zodiak-700.ttf` for share images).
+- Wordmark: lowercase **"cvtweak"**, "cv" in Satoshi Bold soft aubergine (`#7A6A8F`),
+  "tweak" in Satoshi Black ink, hand-kerned (founder chose this "sharp tech startup"
+  direction in Dec 2026 after rejecting serif and "slider knob" ideas). It is outlined
+  vector paths, not a font: `Wordmark` in `components/Icons.tsx`, also embedded in
+  `lib/og.tsx`. Lockup rule (`.brand` in `app/globals.css`): icon and wordmark share one
+  height (baseline to top of the "k", `--logo-h`, 26px in the header), gap = 0.32 x height.
+  Satoshi is a free Fontshare (Indian Type Foundry) font; its license allows logos and
+  trademark registration. The brand still reads "CV Tweak" in normal text.
 - Site fonts are unchanged: General Sans for text, Cabinet Grotesk for headings.
 - Rejected brand attempts (do not revive):
   - the full-site "tailor" redesign;
@@ -149,6 +155,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #35 | New wordmark: lowercase "cvtweak" (Satoshi Bold "cv" in soft aubergine + Satoshi Black "tweak"), hand-kerned and drawn as vector paths, replacing the Zodiak serif name in the header, footer, builder and share images. Icon now sits exactly from baseline to the top of the "k". Zodiak font files removed (lighter pages) |
 | #34 | Favicon and app icons drop the aubergine background square, so the logo fills the icon and reads clearly in browser tabs. Dark logo on light tabs, inverted (ivory) logo on dark tabs. Same bare mark in `logo.png`, `icon-192.png`, share images and extension icons; iPhone/Android home-screen icons get a plain white backing |
 | #33 | Adds `CLAUDE.md` to this repo: the founder's standing instructions (Claude as CTO, plain language, preview + ask before any PR/merge, update this handover in every PR). New chats started on App1 now get them automatically |
 | #32 | Logo made minimal (same mark): shorter hairline faders, round dot knobs rising left to right, softer page corners, slimmer gold ribbon. Updated everywhere: `Logo` in `components/Icons.tsx` (nav, footer, builder), `app/icon.svg` favicon, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-maskable-512.png`, `public/logo.png`, share images (`lib/og.tsx`) and the extension icons. The brand film in `marketing/` keeps the old mark (it's a rendered campaign) |

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import ResumePreview, { type ResumeStyle } from "./ResumePreview";
 import ScaledResume from "./ScaledResume";
-import { Arrow, Camera, Chat, Check, Close, Doc, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload } from "./Icons";
+import { Arrow, Camera, Chat, Check, Close, Doc, Download, Eye, Gauge, Layout, Lock, Logo, Pen, Plus, Spark, Trash, Upload, Wordmark } from "./Icons";
 import TemplateBrowser from "./TemplateBrowser";
 import SpotlightCoach from "./SpotlightCoach";
 import {
@@ -345,7 +345,7 @@ export default function Builder({ initialTemplate }: { initialTemplate?: string 
     <div className="builder">
       {/* app bar */}
       <header className="b-bar">
-        <Link className="brand" href="/"><span className="mk"><Logo /></span><span className="hide-xs">CV Tweak</span></Link>
+        <Link className="brand" href="/" aria-label="CV Tweak home"><span className="mk"><Logo /></span><Wordmark className="hide-xs" /></Link>
         <div className="b-meter" title="How complete your resume is">
           <span className="b-meter-track"><span style={{ width: `${completeness}%` }} /></span>
           <span className="mono">{completeness}% complete</span>

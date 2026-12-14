@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Close, Logo, Menu } from "./Icons";
+import { Close, Logo, Menu, Wordmark } from "./Icons";
 
 /* Minimal line icons: one weight, one colour (set in CSS). */
 const G = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -79,7 +79,7 @@ export default function SiteNav() {
   return (
     <header className={`nav${solid || open ? " solid" : ""}${open ? " open" : ""}`}>
       <div className="bar">
-        <Link className="brand" href="/" aria-label="CV Tweak home"><span className="mk"><Logo /></span>CV Tweak</Link>
+        <Link className="brand" href="/" aria-label="CV Tweak home"><span className="mk"><Logo /></span><Wordmark /></Link>
         <nav className="nav-links" aria-label="Primary">
           <div className={`tools${tools ? " open" : ""}`} ref={toolsRef} onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
             <button ref={btnRef} className="tools-btn" aria-expanded={tools} aria-controls="tools-menu" data-current={onTool || undefined} onClick={() => setTools((v) => !v)}>

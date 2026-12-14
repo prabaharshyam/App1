@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Logo } from "./Icons";
+import { Logo, Wordmark } from "./Icons";
 
 export default function SiteFooter() {
   if (usePathname() === "/resume-builder") return null;
@@ -10,7 +10,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <Link className="brand" href="/"><span className="mk"><Logo /></span>CV Tweak</Link>
+            <Link className="brand" href="/" aria-label="CV Tweak home"><span className="mk"><Logo /></span><Wordmark /></Link>
             <p className="foot-note">CV Tweak is a free resume builder, ATS score checker and AI resume rewriter for job seekers in India.</p>
           </div>
           <div>
