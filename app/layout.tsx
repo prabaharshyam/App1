@@ -29,8 +29,6 @@ const body = localFont({
   display: "swap",
 });
 
-// Brand wordmark only (the "CV Tweak" name next to the logo).
-const brand = localFont({ src: [{ path: "./fonts/zodiak-700.woff2", weight: "700" }], variable: "--font-brand", display: "swap" });
 
 const gsc = process.env.NEXT_PUBLIC_GSC_VERIFICATION; // Google Search Console "HTML tag" content value
 const bing = process.env.NEXT_PUBLIC_BING_VERIFICATION; // Bing Webmaster Tools msvalidate.01 value
@@ -53,7 +51,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable} ${brand.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
       <head>
         <JsonLd data={[organizationLd(), websiteLd()]} />
       </head>

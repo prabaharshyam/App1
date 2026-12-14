@@ -105,9 +105,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .nav .bar { max-width: var(--measure); margin-inline: auto; padding: 18px 24px; display: flex; align-items: center; gap: 36px; transition: padding .35s var(--ease); }
 .nav.solid { background: rgba(255, 255, 255, .86); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); border-bottom-color: var(--rule); }
 .nav.solid .bar { padding-block: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-brand); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--ink); }
-.brand .mk { height: 32px; display: grid; place-items: center; transition: transform .5s var(--ease); }
-.brand .mk svg { width: auto; height: 32px; }
+/* Logo lockup: mark and wordmark share one height (baseline to top of the "k"), gap = 0.32 x height. */
+.brand { --logo-h: 26px; --brand-soft: #7A6A8F; display: inline-flex; align-items: flex-end; gap: calc(var(--logo-h) * .32); color: var(--ink); }
+.brand .mk { height: var(--logo-h); display: block; transition: transform .5s var(--ease); }
+.brand .mk svg { display: block; width: auto; height: var(--logo-h); }
+.brand > svg { width: auto; height: var(--logo-h); }
 .brand:hover .mk { transform: rotate(-6deg) scale(1.04); }
 .nav-links { display: flex; gap: 4px; font-size: 15px; font-weight: 500; color: var(--muted); }
 .nav-links a { padding: 8px 12px; border-radius: 8px; white-space: nowrap; transition: color .2s, background .2s; }
