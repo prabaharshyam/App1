@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-11 (PR #32: minimal logo)_
+_Last updated: 2026-12-14 (PR #33: CLAUDE.md in this repo)_
 
 ---
 
@@ -145,6 +145,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #33 | Adds `CLAUDE.md` to this repo: the founder's standing instructions (Claude as CTO, plain language, preview + ask before any PR/merge, update this handover in every PR). New chats started on App1 now get them automatically |
 | #32 | Logo made minimal (same mark): shorter hairline faders, round dot knobs rising left to right, softer page corners, slimmer gold ribbon. Updated everywhere: `Logo` in `components/Icons.tsx` (nav, footer, builder), `app/icon.svg` favicon, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-maskable-512.png`, `public/logo.png`, share images (`lib/og.tsx`) and the extension icons. The brand film in `marketing/` keeps the old mark (it's a rendered campaign) |
 | #31 | Homepage "Career guides that get to the point." now fits one screen: heading with an "All guides →" link, then three equal cards (16:9 covers that shrink on short screens, 2-line descriptions). Section is 653–717px tall on 1280×680 to 1920×960 |
 | #30 | Marketing: brand film "Your CV deserves to be seen." Source and production bible in `marketing/brand-film-seen/`: 60 s hero, 30 s / 15 s × 4 hooks (16:9 + 9:16), 25 s Instagram Reel, all native 4K from real UI captures with sample data, original score and sonic logo. No site code changes |
