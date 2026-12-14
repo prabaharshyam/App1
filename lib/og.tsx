@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const LOGO = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2B1A3F"/><g transform="translate(6.4 6.4) scale(.8)"><rect x="12" y="6" width="40" height="52" rx="7" fill="#F5EFE4"/><rect x="21.1" y="25" width="1.8" height="23" rx=".9" fill="#2B1A3F"/><rect x="31.1" y="25" width="1.8" height="23" rx=".9" fill="#2B1A3F"/><rect x="41.1" y="25" width="1.8" height="23" rx=".9" fill="#2B1A3F"/><circle cx="22" cy="43" r="3.3" fill="#2B1A3F"/><circle cx="32" cy="37" r="3.3" fill="#2B1A3F"/><circle cx="42" cy="31" r="3.3" fill="#2B1A3F"/><path d="M39 6h6v10l-3-2.4-3 2.4z" fill="#D4AE5E"/></g></svg>').toString("base64")}`;
+const LOGO = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 5 42 54"><rect x="12" y="6" width="40" height="52" rx="7" fill="#2B1A3F"/><g fill="#fff"><rect x="21.1" y="25" width="1.8" height="23" rx=".9"/><rect x="31.1" y="25" width="1.8" height="23" rx=".9"/><rect x="41.1" y="25" width="1.8" height="23" rx=".9"/><circle cx="22" cy="43" r="3.3"/><circle cx="32" cy="37" r="3.3"/><circle cx="42" cy="31" r="3.3"/></g><path d="M39 6h6v10l-3-2.4-3 2.4z" fill="#D4AE5E"/></svg>').toString("base64")}`;
 
 /** The link preview shown when a page is shared on WhatsApp, LinkedIn, X etc. */
 export async function ogImage(title: string, subtitle: string) {
@@ -15,7 +15,7 @@ export async function ogImage(title: string, subtitle: string) {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px 80px", background: "linear-gradient(135deg, #ffffff 0%, #efeaf4 100%)", color: "#0b1220", fontFamily: "General Sans" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} width={64} height={64} alt="" />
+          <img src={LOGO} width={50} height={64} alt="" />
           <div style={{ fontFamily: "Zodiak", fontSize: 44 }}>CV Tweak</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>

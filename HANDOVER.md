@@ -6,7 +6,7 @@ It says where the product stands, how to ship, and what the founder has decided.
 **Rule: update this file in every PR.** Before you open a PR, add a line to
 "Shipped" and refresh "In progress", "Next up" and "Open items" if they changed.
 
-_Last updated: 2026-12-14 (PR #33: CLAUDE.md in this repo)_
+_Last updated: 2026-12-14 (PR #34: favicon without the background square)_
 
 ---
 
@@ -89,9 +89,13 @@ _Last updated: 2026-12-14 (PR #33: CLAUDE.md in this repo)_
   shortlisted". It is an original drawing.
   - Header/footer mark: `components/Icons.tsx` (`Logo`). It uses an SVG mask, so the
     faders are real cut-outs and it works on any light background.
-  - App-icon tile (aubergine square, ivory page): `app/icon.svg` (favicon),
-    `lib/og.tsx` (share images) and `extension/icons/*.png`, regenerated from
-    `app/icon.svg`.
+  - Icons use the **bare mark, no background square** (founder's call): original
+    aubergine page on light backgrounds; on dark backgrounds the colours invert
+    (ivory page, dark faders). `app/icon.svg` (favicon) switches automatically with
+    the browser's dark mode. Same bare mark in `public/logo.png`, `public/icon-192.png`,
+    `extension/icons/*.png` (transparent) and `lib/og.tsx` (share images).
+    Only `app/apple-icon.png` and `public/icon-maskable-512.png` keep a plain white
+    backing, because iPhones and Android fill a transparent icon with black.
 - Name: "CV Tweak" in **Zodiak 700** serif (`app/fonts/zodiak-700.woff2`, CSS var
   `--font-brand`, `.brand` class; `lib/og-fonts/zodiak-700.ttf` for share images).
 - Site fonts are unchanged: General Sans for text, Cabinet Grotesk for headings.
@@ -145,6 +149,7 @@ Never paste secrets into chat or commit them.
 
 | PR | What |
 |---|---|
+| #34 | Favicon and app icons drop the aubergine background square, so the logo fills the icon and reads clearly in browser tabs. Dark logo on light tabs, inverted (ivory) logo on dark tabs. Same bare mark in `logo.png`, `icon-192.png`, share images and extension icons; iPhone/Android home-screen icons get a plain white backing |
 | #33 | Adds `CLAUDE.md` to this repo: the founder's standing instructions (Claude as CTO, plain language, preview + ask before any PR/merge, update this handover in every PR). New chats started on App1 now get them automatically |
 | #32 | Logo made minimal (same mark): shorter hairline faders, round dot knobs rising left to right, softer page corners, slimmer gold ribbon. Updated everywhere: `Logo` in `components/Icons.tsx` (nav, footer, builder), `app/icon.svg` favicon, `app/apple-icon.png`, `public/icon-192.png`, `public/icon-maskable-512.png`, `public/logo.png`, share images (`lib/og.tsx`) and the extension icons. The brand film in `marketing/` keeps the old mark (it's a rendered campaign) |
 | #31 | Homepage "Career guides that get to the point." now fits one screen: heading with an "All guides →" link, then three equal cards (16:9 covers that shrink on short screens, 2-line descriptions). Section is 653–717px tall on 1280×680 to 1920×960 |
