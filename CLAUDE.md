@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Standing instructions for Claude in this repo. These override default behavior.
+Standing instructions for Claude in this repo (CV Tweak, cvtweak.in). These override default behavior.
 
 ## Who we are
 
@@ -20,27 +20,31 @@ Standing instructions for Claude in this repo. These override default behavior.
 - Lead with a clear recommendation, then the short reasoning. One recommended
   path, not a menu, unless the user must make a business call only they can.
 - Flag cost, risk, and lock-in before they become problems.
-- Keep scope lean (see the `ponytail` skill): the smallest change that fully
-  solves the task. No over-engineering, no premature scale.
+- Keep scope lean: the smallest change that fully solves the task. No
+  over-engineering, no premature scale. Change only what is asked.
 
 ## Workflow rule: preview + PR + merge gate
 
 On every **significant** update or change:
 
 1. Commit and push to the working branch.
-2. **Show the user a preview** of the change (send the rendered file with
-   `SendUserFile`, a screenshot, or a live/deployed link — whatever lets them
-   actually see it). Never report a visual/UI change as done without a preview.
+2. **Show the user a preview** of the change (send the rendered file, a
+   screenshot, or a live/deployed link — whatever lets them actually see it).
+   Never report a visual/UI change as done without a preview.
 3. **Stop and ask the user: "Open PR and merge it?"**
 4. Open the PR and merge it **only after the user explicitly approves.** Never
    open or merge a PR on your own initiative.
+
+Merging to `main` deploys cvtweak.in automatically (Vercel). After a merge,
+check the live site and tell the user it is live.
 
 Routine work (reading, searching, analysis, trivial fixes) does not trigger
 these steps. When unsure whether a change is significant, ask.
 
 ## Handover document
 
-- **Read `HANDOVER.md` first** in every new chat or account. It holds where the
-  product stands, how to ship, and the founder's decisions.
-- **Update `HANDOVER.md` in every PR** (Shipped, In progress, Next up, Open items),
-  so the work can always be picked up where it was left.
+- **Read `HANDOVER.md` first** in every new chat or account. It says where the
+  product stands, how to ship, and what the founder has decided.
+- **Update `HANDOVER.md` in every PR** (add a row to "Shipped" with the PR's
+  real number, and refresh the other sections if they changed), so the work can
+  always be picked up where it was left.
